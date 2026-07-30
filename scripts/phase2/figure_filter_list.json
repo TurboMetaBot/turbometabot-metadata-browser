@@ -2,6 +2,8 @@
   "figures": [
     { "label": "Genesis 9", "compatibilityBase": "/Genesis 9/Base" },
     { "label": "Genesis 8 Female", "compatibilityBase": "/Genesis 8/Female" },
-    { "label": "Genesis 8 Male", "compatibilityBase": "/Genesis 8/Male" }
+    { "label": "Genesis 8.1 Female", "compatibilityBase": "/Genesis 8.1/Female" },
+    { "label": "Genesis 8 Male", "compatibilityBase": "/Genesis 8/Male" },
+    { "label": "Genesis 8.1 Male", "compatibilityBase": "/Genesis 8.1/Male" }
   ]
 }

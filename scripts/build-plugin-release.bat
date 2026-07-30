@@ -124,6 +124,14 @@ copy /Y "%ROOT%\scripts\phase2\TurboMetaBot.dsa" "%RELEASE_DIR%\TurboMetaBot.dsa
 
 copy /Y "%ROOT%\scripts\phase2\figure_filter_list.json" "%RELEASE_DIR%\figure_filter_list.json" >nul
 
+copy /Y "%ROOT%\resources\TurboMetaBot.png" "%RELEASE_DIR%\TurboMetaBot.png" >nul
+
+copy /Y "%ROOT%\resources\TurboMetaBot.tip.png" "%RELEASE_DIR%\TurboMetaBot.tip.png" >nul
+
+copy /Y "%ROOT%\resources\TurboMetaBot.png" "%ROOT%\scripts\phase2\TurboMetaBot.png" >nul
+
+copy /Y "%ROOT%\resources\TurboMetaBot.tip.png" "%ROOT%\scripts\phase2\TurboMetaBot.tip.png" >nul
+
 
 
 echo Staged: %RELEASE_DIR%\dsp_turbometabot_metadata.dll
@@ -177,6 +185,14 @@ for %%D in (turbometabot turbocontent) do (
   if errorlevel 1 set "DEPLOY_SCRIPT_ERR=1"
 
   copy /Y "%LAUNCHER_SRC%\figure_filter_list.json" "!DEST!\figure_filter_list.json" >nul
+
+  if errorlevel 1 set "DEPLOY_SCRIPT_ERR=1"
+
+  copy /Y "%LAUNCHER_SRC%\TurboMetaBot.png" "!DEST!\TurboMetaBot.png" >nul
+
+  if errorlevel 1 set "DEPLOY_SCRIPT_ERR=1"
+
+  copy /Y "%LAUNCHER_SRC%\TurboMetaBot.tip.png" "!DEST!\TurboMetaBot.tip.png" >nul
 
   if errorlevel 1 set "DEPLOY_SCRIPT_ERR=1"
 

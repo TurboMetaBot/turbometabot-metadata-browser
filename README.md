@@ -33,6 +33,8 @@ It includes:
 |------|---------|
 | `dsp_turbometabot_metadata.dll` | Daz Studio 6 plugin |
 | `TurboMetaBot.dsa` | Launcher script |
+| `TurboMetaBot.png` | Content Library icon (keep beside the script) |
+| `TurboMetaBot.tip.png` | Content Library tip/thumbnail (keep beside the script) |
 | `figure_filter_list.json` | Optional figure list for “Filter to figure list” |
 | `README.md` | Install notes |
 
@@ -44,8 +46,9 @@ You can also grab the same package from [GitHub Releases](https://github.com/Tur
 2. Unzip the download package.
 3. Copy **`dsp_turbometabot_metadata.dll`** to:
    `C:\Program Files\DAZ 3D\DAZStudio6\plugins\`
-4. Copy **`TurboMetaBot.dsa`** and **`figure_filter_list.json`** into My Library, e.g.:
+4. Copy **`TurboMetaBot.dsa`**, **`TurboMetaBot.png`**, **`TurboMetaBot.tip.png`**, and **`figure_filter_list.json`** into My Library, e.g.:
    `Documents\DAZ 3D\Studio\My Library\Scripts\turbometabot\`
+   (Keep the `.png` files beside the `.dsa` so Daz shows the correct icon and tip image.)
 5. Edit **`TurboMetaBot.dsa`**: set **`PB.FIGURE_LIST_JSON_PATH`** to your `figure_filter_list.json` path (forward slashes), or leave empty if unused.
 6. Restart Daz Studio. Run **`TurboMetaBot.dsa`**.
 
