@@ -1,0 +1,74 @@
+// TurboMetaBot — CMS PostgreSQL schema probe (Tier B)
+// Requires: dsp_turbometabot_metadata.dll, plugin API rev 58+
+// Writes: Documents/DAZ 3D/Studio/cms_db_schema_probe_report.txt (default)
+//         or pass a full path as the first script argument.
+//
+// Deploy: Documents/DAZ 3D/Studio/My Library/Scripts/Mine/turbometabot/probes/
+// Log tag: [CmsDbSchemaProbe]
+// Docs: docs/CMS_DATABASE_SCHEMA.md
+
+var CDSP = CDSP || {};
+
+CDSP.TAG = "[CmsDbSchemaProbe] ";
+CDSP.MIN_REV = 58;
+
+CDSP.log = function (msg) { print(CDSP.TAG + msg); };
+CDSP.safeString = function (x) {
+	try { return String(x); } catch (e) { return ""; }
+};
+
+CDSP.defaultReportPath = function () {
+	return "Documents/DAZ 3D/Studio/cms_db_schema_probe_report.txt";
+};
+
+CDSP.run = function (outputPath) {
+	var browser = null;
+	try { browser = new TurboMetaBotBrowserDialog(); } catch (eNew) {
+		CDSP.log("ERROR: TurboMetaBotBrowserDialog unavailable — is the plugin loaded?");
+		return false;
+	}
+
+	var rev = 0;
+	try { rev = Number(browser.getPluginApiRevision()); } catch (eRev) {}
+	if (rev < CDSP.MIN_REV) {
+		CDSP.log("ERROR: plugin API rev " + rev + " — need rev " + CDSP.MIN_REV + "+ (rebuild + restart Daz).");
+		try { browser.hideBrowser(); } catch (eHide) {}
+		return false;
+	}
+
+	var path = CDSP.safeString(outputPath).replace(/^\s+|\s+$/g, "");
+	if (!path) {
+		path = "";
+		CDSP.log("Output: default under " + CDSP.defaultReportPath());
+	} else {
+		CDSP.log("Output: " + path);
+	}
+
+	var ok = false;
+	try {
+		ok = !!browser.writeCmsDatabaseSchemaProbe(path);
+	} catch (eRun) {
+		CDSP.log("ERROR writeCmsDatabaseSchemaProbe: " + CDSP.safeString(eRun));
+		ok = false;
+	}
+
+	try { browser.hideBrowser(); } catch (eHide2) {}
+
+	if (ok) {
+		CDSP.log("Done. Open the report file and copy summaries into docs/CMS_DATABASE_SCHEMA.md.");
+		CDSP.log("Also check TurboMetaBot log for: [probe] CMS DB schema report written:");
+	} else {
+		CDSP.log("Probe failed — see browser log / TurboMetaBot console lines.");
+	}
+	return ok;
+};
+
+(function main() {
+	var outArg = "";
+	try {
+		if (typeof arguments !== "undefined" && arguments.length > 0) {
+			outArg = CDSP.safeString(arguments[0]);
+		}
+	} catch (eArgs) {}
+	CDSP.run(outArg);
+})();

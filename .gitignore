@@ -1,0 +1,38 @@
+# Build / IDE
+.vscode/
+.idea/
+build/
+out/
+cmake-build-*/
+**/x64/
+**/RelWithDebInfo/
+**/Debug/
+*.user
+*.suo
+*.dll
+*.exp
+*.lib
+!reference/**/*.lib
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Crash dumps / local diagnostics
+crash-dump-*/
+DazStudio_error_report_*.zip
+cms_db_schema_probe_report.txt
+**/cms_db_schema_probe_report.txt
+
+# Proprietary Daz Studio SDK — obtain separately; do not publish
+reference/Daz Studio*/
+
+# Pre-public / local-only release archives (not part of first public beta)
+releases/v1.0.0.*/
+releases/v1.0.1.*/
+releases/v1.0.2.*/
+releases/v1.0.3.*/
+releases/v1.0.4.*/
+releases/*.zip
+# Allow public end-user download packages
+!releases/*-win64.zip

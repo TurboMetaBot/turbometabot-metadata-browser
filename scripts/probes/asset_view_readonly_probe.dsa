@@ -1,0 +1,708 @@
+// TurboMetaBot Metadata Browser — Phase 0f read-only probe
+// DzAssetView tiled display ONLY — no selection signal wiring, no speculative setters.
+//
+// Purpose: confirm tile grid renders and scrolls without the INT_DIVIDE_BY_ZERO crash
+// seen when wiring click/selection on DzAssetView in pose_browser.dsa (Phase 1).
+//
+// Run in Daz Studio 6 (QtScript). Deploy to:
+//   Documents/DAZ 3D/Studio/My Library/Scripts/Mine/turbometabot/probes/
+//
+// SAFE: AssetMgr.setShowLargeIcons, DzAssetView.setContainer, scroll wheel.
+// AVOID: clicking thumbnails (native selection may still crash even without script callbacks).
+// NEVER: setViewMode, refresh, setMaxItemsPerPage(0), or other speculative DzAssetView setters.
+//
+// Log tag: [AssetViewROProbe]
+
+var AVRO = AVRO || {};
+
+AVRO.TAG = "[AssetViewROProbe] ";
+AVRO.STATE_KEY = "__AssetViewROProbeState";
+AVRO.CB_GROUP = "TurboMetaBotAssetViewROProbe";
+AVRO.APP_NS = "__TurboMetaBotAssetViewROProbe";
+
+AVRO.DLG_MARGIN = 14;
+AVRO.DLG_W = 900;
+AVRO.DLG_H = 720;
+AVRO.GALLERY_Y = 168;
+AVRO.GALLERY_H = 520;
+AVRO.TEST_CATEGORY = "Default/Poses/By Function/Standing";
+AVRO.POSES_PREFIX = "Default/Poses";
+AVRO.SUBSET_CAP = 24;
+
+AVRO.log = function (msg) {
+	print(AVRO.TAG + msg);
+};
+
+AVRO.safeString = function (x) {
+	try {
+		return String(x);
+	} catch (e) {
+		return "";
+	}
+};
+
+AVRO.nowMs = function () {
+	try {
+		return Number(new Date().getTime());
+	} catch (e) {}
+	return 0;
+};
+
+AVRO.pumpEvents = function () {
+	try {
+		if (App.processEvents) {
+			App.processEvents();
+		} else if (App.doEvents) {
+			App.doEvents();
+		}
+	} catch (e) {}
+};
+
+AVRO.getState = function () {
+	try {
+		return App[AVRO.STATE_KEY];
+	} catch (e) {}
+	return null;
+};
+
+AVRO.getCallBackMgr = function () {
+	try {
+		if (App.getCallBackMgr) {
+			return App.getCallBackMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+AVRO.deleteCallBackGroup = function () {
+	var cbMgr = AVRO.getCallBackMgr();
+	if (!cbMgr) {
+		return;
+	}
+	try {
+		cbMgr.deleteCallBackGroup(AVRO.CB_GROUP);
+	} catch (e) {}
+};
+
+AVRO.wireCallBack = function (name, sender, signalSig, scriptCode) {
+	var cbMgr = AVRO.getCallBackMgr();
+	if (!cbMgr || !sender) {
+		return null;
+	}
+	try {
+		cbMgr.deleteCallBack(name);
+	} catch (eDel) {}
+	var cb = null;
+	try {
+		cb = cbMgr.createCallBack(name, scriptCode, true);
+		cb.setConnection(sender, signalSig, true);
+		cb.addToGroup(AVRO.CB_GROUP);
+		cb.setProcessAsEvent(false);
+	} catch (e) {
+		AVRO.log("WARN wire " + name + ": " + AVRO.safeString(e));
+	}
+	return cb;
+};
+
+AVRO.registerOnApp = function () {
+	try {
+		App[AVRO.APP_NS] = AVRO;
+	} catch (e) {}
+};
+
+AVRO.cbDispatch = function (methodName) {
+	try {
+		if (App[AVRO.APP_NS] && App[AVRO.APP_NS][methodName]) {
+			App[AVRO.APP_NS][methodName]();
+		}
+	} catch (e) {
+		AVRO.log("ERROR dispatch " + methodName + ": " + AVRO.safeString(e));
+	}
+};
+
+AVRO.appendLine = function (st, line) {
+	if (!st) {
+		return;
+	}
+	if (!st.lines) {
+		st.lines = [];
+	}
+	st.lines.push(line);
+	AVRO.log(line);
+};
+
+AVRO.renderResults = function (st) {
+	if (!st) {
+		return;
+	}
+	var text = (st.lines || []).join("\n");
+	if (text.length > 12000) {
+		text = text.substring(0, 12000) + "\n... (truncated — see Script IDE log)";
+	}
+	try {
+		if (st.txtResults && st.txtResults.setText) {
+			st.txtResults.setText(text);
+		} else if (st.txtResults) {
+			st.txtResults.text = text;
+		}
+	} catch (e) {}
+};
+
+AVRO.getAssetMgr = function () {
+	try {
+		if (App.getAssetMgr) {
+			return App.getAssetMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+AVRO.hasCallable = function (obj, name) {
+	if (!obj) {
+		return false;
+	}
+	try {
+		return typeof obj[name] === "function";
+	} catch (e) {}
+	return false;
+};
+
+AVRO.getContainerName = function (node) {
+	if (!node) {
+		return "";
+	}
+	try {
+		if (node.getContainerName) {
+			return AVRO.safeString(node.getContainerName());
+		}
+	} catch (e0) {}
+	try {
+		return AVRO.safeString(node.containerName);
+	} catch (e1) {}
+	try {
+		return AVRO.safeString(node.name);
+	} catch (e2) {}
+	return "";
+};
+
+AVRO.findChildContainerByName = function (parent, childName) {
+	if (!parent) {
+		return null;
+	}
+	var n = 0;
+	try {
+		n = parent.getNumChildContainers();
+	} catch (e0) {}
+	childName = AVRO.safeString(childName).toLowerCase();
+	var i;
+	for (i = 0; i < n; i++) {
+		var ch = null;
+		try {
+			ch = parent.getChildContainer(i);
+		} catch (e1) {}
+		if (!ch) {
+			continue;
+		}
+		if (AVRO.getContainerName(ch).toLowerCase() === childName) {
+			return ch;
+		}
+	}
+	return null;
+};
+
+AVRO.getDefaultPosesNode = function (assetMgr) {
+	if (!assetMgr) {
+		return null;
+	}
+	var root = null;
+	try {
+		root = assetMgr.getCategories();
+	} catch (e) {}
+	if (!root) {
+		return null;
+	}
+	var defNode = AVRO.findChildContainerByName(root, "Default");
+	if (!defNode) {
+		return null;
+	}
+	return AVRO.findChildContainerByName(defNode, "Poses");
+};
+
+AVRO.findCategoryNodeByPath = function (posesNode, fullPath) {
+	fullPath = AVRO.safeString(fullPath).replace(/\\/g, "/");
+	if (!posesNode || !fullPath) {
+		return null;
+	}
+	if (fullPath === AVRO.POSES_PREFIX) {
+		return posesNode;
+	}
+	var prefix = AVRO.POSES_PREFIX + "/";
+	if (fullPath.indexOf(prefix) !== 0) {
+		return null;
+	}
+	var rest = fullPath.substring(prefix.length);
+	var parts = rest.split("/");
+	var node = posesNode;
+	var pi;
+	for (pi = 0; pi < parts.length; pi++) {
+		var seg = AVRO.safeString(parts[pi]);
+		if (!seg) {
+			continue;
+		}
+		node = AVRO.findChildContainerByName(node, seg);
+		if (!node) {
+			return null;
+		}
+	}
+	return node;
+};
+
+AVRO.resolveContainer = function (path) {
+	var am = AVRO.getAssetMgr();
+	if (!am) {
+		return { ok: false, err: "AssetMgr unavailable" };
+	}
+	var poses = AVRO.getDefaultPosesNode(am);
+	if (!poses) {
+		return { ok: false, err: "Could not resolve Default/Poses node" };
+	}
+	path = path || AVRO.TEST_CATEGORY;
+	var node = AVRO.findCategoryNodeByPath(poses, path);
+	if (!node) {
+		return { ok: false, err: "Category not found: " + path };
+	}
+	var numAssets = -1;
+	try {
+		numAssets = node.getNumAssets();
+	} catch (e) {}
+	return {
+		ok: true,
+		container: node,
+		path: path,
+		numAssets: numAssets
+	};
+};
+
+AVRO.readShowLargeIcons = function () {
+	var am = AVRO.getAssetMgr();
+	if (!am) {
+		return null;
+	}
+	try {
+		if (AVRO.hasCallable(am, "showLargeIcons")) {
+			return !!am.showLargeIcons();
+		}
+	} catch (e0) {}
+	try {
+		if (am.showLargeIcons !== undefined) {
+			return !!am.showLargeIcons;
+		}
+	} catch (e1) {}
+	return null;
+};
+
+AVRO.setShowLargeIcons = function (st, on) {
+	var am = AVRO.getAssetMgr();
+	if (!am || !AVRO.hasCallable(am, "setShowLargeIcons")) {
+		AVRO.appendLine(st, "setShowLargeIcons FAILED: AssetMgr API missing");
+		return false;
+	}
+	try {
+		am.setShowLargeIcons(!!on);
+		AVRO.appendLine(st, "AssetMgr.setShowLargeIcons(" + (!!on) + "): OK");
+		return true;
+	} catch (e) {
+		AVRO.appendLine(st, "AssetMgr.setShowLargeIcons FAILED: " + AVRO.safeString(e));
+		return false;
+	}
+};
+
+AVRO.restoreShowLargeIcons = function (st) {
+	if (!st || st.savedShowLargeIcons === null || st.savedShowLargeIcons === undefined) {
+		return;
+	}
+	var am = AVRO.getAssetMgr();
+	if (!am || !AVRO.hasCallable(am, "setShowLargeIcons")) {
+		return;
+	}
+	try {
+		am.setShowLargeIcons(!!st.savedShowLargeIcons);
+		AVRO.log("Restored AssetMgr.showLargeIcons = " + st.savedShowLargeIcons);
+	} catch (e) {
+		AVRO.log("WARN restore showLargeIcons: " + AVRO.safeString(e));
+	}
+};
+
+AVRO.ensureAssetView = function (st) {
+	if (!st || !st.dlg) {
+		return false;
+	}
+	if (st.assetView) {
+		return true;
+	}
+	if (typeof DzAssetView === "undefined") {
+		AVRO.appendLine(st, "DzAssetView type missing");
+		return false;
+	}
+	try {
+		st.assetView = new DzAssetView(st.dlg);
+		AVRO.layoutAssetView(st);
+		AVRO.appendLine(st, "Created DzAssetView(parent=dlg)");
+		return true;
+	} catch (e) {
+		AVRO.appendLine(st, "DzAssetView construct FAILED: " + AVRO.safeString(e));
+		return false;
+	}
+};
+
+AVRO.layoutAssetView = function (st) {
+	if (!st || !st.assetView) {
+		return;
+	}
+	var m = AVRO.DLG_MARGIN;
+	var w = AVRO.DLG_W - (m * 2);
+	try {
+		st.assetView.setGeometry(m, AVRO.GALLERY_Y, w, AVRO.GALLERY_H);
+		st.assetView.visible = true;
+	} catch (e) {}
+};
+
+AVRO.timedSetContainer = function (st, view, label, container) {
+	if (!view || !container) {
+		AVRO.appendLine(st, label + ": missing view or container");
+		return false;
+	}
+	if (!AVRO.hasCallable(view, "setContainer")) {
+		AVRO.appendLine(st, label + ": setContainer missing");
+		return false;
+	}
+	var t0 = AVRO.nowMs();
+	try {
+		view.setContainer(container);
+		var ms = AVRO.nowMs() - t0;
+		AVRO.appendLine(st, label + ".setContainer(): OK in " + ms + " ms");
+		AVRO.pumpEvents();
+		return true;
+	} catch (e) {
+		var msFail = AVRO.nowMs() - t0;
+		AVRO.appendLine(st, label + ".setContainer(): FAILED in " + msFail + " ms — " + AVRO.safeString(e));
+		return false;
+	}
+};
+
+AVRO.collectAssetsFromContainer = function (sourceNode, cap, dufOnly) {
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AVRO.SUBSET_CAP;
+	}
+	var out = [];
+	if (!sourceNode) {
+		return out;
+	}
+	var n = 0;
+	try {
+		n = sourceNode.getNumAssets();
+	} catch (e0) {}
+	var i;
+	for (i = 0; i < n && out.length < cap; i++) {
+		var asset = null;
+		try {
+			asset = sourceNode.getAsset(i);
+		} catch (e1) {}
+		if (!asset) {
+			continue;
+		}
+		var rel = "";
+		try {
+			rel = AVRO.safeString(asset.getRelativeFilePath());
+		} catch (e2) {}
+		if (dufOnly && (!rel || !/\.duf$/i.test(rel))) {
+			continue;
+		}
+		out.push({ asset: asset, rel: rel });
+	}
+	return out;
+};
+
+AVRO.buildManualSearchContainer = function (st, sourceNode, cap) {
+	if (typeof DzSearchContainer === "undefined") {
+		AVRO.appendLine(st, "DzSearchContainer type missing");
+		return null;
+	}
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AVRO.SUBSET_CAP;
+	}
+	var sc = null;
+	try {
+		sc = new DzSearchContainer("TurboMetaBotROProbe");
+	} catch (e0) {
+		AVRO.appendLine(st, "DzSearchContainer construct FAILED: " + AVRO.safeString(e0));
+		return null;
+	}
+	if (!sourceNode) {
+		return sc;
+	}
+	if (!AVRO.hasCallable(sc, "insertAsset")) {
+		AVRO.appendLine(st, "DzSearchContainer.insertAsset missing");
+		return sc;
+	}
+
+	var assets = AVRO.collectAssetsFromContainer(sourceNode, cap, true);
+	if (assets.length === 0) {
+		AVRO.appendLine(st, "WARN: 0 DUF via relPath filter — retrying without extension filter");
+		assets = AVRO.collectAssetsFromContainer(sourceNode, cap, false);
+	}
+	AVRO.appendLine(st, "Collected " + assets.length + " assets for subset (cap " + cap + ")");
+
+	var inserted = 0;
+	var i;
+	for (i = 0; i < assets.length; i++) {
+		try {
+			sc.insertAsset(assets[i].asset);
+			inserted++;
+		} catch (eIns) {
+			AVRO.appendLine(st, "insertAsset[" + i + "] FAILED: " + AVRO.safeString(eIns));
+			break;
+		}
+		if (inserted % 8 === 0) {
+			AVRO.pumpEvents();
+		}
+	}
+	try {
+		if (AVRO.hasCallable(sc, "update")) {
+			sc.update();
+		}
+	} catch (eUp) {}
+	AVRO.appendLine(st, "Manual DzSearchContainer: insertAsset succeeded for " + inserted + " assets");
+	return sc;
+};
+
+AVRO.setStatus = function (st, msg) {
+	try {
+		if (st && st.lblStatus) {
+			st.lblStatus.text = msg;
+		}
+	} catch (e) {}
+};
+
+AVRO.onBtnBindStanding = function () {
+	var st = AVRO.getState();
+	if (!st) {
+		return;
+	}
+	st.lines = [];
+	AVRO.appendLine(st, "=== Bind Standing (read-only, large icons ON) ===");
+	if (!AVRO.ensureAssetView(st)) {
+		AVRO.renderResults(st);
+		return;
+	}
+	var sample = AVRO.resolveContainer(AVRO.TEST_CATEGORY);
+	if (!sample.ok) {
+		AVRO.appendLine(st, "Resolve FAILED: " + sample.err);
+		AVRO.renderResults(st);
+		return;
+	}
+	st.sample = sample;
+	AVRO.appendLine(st, "Category: " + sample.path);
+	AVRO.appendLine(st, "getNumAssets(): " + sample.numAssets);
+	AVRO.setShowLargeIcons(st, true);
+	AVRO.timedSetContainer(st, st.assetView, "Standing", sample.container);
+	AVRO.appendLine(st, "");
+	AVRO.appendLine(st, "VISUAL CHECK: tiled labeled thumbnails, scroll with wheel.");
+	AVRO.appendLine(st, "DO NOT CLICK thumbnails — selection crash risk (Phase 1).");
+	AVRO.setStatus(st, "Standing bound — scroll only; do not click tiles.");
+	AVRO.renderResults(st);
+};
+
+AVRO.onBtnBindSubset = function () {
+	var st = AVRO.getState();
+	if (!st) {
+		return;
+	}
+	AVRO.appendLine(st, "=== Bind manual SearchContainer subset (read-only) ===");
+	if (!AVRO.ensureAssetView(st)) {
+		AVRO.renderResults(st);
+		return;
+	}
+	var sample = st.sample || AVRO.resolveContainer(AVRO.TEST_CATEGORY);
+	if (!sample.ok) {
+		AVRO.appendLine(st, "Resolve FAILED: " + sample.err);
+		AVRO.renderResults(st);
+		return;
+	}
+	st.sample = sample;
+	var sc = AVRO.buildManualSearchContainer(st, sample.container, AVRO.SUBSET_CAP);
+	if (!sc) {
+		AVRO.renderResults(st);
+		return;
+	}
+	AVRO.setShowLargeIcons(st, true);
+	AVRO.timedSetContainer(st, st.assetView, "SearchContainer(" + AVRO.SUBSET_CAP + ")", sc);
+	AVRO.appendLine(st, "Subset bind complete — scroll only.");
+	AVRO.setStatus(st, "Subset (" + AVRO.SUBSET_CAP + " DUF) bound — scroll only.");
+	AVRO.renderResults(st);
+};
+
+AVRO.onBtnTilesOn = function () {
+	var st = AVRO.getState();
+	if (!st) {
+		return;
+	}
+	AVRO.appendLine(st, "=== Tiles ON (setShowLargeIcons true) ===");
+	AVRO.setShowLargeIcons(st, true);
+	AVRO.setStatus(st, "Large icons ON — list vs tile comparison.");
+	AVRO.renderResults(st);
+};
+
+AVRO.onBtnTilesOff = function () {
+	var st = AVRO.getState();
+	if (!st) {
+		return;
+	}
+	AVRO.appendLine(st, "=== Tiles OFF (setShowLargeIcons false) ===");
+	AVRO.setShowLargeIcons(st, false);
+	AVRO.setStatus(st, "Large icons OFF — list layout.");
+	AVRO.renderResults(st);
+};
+
+AVRO.onClose = function () {
+	var st = AVRO.getState();
+	AVRO.restoreShowLargeIcons(st);
+	AVRO.deleteCallBackGroup();
+	try {
+		if (st && st.dlg) {
+			try {
+				st.dlg.hide();
+			} catch (e0) {}
+			try {
+				st.dlg.close();
+			} catch (e1) {}
+		}
+		App[AVRO.STATE_KEY] = null;
+		App[AVRO.APP_NS] = null;
+	} catch (e) {}
+	AVRO.log("Closed — showLargeIcons restored if saved.");
+};
+
+AVRO.buildUi = function (st) {
+	var dlg = st.dlg;
+	var m = AVRO.DLG_MARGIN;
+
+	st.lblTitle = new DzLabel(dlg);
+	try {
+		st.lblTitle.text = "Asset View Read-Only Probe (0f) — display / scroll only";
+	} catch (eT) {}
+
+	st.lblWarn = new DzLabel(dlg);
+	try {
+		st.lblWarn.wordWrap = true;
+		st.lblWarn.text = "No DzAssetView signal wiring. Scroll OK. Do NOT click thumbnails (native selection may crash).";
+	} catch (eW) {}
+
+	st.lblStatus = new DzLabel(dlg);
+	try {
+		st.lblStatus.wordWrap = true;
+		st.lblStatus.text = "Click Bind Standing to load tiled gallery.";
+	} catch (eS) {}
+
+	st.btnBind = new DzPushButton(dlg);
+	try { st.btnBind.text = "Bind Standing"; } catch (eB) {}
+
+	st.btnSubset = new DzPushButton(dlg);
+	try { st.btnSubset.text = "Bind Subset (24)"; } catch (eSub) {}
+
+	st.btnTilesOn = new DzPushButton(dlg);
+	try { st.btnTilesOn.text = "Tiles ON"; } catch (eOn) {}
+
+	st.btnTilesOff = new DzPushButton(dlg);
+	try { st.btnTilesOff.text = "Tiles OFF"; } catch (eOff) {}
+
+	st.btnClose = new DzPushButton(dlg);
+	try { st.btnClose.text = "Close"; } catch (eC) {}
+
+	st.txtResults = null;
+	try {
+		st.txtResults = new DzTextEdit(dlg);
+	} catch (eTe) {}
+
+	try {
+		st.lblTitle.setGeometry(m, 8, 860, 20);
+		st.lblWarn.setGeometry(m, 30, 860, 32);
+		st.lblStatus.setGeometry(m, 64, 860, 28);
+		st.btnBind.setGeometry(m, 96, 120, 26);
+		st.btnSubset.setGeometry(m + 128, 96, 130, 26);
+		st.btnTilesOn.setGeometry(m + 266, 96, 90, 26);
+		st.btnTilesOff.setGeometry(m + 364, 96, 90, 26);
+		st.btnClose.setGeometry(m + 462, 96, 80, 26);
+		if (st.txtResults) {
+			st.txtResults.setGeometry(m, 128, 860, 32);
+		}
+	} catch (eLay) {}
+};
+
+AVRO.start = function () {
+	if (App[AVRO.STATE_KEY]) {
+		AVRO.onClose();
+	}
+	AVRO.deleteCallBackGroup();
+
+	var dlgParent = null;
+	try {
+		if (App.getDialogParent) {
+			dlgParent = App.getDialogParent();
+		}
+	} catch (eP) {}
+
+	var dlg = null;
+	try {
+		dlg = dlgParent ? new DzDialog(dlgParent) : new DzDialog();
+	} catch (eDlg) {
+		dlg = new DzDialog();
+	}
+	try {
+		dlg.windowTitle = "Asset View Read-Only Probe (0f)";
+		dlg.modal = false;
+	} catch (eW) {}
+	dlg.setGeometry(100, 60, AVRO.DLG_W, AVRO.DLG_H);
+
+	var st = {
+		dlg: dlg,
+		lines: [],
+		assetView: null,
+		sample: null,
+		savedShowLargeIcons: AVRO.readShowLargeIcons()
+	};
+
+	AVRO.buildUi(st);
+	App[AVRO.STATE_KEY] = st;
+	AVRO.registerOnApp();
+
+	AVRO.wireCallBack("TC_AVRO_Bind", st.btnBind, "clicked()",
+		'App.__TurboMetaBotAssetViewROProbe.cbDispatch("onBtnBindStanding");');
+	AVRO.wireCallBack("TC_AVRO_Subset", st.btnSubset, "clicked()",
+		'App.__TurboMetaBotAssetViewROProbe.cbDispatch("onBtnBindSubset");');
+	AVRO.wireCallBack("TC_AVRO_TilesOn", st.btnTilesOn, "clicked()",
+		'App.__TurboMetaBotAssetViewROProbe.cbDispatch("onBtnTilesOn");');
+	AVRO.wireCallBack("TC_AVRO_TilesOff", st.btnTilesOff, "clicked()",
+		'App.__TurboMetaBotAssetViewROProbe.cbDispatch("onBtnTilesOff");');
+	AVRO.wireCallBack("TC_AVRO_Close", st.btnClose, "clicked()",
+		'App.__TurboMetaBotAssetViewROProbe.cbDispatch("onClose");');
+	AVRO.registerOnApp();
+
+	AVRO.log("==================================================");
+	AVRO.log("Asset View Read-Only Probe (0f) ready");
+	AVRO.log("Saved showLargeIcons = " + st.savedShowLargeIcons);
+	AVRO.log("No DzAssetView signals wired — scroll-only test");
+	AVRO.log("==================================================");
+
+	AVRO.appendLine(st, "Probe ready. Bind Standing for tiled CMS gallery.");
+	AVRO.appendLine(st, "showLargeIcons saved on open: " + st.savedShowLargeIcons);
+	AVRO.renderResults(st);
+
+	try {
+		dlg.show();
+	} catch (eShow) {}
+};
+
+AVRO.start();

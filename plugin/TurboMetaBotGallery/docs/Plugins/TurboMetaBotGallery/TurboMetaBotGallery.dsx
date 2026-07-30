@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DAZStudioHelpFile Version="1.0">
+	<filterSection>
+		<toc>
+			<section title="TurboMetaBot Metadata Browser">
+				<section title="Overview" ref="TurboMetaBotGallery.htm"/>
+			</section>
+		</toc>
+	</filterSection>
+</DAZStudioHelpFile>

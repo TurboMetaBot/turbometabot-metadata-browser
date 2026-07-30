@@ -1,0 +1,1341 @@
+// TurboMetaBot Metadata Browser — Phase 0h asset model + icon grid probe
+// Tests tiled CMS gallery WITHOUT AssetMgr.setShowLargeIcons / setMaxItemsPerPage.
+//
+// Hypothesis: DzAssetItemModel.setItemsPerPage(N) + QListView IconMode renders
+// scrollable CMS thumbnail tiles with no global AssetMgr mutation.
+//
+// Run in Daz Studio 6 (QtScript). Deploy to:
+//   Documents/DAZ 3D/Studio/My Library/Scripts/Mine/turbometabot/probes/
+//
+// Workflow:
+//   1) Type Check — confirm DzAssetItemModel, QListView, QSize constructible
+//   2) Bind Subset (24) — fast visual + log check
+//   3) Scroll gallery — verify CMS thumbs + labels
+//   4) Wire Clicks — log QModelIndex / asset relPath from model
+//   5) Bind Subset (250) or (1000) — capacity test; confirm AssetMgr unchanged
+//   6) Optional: Baseline AssetView — same container WITH globals for comparison
+//
+// SAFE: model.setItemsPerPage(N>0), QListView IconMode, setModel, clicked() logging.
+// NEVER: AssetMgr.setMaxItemsPerPage(0). Do NOT call setShowLargeIcons in no-globals path.
+//
+// Log tag: [AssetModel0hProbe]
+
+var AV0H = AV0H || {};
+
+AV0H.TAG = "[AssetModel0hProbe] ";
+AV0H.STATE_KEY = "__AssetModel0hProbeState";
+AV0H.CB_GROUP = "TurboMetaBotAssetModel0hProbe";
+AV0H.APP_NS = "__TurboMetaBotAssetModel0hProbe";
+
+AV0H.DLG_MARGIN = 14;
+AV0H.DLG_W = 960;
+AV0H.DLG_H = 780;
+AV0H.GALLERY_Y = 200;
+AV0H.GALLERY_H = 540;
+AV0H.TEST_CATEGORY = "Default/Poses/By Function/Standing";
+AV0H.POSES_PREFIX = "Default/Poses";
+AV0H.SUBSET_CAP = 24;
+AV0H.MEDIUM_CAP = 250;
+AV0H.LARGE_CAP = 1000;
+AV0H.ITEMS_PER_PAGE = 1000;
+AV0H.ICON_PX = 128;
+
+AV0H.VIEW_MODE_LIST = 0;
+AV0H.VIEW_MODE_ICON = 1;
+
+AV0H.log = function (msg) {
+	print(AV0H.TAG + msg);
+};
+
+AV0H.safeString = function (x) {
+	try {
+		return String(x);
+	} catch (e) {
+		return "";
+	}
+};
+
+AV0H.safeStringVal = function (v) {
+	if (v === null) {
+		return "null";
+	}
+	if (v === undefined) {
+		return "undefined";
+	}
+	if (typeof v === "boolean" || typeof v === "number") {
+		return String(v);
+	}
+	return AV0H.safeString(v);
+};
+
+AV0H.nowMs = function () {
+	try {
+		return Number(new Date().getTime());
+	} catch (e) {}
+	return 0;
+};
+
+AV0H.pumpEvents = function () {
+	try {
+		if (App.processEvents) {
+			App.processEvents();
+		} else if (App.doEvents) {
+			App.doEvents();
+		}
+	} catch (e) {}
+};
+
+AV0H.getState = function () {
+	try {
+		return App[AV0H.STATE_KEY];
+	} catch (e) {}
+	return null;
+};
+
+AV0H.getCallBackMgr = function () {
+	try {
+		if (App.getCallBackMgr) {
+			return App.getCallBackMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+AV0H.deleteCallBackGroup = function () {
+	var cbMgr = AV0H.getCallBackMgr();
+	if (!cbMgr) {
+		return;
+	}
+	try {
+		cbMgr.deleteCallBackGroup(AV0H.CB_GROUP);
+	} catch (e) {}
+};
+
+AV0H.wireCallBack = function (name, sender, signalSig, scriptCode) {
+	var cbMgr = AV0H.getCallBackMgr();
+	if (!cbMgr || !sender) {
+		return null;
+	}
+	try {
+		cbMgr.deleteCallBack(name);
+	} catch (eDel) {}
+	var cb = null;
+	try {
+		cb = cbMgr.createCallBack(name, scriptCode, true);
+		cb.setConnection(sender, signalSig, true);
+		cb.addToGroup(AV0H.CB_GROUP);
+		cb.setProcessAsEvent(false);
+	} catch (e) {
+		AV0H.log("WARN wire " + name + ": " + AV0H.safeString(e));
+	}
+	return cb;
+};
+
+AV0H.registerOnApp = function () {
+	try {
+		App[AV0H.APP_NS] = AV0H;
+	} catch (e) {}
+};
+
+AV0H.cbDispatch = function (methodName) {
+	try {
+		if (App[AV0H.APP_NS] && App[AV0H.APP_NS][methodName]) {
+			App[AV0H.APP_NS][methodName]();
+		}
+	} catch (e) {
+		AV0H.log("ERROR dispatch " + methodName + ": " + AV0H.safeString(e));
+	}
+};
+
+AV0H.appendLine = function (st, line) {
+	if (!st) {
+		return;
+	}
+	if (!st.lines) {
+		st.lines = [];
+	}
+	st.lines.push(line);
+	AV0H.log(line);
+};
+
+AV0H.renderResults = function (st) {
+	if (!st) {
+		return;
+	}
+	var text = (st.lines || []).join("\n");
+	if (text.length > 14000) {
+		text = text.substring(0, 14000) + "\n... (truncated — see Script IDE log)";
+	}
+	try {
+		if (st.txtResults && st.txtResults.setText) {
+			st.txtResults.setText(text);
+		} else if (st.txtResults) {
+			st.txtResults.text = text;
+		}
+	} catch (e) {}
+};
+
+AV0H.setStatus = function (st, msg) {
+	try {
+		if (st && st.lblStatus) {
+			st.lblStatus.text = msg;
+		}
+	} catch (e) {}
+};
+
+AV0H.hasCallable = function (obj, name) {
+	if (!obj) {
+		return false;
+	}
+	try {
+		return typeof obj[name] === "function";
+	} catch (e) {}
+	return false;
+};
+
+AV0H.typeExists = function (className) {
+	try {
+		return typeof eval(className) !== "undefined";
+	} catch (e) {
+		return false;
+	}
+};
+
+AV0H.tryConstruct = function (className, parent) {
+	var out = {
+		className: className,
+		exists: false,
+		created: false,
+		via: "",
+		error: "",
+		instance: null
+	};
+	if (!AV0H.typeExists(className)) {
+		out.error = "type missing";
+		return out;
+	}
+	out.exists = true;
+	var C = null;
+	try {
+		C = eval(className);
+	} catch (eEval) {
+		out.error = "eval failed: " + AV0H.safeString(eEval);
+		return out;
+	}
+	var attempts = [];
+	attempts.push({ label: "()", run: function () { return new C(); } });
+	if (parent) {
+		attempts.push({ label: "(parent)", run: function () { return new C(parent); } });
+	}
+	var errors = [];
+	var i;
+	for (i = 0; i < attempts.length; i++) {
+		try {
+			var inst = attempts[i].run();
+			if (inst) {
+				out.created = true;
+				out.instance = inst;
+				out.via = "new " + className + attempts[i].label;
+				out.error = "";
+				return out;
+			}
+			errors.push(attempts[i].label + ": returned null/undefined");
+		} catch (eCtor) {
+			errors.push(attempts[i].label + ": " + AV0H.safeString(eCtor));
+		}
+	}
+	out.error = errors.join("; ");
+	return out;
+};
+
+AV0H.describeTypeCheck = function (className, dlgParent) {
+	var cNull = AV0H.tryConstruct(className, null);
+	var cDlg = dlgParent ? AV0H.tryConstruct(className, dlgParent) : cNull;
+	if (!cNull.exists && !cDlg.exists) {
+		return className + ": MISSING";
+	}
+	if (cNull.created) {
+		return className + ": OK (" + cNull.via + ")";
+	}
+	if (cDlg.created) {
+		return className + ": OK (" + cDlg.via + ")";
+	}
+	return className + ": type exists, NOT constructible from script — () [" +
+		(cNull.error || "fail") + "]; (dlg) [" + (cDlg.error || "fail") + "]";
+};
+
+AV0H.getAssetMgr = function () {
+	try {
+		if (App.getAssetMgr) {
+			return App.getAssetMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+AV0H.readAssetMgrSnapshot = function () {
+	var am = AV0H.getAssetMgr();
+	var snap = {
+		showLargeIcons: null,
+		maxItemsPerPage: null
+	};
+	if (!am) {
+		return snap;
+	}
+	try {
+		if (AV0H.hasCallable(am, "showLargeIcons")) {
+			snap.showLargeIcons = !!am.showLargeIcons();
+		}
+	} catch (e0) {}
+	try {
+		if (AV0H.hasCallable(am, "getNumMaxItemsPerPage")) {
+			snap.maxItemsPerPage = Number(am.getNumMaxItemsPerPage());
+		} else if (AV0H.hasCallable(am, "getMaxItemsPerPage")) {
+			snap.maxItemsPerPage = Number(am.getMaxItemsPerPage());
+		}
+	} catch (e1) {}
+	return snap;
+};
+
+AV0H.formatAssetMgrSnapshot = function (snap) {
+	snap = snap || {};
+	return "showLargeIcons=" + AV0H.safeStringVal(snap.showLargeIcons) +
+		" maxItemsPerPage=" + AV0H.safeStringVal(snap.maxItemsPerPage);
+};
+
+AV0H.logAssetMgrSnapshot = function (st, label) {
+	var snap = AV0H.readAssetMgrSnapshot();
+	AV0H.appendLine(st, label + ": " + AV0H.formatAssetMgrSnapshot(snap));
+	return snap;
+};
+
+AV0H.snapshotsEqual = function (a, b) {
+	if (!a || !b) {
+		return false;
+	}
+	return a.showLargeIcons === b.showLargeIcons &&
+		a.maxItemsPerPage === b.maxItemsPerPage;
+};
+
+AV0H.getContainerName = function (node) {
+	if (!node) {
+		return "";
+	}
+	try {
+		if (node.getContainerName) {
+			return AV0H.safeString(node.getContainerName());
+		}
+	} catch (e0) {}
+	try {
+		return AV0H.safeString(node.containerName);
+	} catch (e1) {}
+	return "";
+};
+
+AV0H.findChildContainerByName = function (parent, childName) {
+	if (!parent) {
+		return null;
+	}
+	var n = 0;
+	try {
+		n = parent.getNumChildContainers();
+	} catch (e0) {}
+	childName = AV0H.safeString(childName).toLowerCase();
+	var i;
+	for (i = 0; i < n; i++) {
+		var ch = null;
+		try {
+			ch = parent.getChildContainer(i);
+		} catch (e1) {}
+		if (!ch) {
+			continue;
+		}
+		if (AV0H.getContainerName(ch).toLowerCase() === childName) {
+			return ch;
+		}
+	}
+	return null;
+};
+
+AV0H.getDefaultPosesNode = function (assetMgr) {
+	if (!assetMgr) {
+		return null;
+	}
+	var root = null;
+	try {
+		root = assetMgr.getCategories();
+	} catch (e) {}
+	if (!root) {
+		return null;
+	}
+	var defNode = AV0H.findChildContainerByName(root, "Default");
+	if (!defNode) {
+		return null;
+	}
+	return AV0H.findChildContainerByName(defNode, "Poses");
+};
+
+AV0H.findCategoryNodeByPath = function (posesNode, fullPath) {
+	fullPath = AV0H.safeString(fullPath).replace(/\\/g, "/");
+	if (!posesNode || !fullPath) {
+		return null;
+	}
+	if (fullPath === AV0H.POSES_PREFIX) {
+		return posesNode;
+	}
+	var prefix = AV0H.POSES_PREFIX + "/";
+	if (fullPath.indexOf(prefix) !== 0) {
+		return null;
+	}
+	var rest = fullPath.substring(prefix.length);
+	var parts = rest.split("/");
+	var node = posesNode;
+	var pi;
+	for (pi = 0; pi < parts.length; pi++) {
+		var seg = AV0H.safeString(parts[pi]);
+		if (!seg) {
+			continue;
+		}
+		node = AV0H.findChildContainerByName(node, seg);
+		if (!node) {
+			return null;
+		}
+	}
+	return node;
+};
+
+AV0H.resolveContainer = function (path) {
+	var am = AV0H.getAssetMgr();
+	if (!am) {
+		return { ok: false, err: "AssetMgr unavailable" };
+	}
+	var poses = AV0H.getDefaultPosesNode(am);
+	if (!poses) {
+		return { ok: false, err: "Could not resolve Default/Poses node" };
+	}
+	path = path || AV0H.TEST_CATEGORY;
+	var node = AV0H.findCategoryNodeByPath(poses, path);
+	if (!node) {
+		return { ok: false, err: "Category not found: " + path };
+	}
+	var numAssets = -1;
+	try {
+		numAssets = node.getNumAssets();
+	} catch (e) {}
+	return {
+		ok: true,
+		container: node,
+		path: path,
+		numAssets: numAssets
+	};
+};
+
+AV0H.collectAssetsFromContainer = function (sourceNode, cap, dufOnly) {
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AV0H.SUBSET_CAP;
+	}
+	var out = [];
+	if (!sourceNode) {
+		return out;
+	}
+	var n = 0;
+	try {
+		n = sourceNode.getNumAssets();
+	} catch (e0) {}
+	var i;
+	for (i = 0; i < n && out.length < cap; i++) {
+		var asset = null;
+		try {
+			asset = sourceNode.getAsset(i);
+		} catch (e1) {}
+		if (!asset) {
+			continue;
+		}
+		var rel = "";
+		try {
+			rel = AV0H.safeString(asset.getRelativeFilePath());
+		} catch (e2) {}
+		if (dufOnly && (!rel || !/\.duf$/i.test(rel))) {
+			continue;
+		}
+		out.push({ asset: asset, rel: rel });
+		if ((out.length % 32) === 0) {
+			AV0H.pumpEvents();
+		}
+	}
+	return out;
+};
+
+AV0H.buildManualSearchContainer = function (st, sourceNode, cap) {
+	if (typeof DzSearchContainer === "undefined") {
+		AV0H.appendLine(st, "DzSearchContainer type missing");
+		return null;
+	}
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AV0H.SUBSET_CAP;
+	}
+	var sc = null;
+	try {
+		sc = new DzSearchContainer("TurboMetaBot0hProbe");
+	} catch (e0) {
+		AV0H.appendLine(st, "DzSearchContainer construct FAILED: " + AV0H.safeString(e0));
+		return null;
+	}
+	if (!sourceNode) {
+		return sc;
+	}
+	if (!AV0H.hasCallable(sc, "insertAsset")) {
+		AV0H.appendLine(st, "DzSearchContainer.insertAsset missing");
+		return sc;
+	}
+
+	var assets = AV0H.collectAssetsFromContainer(sourceNode, cap, true);
+	if (assets.length === 0) {
+		AV0H.appendLine(st, "WARN: 0 DUF via relPath filter — retrying without extension filter");
+		assets = AV0H.collectAssetsFromContainer(sourceNode, cap, false);
+	}
+	AV0H.appendLine(st, "Collected " + assets.length + " assets for subset (cap " + cap + ")");
+
+	var inserted = 0;
+	var i;
+	for (i = 0; i < assets.length; i++) {
+		try {
+			sc.insertAsset(assets[i].asset);
+			inserted++;
+		} catch (eIns) {
+			AV0H.appendLine(st, "insertAsset[" + i + "] FAILED: " + AV0H.safeString(eIns));
+			break;
+		}
+		if ((inserted % 16) === 0) {
+			AV0H.pumpEvents();
+		}
+	}
+	try {
+		if (AV0H.hasCallable(sc, "update")) {
+			sc.update();
+		}
+	} catch (eUp) {}
+	try {
+		if (AV0H.hasCallable(sc, "getNumAssets")) {
+			AV0H.appendLine(st, "SearchContainer.getNumAssets() = " + sc.getNumAssets());
+		}
+	} catch (eNum) {}
+	AV0H.appendLine(st, "DzSearchContainer: insertAsset succeeded for " + inserted + " assets");
+	return sc;
+};
+
+AV0H.hideAssetView = function (st) {
+	if (!st || !st.assetView) {
+		return;
+	}
+	try {
+		st.assetView.visible = false;
+	} catch (e) {}
+};
+
+AV0H.showListView = function (st) {
+	if (!st || !st.listView) {
+		return;
+	}
+	try {
+		st.listView.visible = true;
+		AV0H.layoutListView(st);
+	} catch (e) {}
+};
+
+AV0H.ensureListView = function (st) {
+	if (!st || !st.dlg) {
+		return false;
+	}
+	if (st.listView) {
+		return true;
+	}
+	var c = AV0H.tryConstruct("QListView", st.dlg);
+	if (!c.created) {
+		AV0H.appendLine(st, "QListView construct FAILED: " + c.error);
+		return false;
+	}
+	st.listView = c.instance;
+	AV0H.layoutListView(st);
+	AV0H.appendLine(st, "Created QListView via " + c.via);
+	return true;
+};
+
+AV0H.layoutListView = function (st) {
+	if (!st || !st.listView) {
+		return;
+	}
+	var m = AV0H.DLG_MARGIN;
+	var w = AV0H.DLG_W - (m * 2);
+	try {
+		st.listView.setGeometry(m, AV0H.GALLERY_Y, w, AV0H.GALLERY_H);
+		st.listView.visible = true;
+	} catch (e) {}
+};
+
+AV0H.ensureAssetModel = function (st) {
+	if (st.assetModel) {
+		return st.assetModel;
+	}
+	var modelClasses = [
+		"DzAssetItemModel",
+		"DzAssetContainerItemModel",
+		"DzPagedAssetContainerItemModel"
+	];
+	var i;
+	for (i = 0; i < modelClasses.length; i++) {
+		var cn = modelClasses[i];
+		var c = AV0H.tryConstruct(cn, null);
+		if (c.created) {
+			st.assetModelClass = cn;
+			st.assetModel = c.instance;
+			AV0H.appendLine(st, "Using " + cn + " via " + c.via);
+			return st.assetModel;
+		}
+	}
+	AV0H.appendLine(st, "No constructible asset item model (tried " + modelClasses.join(", ") + ")");
+	return null;
+};
+
+AV0H.configureListViewIconMode = function (st) {
+	if (!st || !st.listView) {
+		return;
+	}
+	var lv = st.listView;
+	var ok = 0;
+	try {
+		if (lv.viewMode !== undefined) {
+			lv.viewMode = AV0H.VIEW_MODE_ICON;
+			AV0H.appendLine(st, "QListView.viewMode = IconMode(" + AV0H.VIEW_MODE_ICON + ")");
+			ok++;
+		}
+	} catch (eVm) {
+		AV0H.appendLine(st, "viewMode IconMode FAILED: " + AV0H.safeString(eVm));
+	}
+	try {
+		if (lv.setViewMode) {
+			lv.setViewMode(AV0H.VIEW_MODE_ICON);
+			AV0H.appendLine(st, "QListView.setViewMode(IconMode): OK");
+			ok++;
+		}
+	} catch (eSvm) {}
+	try {
+		if (lv.setWrapping !== undefined) {
+			lv.setWrapping(true);
+			AV0H.appendLine(st, "QListView.setWrapping(true): OK");
+		} else if (lv.wrapping !== undefined) {
+			lv.wrapping = true;
+			AV0H.appendLine(st, "QListView.wrapping = true: OK");
+		}
+	} catch (eWrap) {}
+	try {
+		if (lv.setResizeMode && typeof QListView !== "undefined") {
+			// QListView.Adjust = 0, Fixed = 1 — try Adjust for flowing grid
+			lv.setResizeMode(0);
+			AV0H.appendLine(st, "QListView.setResizeMode(Adjust): OK");
+		}
+	} catch (eRm) {}
+	try {
+		if (lv.setUniformItemSizes) {
+			lv.setUniformItemSizes(true);
+		}
+	} catch (eUni) {}
+	try {
+		if (lv.setSpacing) {
+			lv.setSpacing(4);
+		}
+	} catch (eSp) {}
+	try {
+		if (lv.setIconSize && typeof QSize !== "undefined") {
+			lv.setIconSize(new QSize(AV0H.ICON_PX, AV0H.ICON_PX));
+			AV0H.appendLine(st, "QListView.setIconSize(" + AV0H.ICON_PX + "): OK");
+		}
+	} catch (eIs) {
+		AV0H.appendLine(st, "setIconSize FAILED: " + AV0H.safeString(eIs));
+	}
+	try {
+		if (lv.setGridSize && typeof QSize !== "undefined") {
+			lv.setGridSize(new QSize(AV0H.ICON_PX + 16, AV0H.ICON_PX + 36));
+			AV0H.appendLine(st, "QListView.setGridSize(" + (AV0H.ICON_PX + 16) + "x" + (AV0H.ICON_PX + 36) + "): OK");
+		}
+	} catch (eGs) {}
+	try {
+		if (lv.setWordWrap) {
+			lv.setWordWrap(true);
+		}
+	} catch (eWw) {}
+	return ok > 0;
+};
+
+AV0H.logModelStats = function (st, model, label) {
+	if (!model) {
+		AV0H.appendLine(st, label + ": no model");
+		return;
+	}
+	var fields = [
+		["rowCount", []],
+		["getItemsPerPage", []],
+		["getNumPages", []],
+		["getCurrentPage", []],
+		["getTotalNumberOfAssets", []]
+	];
+	var i;
+	for (i = 0; i < fields.length; i++) {
+		var name = fields[i][0];
+		if (!AV0H.hasCallable(model, name)) {
+			continue;
+		}
+		try {
+			AV0H.appendLine(st, label + "." + name + "() = " +
+				AV0H.safeStringVal(model[name]()));
+		} catch (e) {
+			AV0H.appendLine(st, label + "." + name + "() FAILED: " + AV0H.safeString(e));
+		}
+	}
+};
+
+AV0H.setModelItemsPerPage = function (st, model, n) {
+	n = Number(n);
+	if (isNaN(n) || n <= 0) {
+		AV0H.appendLine(st, "WARN: refusing setItemsPerPage(" + n + ") — must be > 0");
+		return false;
+	}
+	if (!model || !AV0H.hasCallable(model, "setItemsPerPage")) {
+		AV0H.appendLine(st, "model.setItemsPerPage missing");
+		return false;
+	}
+	try {
+		model.setItemsPerPage(n);
+		AV0H.appendLine(st, "model.setItemsPerPage(" + n + "): OK");
+		return true;
+	} catch (e) {
+		AV0H.appendLine(st, "model.setItemsPerPage FAILED: " + AV0H.safeString(e));
+		return false;
+	}
+};
+
+AV0H.bindModelToListView = function (st, model, container, itemsPerPage) {
+	if (!st || !model || !container) {
+		return false;
+	}
+	if (!AV0H.ensureListView(st)) {
+		return false;
+	}
+	AV0H.hideAssetView(st);
+	AV0H.showListView(st);
+	AV0H.configureListViewIconMode(st);
+
+	var t0 = AV0H.nowMs();
+	try {
+		if (AV0H.hasCallable(model, "setContainer")) {
+			model.setContainer(container);
+			AV0H.appendLine(st, "model.setContainer(): OK in " + (AV0H.nowMs() - t0) + " ms");
+		} else {
+			AV0H.appendLine(st, "model.setContainer missing");
+			return false;
+		}
+	} catch (eSet) {
+		AV0H.appendLine(st, "model.setContainer FAILED: " + AV0H.safeString(eSet));
+		return false;
+	}
+
+	AV0H.setModelItemsPerPage(st, model, itemsPerPage || AV0H.ITEMS_PER_PAGE);
+
+	try {
+		if (AV0H.hasCallable(model, "setShowAssetToolTip")) {
+			model.setShowAssetToolTip(true);
+		}
+	} catch (eTip) {}
+	try {
+		if (AV0H.hasCallable(model, "updateAssets")) {
+			model.updateAssets();
+			AV0H.appendLine(st, "model.updateAssets(): OK");
+		}
+	} catch (eUp) {}
+
+	var wired = false;
+	try {
+		if (st.listView.setModel) {
+			st.listView.setModel(model);
+			wired = true;
+			AV0H.appendLine(st, "QListView.setModel(assetModel): OK");
+		}
+	} catch (eWire) {
+		AV0H.appendLine(st, "QListView.setModel FAILED: " + AV0H.safeString(eWire));
+	}
+	if (!wired) {
+		return false;
+	}
+
+	AV0H.pumpEvents();
+	AV0H.logModelStats(st, model, st.assetModelClass || "model");
+	return true;
+};
+
+AV0H.bindNoGlobals = function (st, cap, itemsPerPage) {
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AV0H.SUBSET_CAP;
+	}
+	itemsPerPage = Number(itemsPerPage);
+	if (isNaN(itemsPerPage) || itemsPerPage <= 0) {
+		itemsPerPage = AV0H.ITEMS_PER_PAGE;
+	}
+
+	st.lines = [];
+	AV0H.appendLine(st, "=== Bind model + QListView IconMode (NO AssetMgr globals) ===");
+	AV0H.appendLine(st, "cap=" + cap + " itemsPerPage=" + itemsPerPage);
+
+	var snapBefore = AV0H.logAssetMgrSnapshot(st, "AssetMgr BEFORE");
+
+	var sample = st.sample || AV0H.resolveContainer(AV0H.TEST_CATEGORY);
+	if (!sample.ok) {
+		AV0H.appendLine(st, "Resolve FAILED: " + sample.err);
+		AV0H.renderResults(st);
+		return;
+	}
+	st.sample = sample;
+	AV0H.appendLine(st, "Category: " + sample.path + " getNumAssets()=" + sample.numAssets);
+
+	var sc = AV0H.buildManualSearchContainer(st, sample.container, cap);
+	if (!sc) {
+		AV0H.renderResults(st);
+		return;
+	}
+	st.searchContainer = sc;
+
+	var model = AV0H.ensureAssetModel(st);
+	if (!model) {
+		AV0H.renderResults(st);
+		return;
+	}
+
+	if (!AV0H.bindModelToListView(st, model, sc, itemsPerPage)) {
+		AV0H.renderResults(st);
+		return;
+	}
+
+	var snapAfter = AV0H.logAssetMgrSnapshot(st, "AssetMgr AFTER");
+	if (AV0H.snapshotsEqual(snapBefore, snapAfter)) {
+		AV0H.appendLine(st, "PASS: AssetMgr globals UNCHANGED");
+	} else {
+		AV0H.appendLine(st, "WARN: AssetMgr globals CHANGED — investigate side effects");
+	}
+
+	AV0H.appendLine(st, "");
+	AV0H.appendLine(st, "VISUAL CHECK: CMS thumbnail tiles + labels in icon grid?");
+	AV0H.appendLine(st, "Scroll with wheel — count visible tiles vs cap " + cap + ".");
+	AV0H.appendLine(st, "Optional: Wire Clicks, then click a tile.");
+	AV0H.setStatus(st, "Model bound (" + cap + " assets, page " + itemsPerPage + ") — no globals touched.");
+	AV0H.renderResults(st);
+};
+
+AV0H.unwireListViewCallbacks = function (st) {
+	if (!st) {
+		return;
+	}
+	var names = ["TC_AV0H_Clicked", "TC_AV0H_DoubleClicked", "TC_AV0H_Activated"];
+	var i;
+	for (i = 0; i < names.length; i++) {
+		try {
+			var cbMgr = AV0H.getCallBackMgr();
+			if (cbMgr) {
+				cbMgr.deleteCallBack(names[i]);
+			}
+		} catch (e) {}
+	}
+	st.clicksWired = false;
+};
+
+AV0H.onListViewClicked = function (isDouble) {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	var cbMgr = AV0H.getCallBackMgr();
+	var cb = null;
+	try {
+		if (cbMgr && cbMgr.getCallBack) {
+			cb = cbMgr.getCallBack(isDouble ? "TC_AV0H_DoubleClicked" : "TC_AV0H_Clicked");
+		}
+	} catch (eCb) {}
+	var arg0 = null;
+	try {
+		if (cb && cb.getArg) {
+			arg0 = cb.getArg(0);
+		}
+	} catch (eArg) {}
+
+	AV0H.log((isDouble ? "DOUBLE-CLICK" : "CLICK") + " arg0 type=" + typeof arg0);
+
+	var rel = "";
+	var row = -1;
+	var model = st.assetModel;
+
+	if (arg0 !== null && arg0 !== undefined) {
+		try {
+			if (model && AV0H.hasCallable(model, "getAsset")) {
+				var asset = model.getAsset(arg0);
+				if (asset && asset.getRelativeFilePath) {
+					rel = AV0H.safeString(asset.getRelativeFilePath());
+				}
+			}
+		} catch (eAsset) {
+			AV0H.log("model.getAsset(index) FAILED: " + AV0H.safeString(eAsset));
+		}
+		try {
+			if (model && AV0H.hasCallable(model, "getIndex") && arg0.row !== undefined) {
+				row = Number(model.getIndex(arg0.row));
+			} else if (model && AV0H.hasCallable(model, "getIndex")) {
+				row = Number(model.getIndex(Number(arg0)));
+			}
+		} catch (eRow) {}
+		try {
+			if (!rel && arg0.getRelativeFilePath) {
+				rel = AV0H.safeString(arg0.getRelativeFilePath());
+			}
+		} catch (eRel) {}
+	}
+
+	AV0H.appendLine(st, (isDouble ? "doubleClicked" : "clicked") +
+		" row=" + row + " relPath=" + (rel || "(unresolved)"));
+	AV0H.setStatus(st, (isDouble ? "Double-click: " : "Click: ") + (rel || "see log"));
+	AV0H.renderResults(st);
+};
+
+AV0H.onBtnWireClicks = function () {
+	var st = AV0H.getState();
+	if (!st || !st.listView) {
+		AV0H.appendLine(st, "Wire Clicks: bind model gallery first");
+		AV0H.renderResults(st);
+		return;
+	}
+	AV0H.unwireListViewCallbacks(st);
+	AV0H.wireCallBack("TC_AV0H_Clicked", st.listView, "clicked(QModelIndex)",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onListViewSingleClick");');
+	AV0H.wireCallBack("TC_AV0H_DoubleClicked", st.listView, "doubleClicked(QModelIndex)",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onListViewDoubleClick");');
+	AV0H.wireCallBack("TC_AV0H_Activated", st.listView, "activated(QModelIndex)",
+		'App.__TurboMetaBotAssetModel0hProbe.onListViewActivatedLog();');
+	st.clicksWired = true;
+	AV0H.appendLine(st, "Wired QListView clicked / doubleClicked / activated");
+	AV0H.setStatus(st, "Clicks wired — click tiles and watch log.");
+	AV0H.renderResults(st);
+};
+
+AV0H.onListViewSingleClick = function () {
+	AV0H.onListViewClicked(false);
+};
+
+AV0H.onListViewDoubleClick = function () {
+	AV0H.onListViewClicked(true);
+};
+
+AV0H.onListViewActivatedLog = function () {
+	var st = AV0H.getState();
+	AV0H.log("activated(QModelIndex) fired");
+	if (st) {
+		AV0H.appendLine(st, "activated(QModelIndex) fired");
+		AV0H.renderResults(st);
+	}
+};
+
+AV0H.onBtnTypeCheck = function () {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	st.lines = [];
+	AV0H.appendLine(st, "=== Phase 0h type check ===");
+	var types = [
+		"DzAssetItemModel", "DzAssetContainerItemModel",
+		"DzPagedAssetContainerItemModel", "DzSearchContainer",
+		"QListView", "QListWidget", "QSize", "DzAssetView", "DzListView"
+	];
+	var i;
+	var modelOk = false;
+	var viewOk = false;
+	for (i = 0; i < types.length; i++) {
+		var line = AV0H.describeTypeCheck(types[i], st.dlg);
+		AV0H.appendLine(st, line);
+		if (types[i] === "DzAssetItemModel" || types[i] === "DzAssetContainerItemModel") {
+			if (line.indexOf(": OK (") >= 0) {
+				modelOk = true;
+			}
+		}
+		if (types[i] === "QListView" || types[i] === "QListWidget") {
+			if (line.indexOf(": OK (") >= 0) {
+				viewOk = true;
+			}
+		}
+	}
+	AV0H.logAssetMgrSnapshot(st, "AssetMgr now");
+	AV0H.appendLine(st, "");
+	if (modelOk && viewOk) {
+		AV0H.appendLine(st, "VERDICT: Option B viable — try Bind 24.");
+	} else {
+		AV0H.appendLine(st, "VERDICT: Option B BLOCKED in QtScript on this runtime.");
+		AV0H.appendLine(st, "  DzAssetItemModel / QListView are plugin-only (C++ SDK).");
+		AV0H.appendLine(st, "  Script-only tiled gallery remains DzAssetView + AssetMgr globals,");
+		AV0H.appendLine(st, "  or native TurboMetaBot gallery plugin (see docs/HANDOFF.md).");
+		AV0H.appendLine(st, "  Bind buttons will fail until plugin ships.");
+	}
+	AV0H.setStatus(st, modelOk && viewOk ?
+		"Types OK — try Bind 24." : "Option B blocked — plugin path required.");
+	AV0H.renderResults(st);
+};
+
+AV0H.onBtnBind24 = function () {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	AV0H.bindNoGlobals(st, AV0H.SUBSET_CAP, AV0H.ITEMS_PER_PAGE);
+};
+
+AV0H.onBtnBind250 = function () {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	AV0H.bindNoGlobals(st, AV0H.MEDIUM_CAP, AV0H.ITEMS_PER_PAGE);
+};
+
+AV0H.onBtnBind1000 = function () {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	AV0H.bindNoGlobals(st, AV0H.LARGE_CAP, AV0H.ITEMS_PER_PAGE);
+};
+
+AV0H.onBtnSetPage1000 = function () {
+	var st = AV0H.getState();
+	if (!st || !st.assetModel) {
+		AV0H.appendLine(st, "Bind model first");
+		AV0H.renderResults(st);
+		return;
+	}
+	AV0H.appendLine(st, "=== setItemsPerPage(1000) on current model ===");
+	AV0H.setModelItemsPerPage(st, st.assetModel, AV0H.ITEMS_PER_PAGE);
+	AV0H.logModelStats(st, st.assetModel, st.assetModelClass || "model");
+	try {
+		if (AV0H.hasCallable(st.assetModel, "updateAssets")) {
+			st.assetModel.updateAssets();
+		}
+	} catch (e) {}
+	AV0H.pumpEvents();
+	AV0H.setStatus(st, "itemsPerPage set to " + AV0H.ITEMS_PER_PAGE);
+	AV0H.renderResults(st);
+};
+
+AV0H.onBtnLogAssetMgr = function () {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	AV0H.appendLine(st, "=== AssetMgr snapshot ===");
+	AV0H.logAssetMgrSnapshot(st, "AssetMgr");
+	AV0H.renderResults(st);
+};
+
+AV0H.ensureAssetView = function (st) {
+	if (!st || !st.dlg) {
+		return false;
+	}
+	if (st.assetView) {
+		return true;
+	}
+	if (typeof DzAssetView === "undefined") {
+		AV0H.appendLine(st, "DzAssetView type missing");
+		return false;
+	}
+	try {
+		st.assetView = new DzAssetView(st.dlg);
+		var m = AV0H.DLG_MARGIN;
+		var w = AV0H.DLG_W - (m * 2);
+		st.assetView.setGeometry(m, AV0H.GALLERY_Y, w, AV0H.GALLERY_H);
+		st.assetView.visible = false;
+		AV0H.appendLine(st, "Created DzAssetView (hidden until baseline test)");
+		return true;
+	} catch (e) {
+		AV0H.appendLine(st, "DzAssetView construct FAILED: " + AV0H.safeString(e));
+		return false;
+	}
+};
+
+AV0H.onBtnBaselineAssetView = function () {
+	var st = AV0H.getState();
+	if (!st) {
+		return;
+	}
+	st.baselineTouchedGlobals = true;
+	AV0H.appendLine(st, "=== BASELINE: DzAssetView + AssetMgr globals (comparison only) ===");
+	AV0H.appendLine(st, "This path TOUCHES globals — for visual comparison vs model path.");
+
+	if (!AV0H.ensureAssetView(st)) {
+		AV0H.renderResults(st);
+		return;
+	}
+	try {
+		if (st.listView) {
+			st.listView.visible = false;
+		}
+	} catch (eHide) {}
+
+	var sample = st.sample || AV0H.resolveContainer(AV0H.TEST_CATEGORY);
+	if (!sample.ok) {
+		AV0H.appendLine(st, "Resolve FAILED: " + sample.err);
+		AV0H.renderResults(st);
+		return;
+	}
+	st.sample = sample;
+
+	var sc = st.searchContainer ||
+		AV0H.buildManualSearchContainer(st, sample.container, AV0H.SUBSET_CAP);
+	if (!sc) {
+		AV0H.renderResults(st);
+		return;
+	}
+
+	var am = AV0H.getAssetMgr();
+	if (am && AV0H.hasCallable(am, "setShowLargeIcons")) {
+		try {
+			am.setShowLargeIcons(true);
+			AV0H.appendLine(st, "AssetMgr.setShowLargeIcons(true): OK [GLOBAL]");
+		} catch (eLi) {}
+	}
+	if (am && AV0H.hasCallable(am, "setMaxItemsPerPage")) {
+		try {
+			var n = Math.max(AV0H.SUBSET_CAP, AV0H.ITEMS_PER_PAGE, 250);
+			am.setMaxItemsPerPage(n);
+			AV0H.appendLine(st, "AssetMgr.setMaxItemsPerPage(" + n + "): OK [GLOBAL]");
+		} catch (ePg) {}
+	}
+
+	try {
+		st.assetView.visible = true;
+		st.assetView.setContainer(sc);
+		AV0H.appendLine(st, "DzAssetView.setContainer(): OK");
+	} catch (eBind) {
+		AV0H.appendLine(st, "DzAssetView.setContainer FAILED: " + AV0H.safeString(eBind));
+	}
+
+	AV0H.logAssetMgrSnapshot(st, "AssetMgr after baseline bind");
+	AV0H.appendLine(st, "Compare visuals to model+QListView path. Close probe to restore if needed.");
+	AV0H.setStatus(st, "Baseline AssetView — globals touched.");
+	AV0H.renderResults(st);
+};
+
+AV0H.restoreAssetMgrIfSaved = function (st) {
+	if (!st) {
+		return;
+	}
+	if (st.baselineTouchedGlobals && st.savedAssetMgr) {
+		var am = AV0H.getAssetMgr();
+		if (!am) {
+			return;
+		}
+		try {
+			if (st.savedAssetMgr.showLargeIcons !== null &&
+				AV0H.hasCallable(am, "setShowLargeIcons")) {
+				am.setShowLargeIcons(!!st.savedAssetMgr.showLargeIcons);
+			}
+		} catch (e0) {}
+		try {
+			if (st.savedAssetMgr.maxItemsPerPage !== null &&
+				AV0H.hasCallable(am, "setMaxItemsPerPage")) {
+				var pg = Number(st.savedAssetMgr.maxItemsPerPage);
+				if (isNaN(pg) || pg <= 0) {
+					pg = 250;
+				}
+				am.setMaxItemsPerPage(pg);
+			}
+		} catch (e1) {}
+		AV0H.log("Restored AssetMgr from saved snapshot (baseline test may have changed globals).");
+	}
+};
+
+AV0H.onClose = function () {
+	var st = AV0H.getState();
+	AV0H.unwireListViewCallbacks(st);
+	AV0H.restoreAssetMgrIfSaved(st);
+	AV0H.deleteCallBackGroup();
+	try {
+		if (st && st.dlg) {
+			try {
+				st.dlg.hide();
+			} catch (e0) {}
+			try {
+				st.dlg.close();
+			} catch (e1) {}
+		}
+		App[AV0H.STATE_KEY] = null;
+		App[AV0H.APP_NS] = null;
+	} catch (e) {}
+	AV0H.log("Closed.");
+};
+
+AV0H.buildUi = function (st) {
+	var dlg = st.dlg;
+	var m = AV0H.DLG_MARGIN;
+	var y = 8;
+
+	st.lblTitle = new DzLabel(dlg);
+	try {
+		st.lblTitle.text = "Phase 0h — DzAssetItemModel + QListView IconMode (no AssetMgr globals)";
+	} catch (eT) {}
+	st.lblTitle.setGeometry(m, y, 920, 20);
+	y += 22;
+
+	st.lblWarn = new DzLabel(dlg);
+	try {
+		st.lblWarn.wordWrap = true;
+		st.lblWarn.text = "Primary test: model.setItemsPerPage(1000+) + IconMode. Do NOT use setMaxItemsPerPage(0). Baseline button touches globals for comparison.";
+	} catch (eW) {}
+	st.lblWarn.setGeometry(m, y, 920, 32);
+	y += 36;
+
+	st.lblStatus = new DzLabel(dlg);
+	try {
+		st.lblStatus.wordWrap = true;
+		st.lblStatus.text = "Start with Type Check, then Bind Subset (24).";
+	} catch (eS) {}
+	st.lblStatus.setGeometry(m, y, 920, 28);
+	y += 32;
+
+	var bx = m;
+	var by = y;
+	st.btnType = new DzPushButton(dlg);
+	try { st.btnType.text = "Type Check"; } catch (e0) {}
+	st.btnType.setGeometry(bx, by, 90, 26);
+	bx += 96;
+
+	st.btnBind24 = new DzPushButton(dlg);
+	try { st.btnBind24.text = "Bind 24"; } catch (e1) {}
+	st.btnBind24.setGeometry(bx, by, 70, 26);
+	bx += 76;
+
+	st.btnBind250 = new DzPushButton(dlg);
+	try { st.btnBind250.text = "Bind 250"; } catch (e2) {}
+	st.btnBind250.setGeometry(bx, by, 70, 26);
+	bx += 76;
+
+	st.btnBind1000 = new DzPushButton(dlg);
+	try { st.btnBind1000.text = "Bind 1000"; } catch (e3) {}
+	st.btnBind1000.setGeometry(bx, by, 76, 26);
+	bx += 82;
+
+	st.btnPage1000 = new DzPushButton(dlg);
+	try { st.btnPage1000.text = "Page=1000"; } catch (e4) {}
+	st.btnPage1000.setGeometry(bx, by, 80, 26);
+	bx += 86;
+
+	st.btnWire = new DzPushButton(dlg);
+	try { st.btnWire.text = "Wire Clicks"; } catch (e5) {}
+	st.btnWire.setGeometry(bx, by, 86, 26);
+	bx += 92;
+
+	st.btnAssetMgr = new DzPushButton(dlg);
+	try { st.btnAssetMgr.text = "Log AssetMgr"; } catch (e6) {}
+	st.btnAssetMgr.setGeometry(bx, by, 96, 26);
+	bx += 102;
+
+	st.btnBaseline = new DzPushButton(dlg);
+	try { st.btnBaseline.text = "Baseline AV"; } catch (e7) {}
+	st.btnBaseline.setGeometry(bx, by, 86, 26);
+	bx += 92;
+
+	st.btnClose = new DzPushButton(dlg);
+	try { st.btnClose.text = "Close"; } catch (e8) {}
+	st.btnClose.setGeometry(bx, by, 70, 26);
+
+	y += 34;
+	st.txtResults = null;
+	try {
+		st.txtResults = new DzTextEdit(dlg);
+		st.txtResults.setGeometry(m, y, 920, AV0H.GALLERY_Y - y - 8);
+	} catch (eTe) {}
+};
+
+AV0H.start = function () {
+	if (App[AV0H.STATE_KEY]) {
+		AV0H.onClose();
+	}
+	AV0H.deleteCallBackGroup();
+
+	var dlgParent = null;
+	try {
+		if (App.getDialogParent) {
+			dlgParent = App.getDialogParent();
+		}
+	} catch (eP) {}
+
+	var dlg = null;
+	try {
+		dlg = dlgParent ? new DzDialog(dlgParent) : new DzDialog();
+	} catch (eDlg) {
+		dlg = new DzDialog();
+	}
+	try {
+		dlg.windowTitle = "Asset Model Icon Probe (0h)";
+		dlg.modal = false;
+	} catch (eW) {}
+	dlg.setGeometry(80, 40, AV0H.DLG_W, AV0H.DLG_H);
+
+	var st = {
+		dlg: dlg,
+		lines: [],
+		listView: null,
+		assetModel: null,
+		assetModelClass: "",
+		assetView: null,
+		searchContainer: null,
+		sample: null,
+		clicksWired: false,
+		baselineTouchedGlobals: false,
+		savedAssetMgr: AV0H.readAssetMgrSnapshot()
+	};
+
+	AV0H.buildUi(st);
+	App[AV0H.STATE_KEY] = st;
+	AV0H.registerOnApp();
+
+	AV0H.wireCallBack("TC_AV0H_Type", st.btnType, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnTypeCheck");');
+	AV0H.wireCallBack("TC_AV0H_B24", st.btnBind24, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnBind24");');
+	AV0H.wireCallBack("TC_AV0H_B250", st.btnBind250, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnBind250");');
+	AV0H.wireCallBack("TC_AV0H_B1000", st.btnBind1000, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnBind1000");');
+	AV0H.wireCallBack("TC_AV0H_Page", st.btnPage1000, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnSetPage1000");');
+	AV0H.wireCallBack("TC_AV0H_Wire", st.btnWire, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnWireClicks");');
+	AV0H.wireCallBack("TC_AV0H_AM", st.btnAssetMgr, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnLogAssetMgr");');
+	AV0H.wireCallBack("TC_AV0H_Base", st.btnBaseline, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onBtnBaselineAssetView");');
+	AV0H.wireCallBack("TC_AV0H_Close", st.btnClose, "clicked()",
+		'App.__TurboMetaBotAssetModel0hProbe.cbDispatch("onClose");');
+
+	AV0H.log("==================================================");
+	AV0H.log("Phase 0h Asset Model Icon Probe ready");
+	AV0H.log("Saved AssetMgr: " + AV0H.formatAssetMgrSnapshot(st.savedAssetMgr));
+	AV0H.log("Goal: tiled CMS grid without setShowLargeIcons / setMaxItemsPerPage");
+	AV0H.log("==================================================");
+
+	AV0H.appendLine(st, "Probe ready. Type Check → Bind 24 → scroll → Wire Clicks.");
+	AV0H.renderResults(st);
+
+	try {
+		dlg.show();
+	} catch (eShow) {
+		AV0H.log("dlg.show FAILED: " + AV0H.safeString(eShow));
+	}
+};
+
+AV0H.start();

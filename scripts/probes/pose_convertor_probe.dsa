@@ -1,0 +1,89 @@
+// Pose Convertor probe — logs DzPoseConvertor* action settings (Premier).
+// Deploy to My Library/Scripts/Mine/turbometabot/probes/
+
+(function () {
+	var lines = [];
+	function log(msg) {
+		lines.push(String(msg));
+		print(String(msg));
+	}
+
+	function safeString(v) {
+		try {
+			return v === undefined || v === null ? "" : String(v);
+		} catch (e) {
+			return "[err]";
+		}
+	}
+
+	function dumpMap(label, map) {
+		log("--- " + label + " ---");
+		if (!map) {
+			log("(null)");
+			return;
+		}
+		try {
+			var keys = map.keys ? map.keys() : [];
+			var i;
+			for (i = 0; i < keys.length; i++) {
+				var k = keys[i];
+				log("  " + safeString(k) + " = " + safeString(map[k]));
+			}
+			if (keys.length === 0) {
+				log("(empty)");
+			}
+		} catch (e2) {
+			log("ERR reading map: " + safeString(e2));
+		}
+	}
+
+	var mainWin = MainWindow;
+	if (!mainWin || !mainWin.getActionMgr) {
+		log("MainWindow.getActionMgr unavailable");
+		return;
+	}
+	var am = mainWin.getActionMgr();
+	if (!am || !am.findAction) {
+		log("ActionMgr.findAction unavailable");
+		return;
+	}
+
+	var classes = [
+		"DzPoseConvertorMergeSelectedAction",
+		"DzPoseConvertorBrowseAction"
+	];
+	var ci;
+	for (ci = 0; ci < classes.length; ci++) {
+		var cls = classes[ci];
+		log("=== " + cls + " ===");
+		var act = am.findAction(cls);
+		if (!act) {
+			log("NOT FOUND (Premier feature may be unavailable)");
+			continue;
+		}
+		log("FOUND: " + safeString(act.text));
+		try {
+			dumpMap("defaultSettings", act.defaultSettings);
+		} catch (eDs) {
+			log("defaultSettings ERR: " + safeString(eDs));
+		}
+		try {
+			dumpMap("triggerSettings", act.triggerSettings);
+		} catch (eTs) {
+			log("triggerSettings ERR: " + safeString(eTs));
+		}
+	}
+
+	log("=== TurboMetaBotBrowserDialog ===");
+	if (typeof TurboMetaBotBrowserDialog === "undefined") {
+		log("Plugin dialog unavailable");
+		return;
+	}
+	var dlg = new TurboMetaBotBrowserDialog();
+	log("API rev: " + dlg.getPluginApiRevision());
+	if (dlg.convertAndApplySelectedPose) {
+		log("convertAndApplySelectedPose: AVAILABLE");
+	} else {
+		log("convertAndApplySelectedPose: missing (need rev 30+)");
+	}
+})();

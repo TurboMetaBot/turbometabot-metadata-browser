@@ -1,0 +1,162 @@
+// TurboMetaBot Metadata Browser — plugin launcher (DS6)
+// Opens the native C++ browser only. Requires dsp_turbometabot_metadata.dll.
+// See docs/HANDOFF.md
+
+var PB = PB || {};
+
+PB.TAG = "[TurboMetaBot] ";
+PB.MIN_PLUGIN_API_REV = 7;
+
+// Full path to figure_filter_list.json (forward slashes), or leave empty and
+// keep figure_filter_list.json beside this script, then set the path to this
+// script's folder / the json file before relying on the figure-list filter.
+// Example: "C:/Users/<you>/Documents/DAZ 3D/Studio/My Library/Scripts/turbometabot/figure_filter_list.json"
+PB.FIGURE_LIST_JSON_PATH = "";
+
+// Verbose crash-investigation lines in the Daz log ([DiagTrace]). Off by default.
+PB.DIAG_TRACE_ENABLED = false;
+
+PB.log = function (msg) {
+	print(PB.TAG + msg);
+};
+
+PB.safeString = function (x) {
+	try {
+		return String(x);
+	} catch (e) {
+		return "";
+	}
+};
+
+PB.getPluginApiRevision = function () {
+	if (typeof TurboMetaBotBrowserDialog === "undefined") {
+		return 0;
+	}
+	try {
+		if (TurboMetaBotBrowserDialog.productApiRevision) {
+			return Number(TurboMetaBotBrowserDialog.productApiRevision());
+		}
+	} catch (eStatic) {}
+	try {
+		var probe = new TurboMetaBotBrowserDialog();
+		var rev = Number(probe.getPluginApiRevision());
+		try {
+			if (probe.hideBrowser) {
+				probe.hideBrowser();
+			}
+		} catch (eHide) {}
+		return rev;
+	} catch (eProbe) {}
+	return 0;
+};
+
+PB.showPluginMissingError = function () {
+	PB.log("ERROR: TurboMetaBot Metadata Browser plugin is not available.");
+	PB.log("Install dsp_turbometabot_metadata.dll to:");
+	PB.log("  C:/Program Files/DAZ 3D/DAZStudio6/plugins/");
+	PB.log("Close Daz Studio, copy the DLL, restart, then run this script again.");
+	PB.log("Build from source: scripts\\build-plugin-release.bat");
+};
+
+PB.applyDiagnosticTraceSetting = function () {
+	if (!PB.DIAG_TRACE_ENABLED) {
+		return;
+	}
+	try {
+		if (TurboMetaBotBrowserDialog.setDiagnosticTraceEnabled) {
+			TurboMetaBotBrowserDialog.setDiagnosticTraceEnabled(true);
+			return;
+		}
+	} catch (eStatic) {}
+	// DS6 QtScript may not expose static Q_INVOKABLE on custom plugin classes.
+	var probe = null;
+	try {
+		probe = new TurboMetaBotBrowserDialog();
+		if (probe.setDiagnosticTraceEnabled) {
+			probe.setDiagnosticTraceEnabled(true);
+		}
+	} catch (eProbe) {
+		PB.log("WARN: could not enable diagnostic trace: " + PB.safeString(eProbe));
+	} finally {
+		try {
+			if (probe && probe.hideBrowser) {
+				probe.hideBrowser();
+			}
+		} catch (eHide) {}
+	}
+};
+
+PB.openPrimaryBrowser = function (figureListPath) {
+	try {
+		if (TurboMetaBotBrowserDialog.launchPrimaryBrowser) {
+			return !!TurboMetaBotBrowserDialog.launchPrimaryBrowser(figureListPath);
+		}
+	} catch (eStatic) {
+		PB.log("WARN: static launchPrimaryBrowser failed: " + PB.safeString(eStatic));
+	}
+
+	// DS6 QtScript does not expose static Q_INVOKABLE on custom plugin classes.
+	var browser = null;
+	try {
+		browser = new TurboMetaBotBrowserDialog();
+	} catch (eNew) {
+		PB.log("ERROR: could not create TurboMetaBotBrowserDialog: " + PB.safeString(eNew));
+		return false;
+	}
+
+	try {
+		if (browser.openPrimaryBrowser) {
+			return !!browser.openPrimaryBrowser(figureListPath);
+		}
+	} catch (eOpen) {
+		PB.log("ERROR: openPrimaryBrowser failed: " + PB.safeString(eOpen));
+		return false;
+	}
+
+	// Pre-rev-110 DLL fallback (no openPrimaryBrowser yet).
+	try {
+		if (figureListPath && browser.setFigureListConfigPath) {
+			browser.setFigureListConfigPath(figureListPath);
+		}
+		browser.showBrowser();
+		return true;
+	} catch (eShow) {
+		PB.log("ERROR: showBrowser failed: " + PB.safeString(eShow));
+		return false;
+	}
+};
+
+PB.start = function () {
+	if (typeof TurboMetaBotBrowserDialog === "undefined") {
+		PB.showPluginMissingError();
+		return;
+	}
+
+	var rev = PB.getPluginApiRevision();
+	if (rev < PB.MIN_PLUGIN_API_REV) {
+		PB.log(
+			"ERROR: TurboMetaBot plugin API rev " + rev +
+			" is too old (need >= " + PB.MIN_PLUGIN_API_REV + "). Rebuild and redeploy the DLL."
+		);
+		return;
+	}
+
+	var figureListPath = PB.safeString(PB.FIGURE_LIST_JSON_PATH).replace(/\\/g, "/").trim();
+	if (!figureListPath) {
+		PB.log("WARN: PB.FIGURE_LIST_JSON_PATH is empty — figure list filter will be unavailable.");
+	}
+
+	PB.applyDiagnosticTraceSetting();
+
+	var ok = PB.openPrimaryBrowser(figureListPath);
+
+	if (!ok) {
+		PB.log("ERROR: Could not open TurboMetaBot Metadata Browser.");
+		return;
+	}
+
+	PB.log("TurboMetaBot Metadata Browser ready (API rev " + rev + ").");
+	PB.log("Use New Instance in the plugin for additional windows.");
+};
+
+PB.start();

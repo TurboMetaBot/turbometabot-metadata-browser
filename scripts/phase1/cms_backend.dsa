@@ -1,0 +1,361 @@
+// TurboMetaBot Metadata Browser — Phase 1 CMS Backend
+// Phase 1 — SDK/AssetMgr backend validation; console output; no UI.
+// Filesystem directory scanning forbidden — see docs/DesignContract.md §0.1.
+// Contract: direct native calls only; no .call/.apply; no detached method refs.
+
+var TAG = "[TC-CMS-BE] ";
+var SAMPLE_LIMIT = 15;
+var ASSET_CAP_PER_NODE = 5000;
+var MAX_CATEGORY_NODES = 12000;
+var PUMP_EVERY_CATEGORIES = 800;
+var PUMP_EVERY_ASSETS = 300;
+
+// ---------------------------------------------------------------------------
+// Logger
+// ---------------------------------------------------------------------------
+
+function logInfo(msg) {
+	print(TAG + msg);
+}
+
+function logDebug(msg) {
+	print(TAG + msg);
+}
+
+// ---------------------------------------------------------------------------
+// Utilities
+// ---------------------------------------------------------------------------
+
+function pumpEvents() {
+	try {
+		if (typeof App !== "undefined" && App.processEvents) {
+			App.processEvents();
+		} else if (typeof App !== "undefined" && App.doEvents) {
+			App.doEvents();
+		}
+	} catch (e) {}
+}
+
+function safeString(x) {
+	try {
+		return String(x);
+	} catch (e2) {
+		return "";
+	}
+}
+
+function getAssetDisplayName(asset) {
+	var disp = "";
+	try {
+		if (asset.displayName) {
+			disp = safeString(asset.displayName);
+		}
+	} catch (e) {}
+	if (!disp) {
+		try {
+			if (asset.assetName) {
+				disp = safeString(asset.assetName);
+			}
+		} catch (e2) {}
+	}
+	if (!disp) {
+		disp = "(unnamed asset)";
+	}
+	return disp;
+}
+
+function getAssetRelativePath(asset) {
+	try {
+		var rel = asset.getRelativeFilePath();
+		if (rel !== null && rel !== undefined) {
+			return safeString(rel);
+		}
+	} catch (e) {}
+	return "";
+}
+
+// ---------------------------------------------------------------------------
+// AssetClassifier — CMS category membership is authoritative; extension only
+// ---------------------------------------------------------------------------
+
+function isDufAsset(asset) {
+	var rel = getAssetRelativePath(asset);
+	if (!rel) {
+		return false;
+	}
+	return rel.toLowerCase().indexOf(".duf") >= 0;
+}
+
+function matchesLabelFilter(asset, filterText) {
+	if (!filterText) {
+		return true;
+	}
+	var needle = safeString(filterText).toLowerCase();
+	if (!needle) {
+		return true;
+	}
+	var label = getAssetDisplayName(asset).toLowerCase();
+	return label.indexOf(needle) >= 0;
+}
+
+// ---------------------------------------------------------------------------
+// CmsCategoryService — only module that touches DzAssetMgr containers
+// ---------------------------------------------------------------------------
+
+function getAssetMgr() {
+	try {
+		if (typeof App !== "undefined" && App.getAssetMgr) {
+			return App.getAssetMgr();
+		}
+	} catch (e) {}
+	return null;
+}
+
+function getContainerName(container) {
+	var nm = "";
+	try {
+		nm = container.getContainerName();
+		if (nm !== null && nm !== undefined && safeString(nm).length > 0) {
+			return safeString(nm);
+		}
+	} catch (e) {}
+	try {
+		nm = container.getName();
+		if (nm !== null && nm !== undefined && safeString(nm).length > 0) {
+			return safeString(nm);
+		}
+	} catch (e2) {}
+	try {
+		if (container.name !== undefined) {
+			return safeString(container.name);
+		}
+	} catch (e3) {}
+	return "(unknown)";
+}
+
+function getCategoriesRoot(assetMgr) {
+	try {
+		return assetMgr.getCategories();
+	} catch (e) {
+		return null;
+	}
+}
+
+function findChildByName(parent, childName) {
+	if (!parent) {
+		return null;
+	}
+	var n = 0;
+	try {
+		n = parent.getNumChildContainers();
+	} catch (e) {
+		return null;
+	}
+	childName = safeString(childName).toLowerCase();
+	var i;
+	for (i = 0; i < n; i++) {
+		var ch = null;
+		try {
+			ch = parent.getChildContainer(i);
+		} catch (e2) {
+			ch = null;
+		}
+		if (!ch) {
+			continue;
+		}
+		var nm = safeString(getContainerName(ch)).toLowerCase();
+		if (nm === childName) {
+			return ch;
+		}
+	}
+	return null;
+}
+
+function getDefaultPosesNode(assetMgr) {
+	var root = getCategoriesRoot(assetMgr);
+	if (!root) {
+		return { ok: false, err: "getCategories() returned null." };
+	}
+	var defNode = findChildByName(root, "Default");
+	if (!defNode) {
+		return { ok: false, err: "Could not find Categories/Default." };
+	}
+	var posesNode = findChildByName(defNode, "Poses");
+	if (!posesNode) {
+		return { ok: false, err: "Could not find Categories/Default/Poses." };
+	}
+	return { ok: true, poses: posesNode, strategy: "getCategories()+child traversal" };
+}
+
+function listCategoriesUnderPoses(posesNode, startPath) {
+	var out = [];
+	var stack = [{ node: posesNode, path: startPath }];
+	var visited = 0;
+
+	while (stack.length > 0 && visited < MAX_CATEGORY_NODES) {
+		var cur = stack.pop();
+		var node = cur.node;
+		var path = cur.path;
+		visited++;
+		out.push({ path: path, node: node });
+
+		var n = 0;
+		try {
+			n = node.getNumChildContainers();
+		} catch (e) {
+			n = 0;
+		}
+
+		var i;
+		for (i = 0; i < n; i++) {
+			var ch = null;
+			try {
+				ch = node.getChildContainer(i);
+			} catch (e2) {
+				ch = null;
+			}
+			if (!ch) {
+				continue;
+			}
+			stack.push({ node: ch, path: path + "/" + getContainerName(ch) });
+		}
+
+		if ((visited % PUMP_EVERY_CATEGORIES) === 0) {
+			pumpEvents();
+		}
+	}
+
+	return { ok: true, list: out, visited: visited };
+}
+
+// ---------------------------------------------------------------------------
+// ScanEngine
+// ---------------------------------------------------------------------------
+
+function scanNodeForDufAssets(node, maxAssets, labelFilter) {
+	var reported = 0;
+	try {
+		reported = node.getNumAssets();
+	} catch (e) {
+		reported = 0;
+	}
+
+	var limit = reported;
+	if (maxAssets && maxAssets > 0 && limit > maxAssets) {
+		limit = maxAssets;
+	}
+
+	var scanned = 0;
+	var dufCount = 0;
+	var samples = [];
+	var i;
+
+	for (i = 0; i < limit; i++) {
+		var asset = null;
+		try {
+			asset = node.getAsset(i);
+		} catch (e2) {
+			asset = null;
+		}
+		if (!asset) {
+			continue;
+		}
+		scanned++;
+
+		if (!isDufAsset(asset)) {
+			continue;
+		}
+		if (!matchesLabelFilter(asset, labelFilter)) {
+			continue;
+		}
+
+		dufCount++;
+		if (samples.length < SAMPLE_LIMIT) {
+			samples.push({
+				label: getAssetDisplayName(asset),
+				relPath: getAssetRelativePath(asset)
+			});
+		}
+
+		if ((i % PUMP_EVERY_ASSETS) === 0) {
+			pumpEvents();
+		}
+	}
+
+	return {
+		reported: reported,
+		scanned: scanned,
+		duf: dufCount,
+		samples: samples
+	};
+}
+
+function logCategoryResult(categoryPath, result) {
+	logDebug("CATEGORY: " + categoryPath + " | reported=" + result.reported +
+		" | scanned=" + result.scanned + " | duf=" + result.duf);
+
+	if (result.samples.length > 0) {
+		logDebug("  samples(" + result.samples.length + "):");
+		var i;
+		for (i = 0; i < result.samples.length; i++) {
+			var s = result.samples[i];
+			logDebug("    - " + s.label + "  ::  " + s.relPath);
+		}
+	}
+}
+
+function runFullBackendScan() {
+	logDebug("Starting SDK/AssetMgr backend scan.");
+
+	var assetMgr = getAssetMgr();
+	if (!assetMgr) {
+		logInfo("ERROR: App.getAssetMgr() unavailable.");
+		return;
+	}
+
+	logDebug("Finding Categories/Default/Poses node…");
+	var posesResult = getDefaultPosesNode(assetMgr);
+	if (!posesResult.ok) {
+		logInfo("ERROR: " + posesResult.err);
+		return;
+	}
+	logDebug("Category strategy: " + posesResult.strategy);
+
+	logDebug("Collecting categories under Default/Poses (fast)…");
+	var catWalk = listCategoriesUnderPoses(posesResult.poses, "Default/Poses");
+	if (!catWalk.ok) {
+		logInfo("ERROR: category walk failed.");
+		return;
+	}
+
+	logDebug("Found " + catWalk.list.length + " category nodes under Default/Poses (visited=" + catWalk.visited + ").");
+	logDebug("Scanning each category node for .duf assets (cap " + ASSET_CAP_PER_NODE + " per node)…");
+
+	var totalReported = 0;
+	var totalScanned = 0;
+	var totalDuf = 0;
+	var ci;
+
+	for (ci = 0; ci < catWalk.list.length; ci++) {
+		var entry = catWalk.list[ci];
+		var scanResult = scanNodeForDufAssets(entry.node, ASSET_CAP_PER_NODE, "");
+		totalReported += scanResult.reported;
+		totalScanned += scanResult.scanned;
+		totalDuf += scanResult.duf;
+		logCategoryResult(entry.path, scanResult);
+
+		if ((ci % 25) === 0) {
+			pumpEvents();
+		}
+	}
+
+	logDebug("DONE.");
+	logDebug("Totals across nodes: reported=" + totalReported +
+		" | scanned=" + totalScanned + " | duf=" + totalDuf);
+}
+
+// ---------------------------------------------------------------------------
+// Entry
+// ---------------------------------------------------------------------------
+
+runFullBackendScan();

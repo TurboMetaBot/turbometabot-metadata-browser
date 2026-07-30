@@ -1,0 +1,919 @@
+// TurboMetaBot Metadata Browser — Phase 0 probe
+// Tests whether DzListView supports icon/grid mode for thumbnail tiles.
+// Standalone: does not modify pose_browser.dsa.
+//
+// Run in Daz Studio 6 (QtScript). Copy to e.g.:
+//   Documents/DAZ 3D/Studio/My Library/Scripts/Mine/turbometabot/probes/
+//
+// What it does:
+//   1) Logs read/write results for grid-related DzListView properties.
+//   2) Shows a live gallery with 24 sample tiles.
+//   3) Buttons switch between list mode (baseline) and icon/grid mode (target).
+//
+// Check the Script IDE log for lines tagged [LVGridProbe].
+
+var LP = LP || {};
+
+LP.TAG = "[LVGridProbe] ";
+LP.STATE_KEY = "__LVGridProbeState";
+LP.CB_GROUP = "TurboMetaBotLVGridProbe";
+LP.APP_NS = "__TurboMetaBotLVGridProbe";
+
+LP.THUMB_SIZE = 128;
+LP.CELL_CAPTION_H = 22;
+LP.CELL_V_GAP = 6;
+LP.SAMPLE_COUNT = 24;
+LP.DLG_MARGIN = 14;
+LP.DLG_W = 920;
+LP.DLG_H = 720;
+
+// Qt QListView::ViewMode (expected)
+LP.VIEW_LIST = 0;
+LP.VIEW_ICON = 1;
+
+// Qt QListView::ResizeMode (expected)
+LP.RESIZE_FIXED = 0;
+LP.RESIZE_ADJUST = 1;
+
+LP.log = function (msg) {
+	print(LP.TAG + msg);
+};
+
+LP.safeString = function (x) {
+	try {
+		return String(x);
+	} catch (e) {
+		return "";
+	}
+};
+
+LP.pumpEvents = function () {
+	try {
+		if (typeof App !== "undefined" && App.processEvents) {
+			App.processEvents();
+		} else if (typeof App !== "undefined" && App.doEvents) {
+			App.doEvents();
+		}
+	} catch (e) {}
+};
+
+LP.getState = function () {
+	try {
+		if (typeof App !== "undefined") {
+			return App[LP.STATE_KEY];
+		}
+	} catch (e) {}
+	return null;
+};
+
+LP.getCallBackMgr = function () {
+	try {
+		if (typeof App !== "undefined" && App.getCallBackMgr) {
+			return App.getCallBackMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+LP.deleteCallBackGroup = function () {
+	var cbMgr = LP.getCallBackMgr();
+	if (!cbMgr) {
+		return;
+	}
+	try {
+		cbMgr.deleteCallBackGroup(LP.CB_GROUP);
+	} catch (e) {}
+};
+
+LP.wireCallBack = function (name, sender, signalSig, scriptCode) {
+	var cbMgr = LP.getCallBackMgr();
+	if (!cbMgr) {
+		LP.log("ERROR: App.getCallBackMgr() unavailable — cannot wire " + name);
+		return null;
+	}
+	try {
+		cbMgr.deleteCallBack(name);
+	} catch (eDel) {}
+
+	var cb = null;
+	try {
+		cb = cbMgr.createCallBack(name, scriptCode, true);
+	} catch (eCreate) {
+		LP.log("ERROR: createCallBack failed for " + name + ": " + LP.safeString(eCreate));
+		return null;
+	}
+
+	var ok = false;
+	try {
+		ok = cb.setConnection(sender, signalSig, true);
+	} catch (eConn) {
+		LP.log("ERROR: setConnection failed for " + name + " sig=" + signalSig + ": " + LP.safeString(eConn));
+		return cb;
+	}
+
+	try {
+		cb.addToGroup(LP.CB_GROUP);
+	} catch (eGrp) {}
+
+	try {
+		cb.setProcessAsEvent(false);
+	} catch (eEvt) {}
+
+	LP.log("DzCallBack wired: " + name + " -> " + signalSig + " ok=" + ok);
+	return cb;
+};
+
+LP.registerOnApp = function () {
+	try {
+		if (typeof App !== "undefined") {
+			App[LP.APP_NS] = LP;
+		}
+	} catch (e) {}
+};
+
+LP.cbDispatch = function (methodName) {
+	try {
+		if (typeof App !== "undefined" && App[LP.APP_NS] && App[LP.APP_NS][methodName]) {
+			App[LP.APP_NS][methodName]();
+			return;
+		}
+	} catch (e) {
+		LP.log("ERROR: callback dispatch exception for " + methodName + ": " + LP.safeString(e));
+		return;
+	}
+	LP.log("ERROR: callback dispatch failed for " + methodName);
+};
+
+LP.formatValue = function (v) {
+	if (v === null) {
+		return "null";
+	}
+	if (v === undefined) {
+		return "undefined";
+	}
+	if (typeof v === "boolean" || typeof v === "number") {
+		return String(v);
+	}
+	try {
+		if (typeof QSize !== "undefined" && v && (v.width !== undefined || v.height !== undefined)) {
+			var w = v.width;
+			var h = v.height;
+			if (typeof w === "function") {
+				w = v.width();
+			}
+			if (typeof h === "function") {
+				h = v.height();
+			}
+			return "QSize(" + w + "," + h + ")";
+		}
+	} catch (eQ) {}
+	return LP.safeString(v);
+};
+
+LP.tryReadProp = function (widget, propName) {
+	if (!widget) {
+		return { ok: false, value: undefined, error: "no widget" };
+	}
+	var getterNames = [
+		propName,
+		"get" + propName.charAt(0).toUpperCase() + propName.substring(1)
+	];
+	var i;
+	for (i = 0; i < getterNames.length; i++) {
+		var g = getterNames[i];
+		try {
+			if (widget[g] && typeof widget[g] === "function") {
+				return { ok: true, value: widget[g](), via: g + "()" };
+			}
+		} catch (eFn) {
+			return { ok: false, value: undefined, error: LP.safeString(eFn), via: g + "()" };
+		}
+		try {
+			if (widget[g] !== undefined) {
+				return { ok: true, value: widget[g], via: g };
+			}
+		} catch (eProp) {
+			return { ok: false, value: undefined, error: LP.safeString(eProp), via: g };
+		}
+	}
+	return { ok: false, value: undefined, error: "property not found" };
+};
+
+LP.tryWriteProp = function (widget, propName, value) {
+	if (!widget) {
+		return { ok: false, error: "no widget" };
+	}
+	var setter = "set" + propName.charAt(0).toUpperCase() + propName.substring(1);
+	try {
+		if (widget[setter]) {
+			widget[setter](value);
+			return { ok: true, via: setter + "(" + LP.formatValue(value) + ")" };
+		}
+	} catch (eSetter) {
+		return { ok: false, error: LP.safeString(eSetter), via: setter };
+	}
+	try {
+		widget[propName] = value;
+		return { ok: true, via: propName + " = " + LP.formatValue(value) };
+	} catch (eProp) {
+		return { ok: false, error: LP.safeString(eProp), via: propName };
+	}
+};
+
+LP.makeQSize = function (w, h) {
+	w = Number(w);
+	h = Number(h);
+	if (isNaN(w) || isNaN(h)) {
+		return null;
+	}
+	try {
+		if (typeof QSize !== "undefined") {
+			return new QSize(w, h);
+		}
+	} catch (e) {}
+	return null;
+};
+
+LP.makeTestPixmap = function (index, sizePx) {
+	sizePx = Number(sizePx);
+	if (isNaN(sizePx) || sizePx <= 0) {
+		sizePx = 64;
+	}
+	if (typeof Pixmap === "undefined") {
+		return null;
+	}
+
+	var pm = null;
+	try {
+		pm = new Pixmap(sizePx, sizePx);
+	} catch (eNew) {
+		pm = null;
+	}
+
+	if (pm) {
+		var nullPm = false;
+		try {
+			nullPm = pm.isNull && pm.isNull();
+		} catch (eNull) {}
+		if (!nullPm) {
+			try {
+				pm.resize(sizePx, sizePx);
+			} catch (eR) {}
+			return pm;
+		}
+	}
+
+	// Fallback: try loading a known studio resource if present.
+	var candidates = [
+		":/images/daz3d.png",
+		":/images/dazlogo.png"
+	];
+	var i;
+	for (i = 0; i < candidates.length; i++) {
+		try {
+			var pmLoad = new Pixmap(candidates[i]);
+			var bad = false;
+			try {
+				bad = pmLoad.isNull && pmLoad.isNull();
+			} catch (eBad) {}
+			if (pmLoad && !bad) {
+				try {
+					pmLoad.resize(sizePx, sizePx);
+				} catch (eR2) {}
+				return pmLoad;
+			}
+		} catch (eLoad) {}
+	}
+
+	return null;
+};
+
+LP.getCellWidth = function (st) {
+	var cols = LP.getGridCols(st);
+	var w = LP.getListViewWidth(st);
+	return Math.max(80, Math.floor(w / cols));
+};
+
+LP.getCellHeight = function () {
+	return LP.THUMB_SIZE + LP.CELL_CAPTION_H + LP.CELL_V_GAP;
+};
+
+LP.getListViewWidth = function (st) {
+	if (!st || !st.dlg) {
+		return LP.DLG_W - (LP.DLG_MARGIN * 2);
+	}
+	var w = LP.DLG_W - (LP.DLG_MARGIN * 2);
+	try {
+		var g = st.dlg.geometry;
+		if (g && g.width && g.width > 0) {
+			w = g.width - (LP.DLG_MARGIN * 2);
+		}
+	} catch (e) {}
+	return Math.max(320, w);
+};
+
+LP.getGridCols = function (st) {
+	var w = LP.getListViewWidth(st);
+	var minCellW = LP.THUMB_SIZE + 12;
+	var cols = Math.floor(w / minCellW);
+	if (cols < 3) {
+		cols = 3;
+	}
+	if (cols > 10) {
+		cols = 10;
+	}
+	return cols;
+};
+
+LP.setStatus = function (text) {
+	var st = LP.getState();
+	if (!st || !st.lblStatus) {
+		return;
+	}
+	try {
+		st.lblStatus.text = LP.safeString(text);
+	} catch (e) {}
+};
+
+LP.appendProbeLine = function (st, line) {
+	if (!st) {
+		return;
+	}
+	if (!st.probeLines) {
+		st.probeLines = [];
+	}
+	st.probeLines.push(line);
+	LP.log(line);
+};
+
+LP.renderProbeSummary = function (st) {
+	if (!st || !st.lblProbe) {
+		return;
+	}
+	var lines = st.probeLines || [];
+	var text = lines.join("\n");
+	if (text.length > 3500) {
+		text = text.substring(0, 3500) + "\n... (truncated; see Script IDE log)";
+	}
+	try {
+		st.lblProbe.text = text;
+	} catch (e) {}
+};
+
+LP.probeScalarProp = function (st, lv, propName, testValues) {
+	var read0 = LP.tryReadProp(lv, propName);
+	var line = "READ  " + propName;
+	if (read0.ok) {
+		line += " = " + LP.formatValue(read0.value) + " via " + read0.via;
+	} else {
+		line += " FAILED (" + read0.error + ")";
+	}
+	LP.appendProbeLine(st, line);
+
+	var i;
+	for (i = 0; i < testValues.length; i++) {
+		var val = testValues[i];
+		var wr = LP.tryWriteProp(lv, propName, val);
+		var wrLine = "WRITE " + propName + " <- " + LP.formatValue(val);
+		if (wr.ok) {
+			wrLine += " OK via " + wr.via;
+			var readBack = LP.tryReadProp(lv, propName);
+			if (readBack.ok) {
+				wrLine += " ; readback=" + LP.formatValue(readBack.value);
+			}
+		} else {
+			wrLine += " FAILED (" + wr.error + ")";
+		}
+		LP.appendProbeLine(st, wrLine);
+	}
+};
+
+LP.probeQSizeProp = function (st, lv, propName, w, h) {
+	var read0 = LP.tryReadProp(lv, propName);
+	var line = "READ  " + propName;
+	if (read0.ok) {
+		line += " = " + LP.formatValue(read0.value) + " via " + read0.via;
+	} else {
+		line += " FAILED (" + read0.error + ")";
+	}
+	LP.appendProbeLine(st, line);
+
+	var sz = LP.makeQSize(w, h);
+	var wrLine = "WRITE " + propName + " <- QSize(" + w + "," + h + ")";
+	if (!sz) {
+		LP.appendProbeLine(st, wrLine + " SKIPPED (QSize unavailable)");
+		return;
+	}
+
+	var wr = LP.tryWriteProp(lv, propName, sz);
+	if (wr.ok) {
+		wrLine += " OK via " + wr.via;
+		var readBack = LP.tryReadProp(lv, propName);
+		if (readBack.ok) {
+			wrLine += " ; readback=" + LP.formatValue(readBack.value);
+		}
+	} else {
+		wrLine += " FAILED (" + wr.error + ")";
+	}
+	LP.appendProbeLine(st, wrLine);
+
+	// Some bindings accept (w,h) instead of QSize.
+	try {
+		var setter = "set" + propName.charAt(0).toUpperCase() + propName.substring(1);
+		if (lv[setter]) {
+			lv[setter](w, h);
+			var rb = LP.tryReadProp(lv, propName);
+			LP.appendProbeLine(
+				st,
+				"WRITE " + propName + " <- (" + w + "," + h + ") via " + setter + "(int,int)" +
+				(rb.ok ? " ; readback=" + LP.formatValue(rb.value) : " ; readback failed")
+			);
+		}
+	} catch (eInt) {
+		LP.appendProbeLine(st, "WRITE " + propName + " (int,int) FAILED (" + LP.safeString(eInt) + ")");
+	}
+};
+
+LP.probeListViewApi = function (st) {
+	if (!st || !st.listView) {
+		LP.log("ERROR: no listView to probe");
+		return;
+	}
+	var lv = st.listView;
+	st.probeLines = [];
+	LP.appendProbeLine(st, "=== DzListView grid API probe ===");
+	LP.appendProbeLine(st, "Time: " + (new Date()).toString());
+
+	LP.probeScalarProp(st, lv, "viewMode", [LP.VIEW_LIST, LP.VIEW_ICON]);
+	LP.probeScalarProp(st, lv, "resizeMode", [LP.RESIZE_FIXED, LP.RESIZE_ADJUST, 2]);
+	LP.probeScalarProp(st, lv, "uniformItemSizes", [true, false]);
+	LP.probeScalarProp(st, lv, "wordWrap", [true, false]);
+	LP.probeScalarProp(st, lv, "spacing", [4, 8, 12]);
+	LP.probeScalarProp(st, lv, "flow", [0, 1]);
+	LP.probeScalarProp(st, lv, "movement", [0, 1, 2]);
+	LP.probeScalarProp(st, lv, "wrapping", [true, false]);
+	LP.probeScalarProp(st, lv, "batchSize", [50, 100]);
+
+	var cellW = LP.getCellWidth(st);
+	var cellH = LP.getCellHeight();
+	LP.probeQSizeProp(st, lv, "gridSize", cellW, cellH);
+	LP.probeQSizeProp(st, lv, "iconSize", LP.THUMB_SIZE, LP.THUMB_SIZE);
+
+	LP.appendProbeLine(st, "=== Widget class checks ===");
+	var classNames = ["DzListView", "DzListViewItem", "QSize", "Pixmap"];
+	var i;
+	for (i = 0; i < classNames.length; i++) {
+		var cn = classNames[i];
+		var present = false;
+		try {
+			present = typeof eval(cn) !== "undefined";
+		} catch (eCls) {}
+		LP.appendProbeLine(st, cn + ": " + (present ? "available" : "missing"));
+	}
+
+	LP.appendProbeLine(st, "=== Probe complete — use buttons to test visuals ===");
+	LP.renderProbeSummary(st);
+};
+
+LP.clearListView = function (lv) {
+	if (!lv) {
+		return;
+	}
+	try {
+		lv.clear();
+	} catch (e) {}
+};
+
+LP.hideListHeader = function (lv) {
+	if (!lv) {
+		return;
+	}
+	try {
+		var hdr = lv.header();
+		if (hdr) {
+			hdr.visible = false;
+		}
+	} catch (e) {}
+};
+
+LP.configureListMode = function (st) {
+	if (!st || !st.listView) {
+		return;
+	}
+	var lv = st.listView;
+	st.currentMode = "list";
+
+	LP.tryWriteProp(lv, "viewMode", LP.VIEW_LIST);
+	LP.tryWriteProp(lv, "resizeMode", 2);
+	LP.tryWriteProp(lv, "rootIsDecorated", false);
+	LP.tryWriteProp(lv, "selectionMode", 0);
+
+	LP.clearListView(lv);
+	try {
+		lv.addColumn("");
+	} catch (e0) {}
+	try {
+		lv.setColumnWidth(0, LP.THUMB_SIZE + 8);
+	} catch (e1) {}
+	try {
+		lv.addColumn("Pose");
+	} catch (e2) {}
+	LP.hideListHeader(lv);
+
+	LP.populateSampleItems(st, "list");
+	LP.setStatus(
+		"LIST MODE (baseline): thumb in column 0, label in column 1.\n" +
+		"Expect a single vertical column of rows — matches current pose browser."
+	);
+	LP.log("Configured LIST mode");
+};
+
+LP.configureIconMode = function (st) {
+	if (!st || !st.listView) {
+		return;
+	}
+	var lv = st.listView;
+	st.currentMode = "icon";
+
+	var cellW = LP.getCellWidth(st);
+	var cellH = LP.getCellHeight();
+
+	LP.tryWriteProp(lv, "viewMode", LP.VIEW_ICON);
+	LP.tryWriteProp(lv, "resizeMode", LP.RESIZE_ADJUST);
+	LP.tryWriteProp(lv, "uniformItemSizes", true);
+	LP.tryWriteProp(lv, "wordWrap", true);
+	LP.tryWriteProp(lv, "wrapping", true);
+	LP.tryWriteProp(lv, "spacing", 8);
+	LP.tryWriteProp(lv, "rootIsDecorated", false);
+	LP.tryWriteProp(lv, "selectionMode", 0);
+
+	var szGrid = LP.makeQSize(cellW, cellH);
+	if (szGrid) {
+		LP.tryWriteProp(lv, "gridSize", szGrid);
+	}
+	var szIcon = LP.makeQSize(LP.THUMB_SIZE, LP.THUMB_SIZE);
+	if (szIcon) {
+		LP.tryWriteProp(lv, "iconSize", szIcon);
+	}
+
+	LP.clearListView(lv);
+	try {
+		lv.addColumn("");
+	} catch (e0) {}
+	LP.hideListHeader(lv);
+
+	LP.populateSampleItems(st, "icon");
+	LP.setStatus(
+		"ICON/GRID MODE (target): pixmap + label on column 0, gridSize " +
+		cellW + "x" + cellH + " (" + LP.getGridCols(st) + " cols expected).\n" +
+		"Expect thumbnails in a wrapping grid with captions underneath."
+	);
+	LP.log("Configured ICON mode gridSize=" + cellW + "x" + cellH);
+};
+
+LP.populateSampleItems = function (st, mode) {
+	if (!st || !st.listView) {
+		return;
+	}
+	var lv = st.listView;
+	st.listItems = [];
+
+	var i;
+	for (i = 0; i < LP.SAMPLE_COUNT; i++) {
+		var item = null;
+		try {
+			item = new DzListViewItem(lv);
+		} catch (eItem) {
+			continue;
+		}
+
+		var label = "Pose Tile " + (i + 1) + " — sample caption";
+		try {
+			if (mode === "list") {
+				item.setText(1, label);
+			} else {
+				item.setText(0, label);
+			}
+		} catch (eText) {}
+
+		var pm = LP.makeTestPixmap(i, LP.THUMB_SIZE);
+		if (pm) {
+			try {
+				item.setPixmap(0, pm);
+			} catch (ePix) {}
+		}
+
+		try {
+			item.addDataItem("poseIdx", i);
+		} catch (eData) {}
+
+		st.listItems.push(item);
+		if ((i % 8) === 0) {
+			LP.pumpEvents();
+		}
+	}
+
+	if (st.listItems.length > 0) {
+		try {
+			lv.setSelected(st.listItems[0], true);
+		} catch (eSel) {}
+		try {
+			lv.setCurrentItem(st.listItems[0]);
+		} catch (eCur) {}
+	}
+};
+
+LP.layoutUi = function (st) {
+	if (!st || !st.dlg) {
+		return;
+	}
+	var m = LP.DLG_MARGIN;
+	var w = LP.DLG_W;
+	var h = LP.DLG_H;
+	try {
+		var g = st.dlg.geometry;
+		if (g && g.width > 0) {
+			w = g.width;
+		}
+		if (g && g.height > 0) {
+			h = g.height;
+		}
+	} catch (eGeom) {}
+
+	var contentW = w - (m * 2);
+	var y = 10;
+
+	try {
+		st.lblTitle.setGeometry(m, y, contentW, 24);
+	} catch (e0) {}
+	y += 28;
+
+	try {
+		st.lblStatus.setGeometry(m, y, contentW, 48);
+	} catch (e1) {}
+	y += 54;
+
+	var btnH = 30;
+	var btnW = Math.floor((contentW - 16) / 4);
+	try {
+		st.btnProbe.setGeometry(m, y, btnW, btnH);
+	} catch (e2) {}
+	try {
+		st.btnListMode.setGeometry(m + btnW + 4, y, btnW, btnH);
+	} catch (e3) {}
+	try {
+		st.btnIconMode.setGeometry(m + (btnW + 4) * 2, y, btnW, btnH);
+	} catch (e4) {}
+	try {
+		st.btnClose.setGeometry(m + (btnW + 4) * 3, y, btnW, btnH);
+	} catch (e5) {}
+	y += btnH + 8;
+
+	var probeH = 160;
+	try {
+		st.lblProbe.setGeometry(m, y, contentW, probeH);
+	} catch (e6) {}
+	y += probeH + 8;
+
+	var listH = Math.max(180, h - y - m);
+	try {
+		st.listView.setGeometry(m, y, contentW, listH);
+	} catch (e7) {}
+};
+
+LP.onBtnProbeApi = function () {
+	var st = LP.getState();
+	if (!st) {
+		return;
+	}
+	LP.probeListViewApi(st);
+	LP.setStatus("API probe complete. Results shown below and in Script IDE log.");
+};
+
+LP.onBtnListMode = function () {
+	var st = LP.getState();
+	if (!st) {
+		return;
+	}
+	LP.configureListMode(st);
+};
+
+LP.onBtnIconMode = function () {
+	var st = LP.getState();
+	if (!st) {
+		return;
+	}
+	LP.configureIconMode(st);
+};
+
+LP.onListViewActivated = function (isDouble) {
+	var st = LP.getState();
+	if (!st || !st.listView) {
+		return;
+	}
+	var item = null;
+	try {
+		item = st.listView.selectedItem();
+	} catch (e0) {}
+	if (!item) {
+		try {
+			item = st.listView.currentItem();
+		} catch (e1) {}
+	}
+	if (!item) {
+		return;
+	}
+
+	var idx = -1;
+	try {
+		idx = Number(item.getDataItem("poseIdx"));
+	} catch (e2) {}
+	if (isNaN(idx)) {
+		idx = -1;
+	}
+
+	var action = isDouble ? "DOUBLE-CLICK" : "CLICK";
+	LP.log(action + " item poseIdx=" + idx + " mode=" + LP.safeString(st.currentMode));
+	LP.setStatus(
+		action + " on tile #" + (idx + 1) + " (" + LP.safeString(st.currentMode) + " mode).\n" +
+		"Signals are working if you see this update."
+	);
+};
+
+LP.onClose = function () {
+	LP.log("CLOSE: LVGridProbe");
+	LP.deleteCallBackGroup();
+	try {
+		if (typeof App !== "undefined") {
+			var st = App[LP.STATE_KEY];
+			if (st && st.dlg) {
+				try {
+					st.dlg.hide();
+				} catch (eHide) {}
+				try {
+					st.dlg.close();
+				} catch (eClose) {}
+			}
+			App[LP.STATE_KEY] = null;
+			App[LP.APP_NS] = null;
+		}
+	} catch (e) {}
+};
+
+LP.wireUiCallbacks = function (st) {
+	if (!st) {
+		return;
+	}
+	st.callbacks = [];
+
+	st.callbacks.push(LP.wireCallBack(
+		"TC_LVProbe_Api", st.btnProbe, "clicked()",
+		'App.__TurboMetaBotLVGridProbe.cbDispatch("onBtnProbeApi");'
+	));
+	st.callbacks.push(LP.wireCallBack(
+		"TC_LVProbe_List", st.btnListMode, "clicked()",
+		'App.__TurboMetaBotLVGridProbe.cbDispatch("onBtnListMode");'
+	));
+	st.callbacks.push(LP.wireCallBack(
+		"TC_LVProbe_Icon", st.btnIconMode, "clicked()",
+		'App.__TurboMetaBotLVGridProbe.cbDispatch("onBtnIconMode");'
+	));
+	st.callbacks.push(LP.wireCallBack(
+		"TC_LVProbe_Close", st.btnClose, "clicked()",
+		'App.__TurboMetaBotLVGridProbe.cbDispatch("onClose");'
+	));
+	st.callbacks.push(LP.wireCallBack(
+		"TC_LVProbe_Click", st.listView, "clicked(DzListViewItem*)",
+		'App.__TurboMetaBotLVGridProbe.cbDispatch("onListViewActivated");'
+	));
+	st.callbacks.push(LP.wireCallBack(
+		"TC_LVProbe_DblClick", st.listView, "doubleClicked(DzListViewItem*,const QPoint&,int)",
+		'App.__TurboMetaBotLVGridProbe.onListViewActivated(true);'
+	));
+};
+
+LP.buildUi = function (st) {
+	if (!st || !st.dlg) {
+		return;
+	}
+	var dlg = st.dlg;
+
+	st.lblTitle = new DzLabel(dlg);
+	try {
+		st.lblTitle.text = "DzListView Grid Probe (Phase 0)";
+	} catch (eT) {}
+
+	st.lblStatus = new DzLabel(dlg);
+	try {
+		st.lblStatus.wordWrap = true;
+	} catch (eWW) {}
+
+	st.btnProbe = new DzPushButton(dlg);
+	try {
+		st.btnProbe.text = "Run API Probe";
+	} catch (eP) {}
+
+	st.btnListMode = new DzPushButton(dlg);
+	try {
+		st.btnListMode.text = "List Mode";
+	} catch (eL) {}
+
+	st.btnIconMode = new DzPushButton(dlg);
+	try {
+		st.btnIconMode.text = "Icon/Grid Mode";
+	} catch (eI) {}
+
+	st.btnClose = new DzPushButton(dlg);
+	try {
+		st.btnClose.text = "Close";
+	} catch (eC) {}
+
+	st.lblProbe = new DzLabel(dlg);
+	try {
+		st.lblProbe.wordWrap = true;
+		st.lblProbe.text = "(API probe results will appear here)";
+	} catch (ePr) {}
+
+	if (typeof DzListView === "undefined" || typeof DzListViewItem === "undefined") {
+		LP.log("ERROR: DzListView / DzListViewItem not available in this runtime.");
+		LP.setStatus("ERROR: DzListView widgets unavailable — cannot run probe.");
+		return;
+	}
+
+	st.listView = new DzListView(dlg);
+	st.listItems = [];
+	st.currentMode = "none";
+	st.probeLines = [];
+
+	LP.layoutUi(st);
+};
+
+LP.start = function () {
+	if (typeof App !== "undefined" && App[LP.STATE_KEY]) {
+		LP.log("Existing probe instance detected — closing prior instance.");
+		LP.onClose();
+	}
+	LP.deleteCallBackGroup();
+
+	var st = {
+		dlg: null,
+		listView: null,
+		listItems: [],
+		currentMode: "none",
+		probeLines: [],
+		callbacks: []
+	};
+
+	var dlgParent = null;
+	try {
+		if (typeof App !== "undefined" && App.getDialogParent) {
+			dlgParent = App.getDialogParent();
+		}
+	} catch (eParent) {}
+
+	try {
+		st.dlg = dlgParent ? new DzDialog(dlgParent) : new DzDialog();
+	} catch (eDlg) {
+		st.dlg = new DzDialog();
+	}
+
+	try {
+		st.dlg.windowTitle = "DzListView Grid Probe";
+	} catch (eTitle) {}
+	try {
+		st.dlg.modal = false;
+	} catch (eModal) {}
+	st.dlg.setGeometry(200, 100, LP.DLG_W, LP.DLG_H);
+
+	LP.buildUi(st);
+	if (!st.listView) {
+		return;
+	}
+
+	try {
+		App[LP.STATE_KEY] = st;
+	} catch (eState) {}
+
+	LP.registerOnApp();
+	LP.wireUiCallbacks(st);
+	LP.registerOnApp();
+
+	LP.probeListViewApi(st);
+	LP.configureListMode(st);
+
+	LP.log("==================================================");
+	LP.log("RUNNING: DzListView Grid Probe :: " + (new Date()).toString());
+	LP.log("1) Review API probe results in log + on-screen panel.");
+	LP.log("2) Click 'Icon/Grid Mode' to test target tile layout.");
+	LP.log("3) Click tiles to verify DzCallBack signals.");
+	LP.log("==================================================");
+
+	try {
+		st.dlg.show();
+	} catch (eShow) {
+		LP.log("WARN: dlg.show failed: " + LP.safeString(eShow));
+	}
+};
+
+LP.registerOnApp();
+LP.start();

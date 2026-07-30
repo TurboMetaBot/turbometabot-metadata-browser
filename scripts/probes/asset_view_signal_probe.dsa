@@ -1,0 +1,935 @@
+// TurboMetaBot Metadata Browser — Phase 0g signal probe
+// Minimal DzAssetView DzCallBack wiring: log getArg() only — no selection getters, no apply.
+//
+// Builds on 0f (display validated). Isolates which signal caused Phase 1 crash in pose_browser.
+//
+// Run in Daz Studio 6 (QtScript). Deploy to:
+//   Documents/DAZ 3D/Studio/My Library/Scripts/Mine/turbometabot/probes/
+//
+// Workflow:
+//   1) Bind Subset (24) — fast bind
+//   2) Wire ONE signal (start with activated(int))
+//   3) Click tiles — watch log for arg0 index
+//   4) Unwire, try next signal, or Wire Phase1 Set (all four) to reproduce crash
+//
+// Log tag: [AssetViewSigProbe]
+
+var AV0G = AV0G || {};
+
+AV0G.TAG = "[AssetViewSigProbe] ";
+AV0G.STATE_KEY = "__AssetViewSigProbeState";
+AV0G.CB_GROUP = "TurboMetaBotAssetViewSigProbe";
+AV0G.APP_NS = "__TurboMetaBotAssetViewSigProbe";
+
+AV0G.DLG_MARGIN = 14;
+AV0G.DLG_W = 920;
+AV0G.DLG_H = 760;
+AV0G.GALLERY_Y = 200;
+AV0G.GALLERY_H = 520;
+AV0G.TEST_CATEGORY = "Default/Poses/By Function/Standing";
+AV0G.POSES_PREFIX = "Default/Poses";
+AV0G.SUBSET_CAP = 24;
+
+AV0G.ASSET_CB_NAMES = [
+	"TC_AV0G_Activated",
+	"TC_AV0G_CurrentChanged",
+	"TC_AV0G_Clicked",
+	"TC_AV0G_DoubleClicked"
+];
+
+AV0G.log = function (msg) {
+	print(AV0G.TAG + msg);
+};
+
+AV0G.safeString = function (x) {
+	try {
+		return String(x);
+	} catch (e) {
+		return "";
+	}
+};
+
+AV0G.safeStringVal = function (v) {
+	if (v === null) {
+		return "null";
+	}
+	if (v === undefined) {
+		return "undefined";
+	}
+	if (typeof v === "boolean" || typeof v === "number") {
+		return String(v);
+	}
+	return AV0G.safeString(v);
+};
+
+AV0G.nowMs = function () {
+	try {
+		return Number(new Date().getTime());
+	} catch (e) {}
+	return 0;
+};
+
+AV0G.pumpEvents = function () {
+	try {
+		if (App.processEvents) {
+			App.processEvents();
+		} else if (App.doEvents) {
+			App.doEvents();
+		}
+	} catch (e) {}
+};
+
+AV0G.getState = function () {
+	try {
+		return App[AV0G.STATE_KEY];
+	} catch (e) {}
+	return null;
+};
+
+AV0G.getCallBackMgr = function () {
+	try {
+		if (App.getCallBackMgr) {
+			return App.getCallBackMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+AV0G.deleteCallBackGroup = function () {
+	var cbMgr = AV0G.getCallBackMgr();
+	if (!cbMgr) {
+		return;
+	}
+	try {
+		cbMgr.deleteCallBackGroup(AV0G.CB_GROUP);
+	} catch (e) {}
+};
+
+AV0G.deleteCallBack = function (name) {
+	var cbMgr = AV0G.getCallBackMgr();
+	if (!cbMgr) {
+		return;
+	}
+	try {
+		cbMgr.deleteCallBack(name);
+	} catch (e) {}
+};
+
+AV0G.wireCallBack = function (name, sender, signalSig, scriptCode) {
+	var cbMgr = AV0G.getCallBackMgr();
+	if (!cbMgr || !sender) {
+		return null;
+	}
+	AV0G.deleteCallBack(name);
+	var cb = null;
+	try {
+		cb = cbMgr.createCallBack(name, scriptCode, true);
+		cb.setConnection(sender, signalSig, true);
+		cb.addToGroup(AV0G.CB_GROUP);
+		cb.setProcessAsEvent(false);
+		AV0G.log("DzCallBack wired: " + name + " -> " + signalSig);
+	} catch (e) {
+		AV0G.log("WARN wire " + name + ": " + AV0G.safeString(e));
+	}
+	return cb;
+};
+
+AV0G.registerOnApp = function () {
+	try {
+		App[AV0G.APP_NS] = AV0G;
+	} catch (e) {}
+};
+
+AV0G.cbDispatch = function (methodName) {
+	try {
+		if (App[AV0G.APP_NS] && App[AV0G.APP_NS][methodName]) {
+			App[AV0G.APP_NS][methodName]();
+		}
+	} catch (e) {
+		AV0G.log("ERROR dispatch " + methodName + ": " + AV0G.safeString(e));
+	}
+};
+
+AV0G.appendLine = function (st, line) {
+	if (!st) {
+		return;
+	}
+	if (!st.lines) {
+		st.lines = [];
+	}
+	st.lines.push(line);
+	AV0G.log(line);
+};
+
+AV0G.renderResults = function (st) {
+	if (!st) {
+		return;
+	}
+	var text = (st.lines || []).join("\n");
+	if (text.length > 14000) {
+		text = text.substring(0, 14000) + "\n... (truncated — see Script IDE log)";
+	}
+	try {
+		if (st.txtResults && st.txtResults.setText) {
+			st.txtResults.setText(text);
+		} else if (st.txtResults) {
+			st.txtResults.text = text;
+		}
+	} catch (e) {}
+};
+
+AV0G.setStatus = function (st, msg) {
+	try {
+		if (st && st.lblStatus) {
+			st.lblStatus.text = msg;
+		}
+	} catch (e) {}
+};
+
+AV0G.getAssetMgr = function () {
+	try {
+		if (App.getAssetMgr) {
+			return App.getAssetMgr();
+		}
+	} catch (e) {}
+	return null;
+};
+
+AV0G.hasCallable = function (obj, name) {
+	if (!obj) {
+		return false;
+	}
+	try {
+		return typeof obj[name] === "function";
+	} catch (e) {}
+	return false;
+};
+
+AV0G.getContainerName = function (node) {
+	if (!node) {
+		return "";
+	}
+	try {
+		if (node.getContainerName) {
+			return AV0G.safeString(node.getContainerName());
+		}
+	} catch (e0) {}
+	try {
+		return AV0G.safeString(node.containerName);
+	} catch (e1) {}
+	try {
+		return AV0G.safeString(node.name);
+	} catch (e2) {}
+	return "";
+};
+
+AV0G.findChildContainerByName = function (parent, childName) {
+	if (!parent) {
+		return null;
+	}
+	var n = 0;
+	try {
+		n = parent.getNumChildContainers();
+	} catch (e0) {}
+	childName = AV0G.safeString(childName).toLowerCase();
+	var i;
+	for (i = 0; i < n; i++) {
+		var ch = null;
+		try {
+			ch = parent.getChildContainer(i);
+		} catch (e1) {}
+		if (!ch) {
+			continue;
+		}
+		if (AV0G.getContainerName(ch).toLowerCase() === childName) {
+			return ch;
+		}
+	}
+	return null;
+};
+
+AV0G.getDefaultPosesNode = function (assetMgr) {
+	if (!assetMgr) {
+		return null;
+	}
+	var root = null;
+	try {
+		root = assetMgr.getCategories();
+	} catch (e) {}
+	if (!root) {
+		return null;
+	}
+	var defNode = AV0G.findChildContainerByName(root, "Default");
+	if (!defNode) {
+		return null;
+	}
+	return AV0G.findChildContainerByName(defNode, "Poses");
+};
+
+AV0G.findCategoryNodeByPath = function (posesNode, fullPath) {
+	fullPath = AV0G.safeString(fullPath).replace(/\\/g, "/");
+	if (!posesNode || !fullPath) {
+		return null;
+	}
+	if (fullPath === AV0G.POSES_PREFIX) {
+		return posesNode;
+	}
+	var prefix = AV0G.POSES_PREFIX + "/";
+	if (fullPath.indexOf(prefix) !== 0) {
+		return null;
+	}
+	var rest = fullPath.substring(prefix.length);
+	var parts = rest.split("/");
+	var node = posesNode;
+	var pi;
+	for (pi = 0; pi < parts.length; pi++) {
+		var seg = AV0G.safeString(parts[pi]);
+		if (!seg) {
+			continue;
+		}
+		node = AV0G.findChildContainerByName(node, seg);
+		if (!node) {
+			return null;
+		}
+	}
+	return node;
+};
+
+AV0G.resolveContainer = function (path) {
+	var am = AV0G.getAssetMgr();
+	if (!am) {
+		return { ok: false, err: "AssetMgr unavailable" };
+	}
+	var poses = AV0G.getDefaultPosesNode(am);
+	if (!poses) {
+		return { ok: false, err: "Could not resolve Default/Poses node" };
+	}
+	path = path || AV0G.TEST_CATEGORY;
+	var node = AV0G.findCategoryNodeByPath(poses, path);
+	if (!node) {
+		return { ok: false, err: "Category not found: " + path };
+	}
+	var numAssets = -1;
+	try {
+		numAssets = node.getNumAssets();
+	} catch (e) {}
+	return {
+		ok: true,
+		container: node,
+		path: path,
+		numAssets: numAssets
+	};
+};
+
+AV0G.readShowLargeIcons = function () {
+	var am = AV0G.getAssetMgr();
+	if (!am) {
+		return null;
+	}
+	try {
+		if (AV0G.hasCallable(am, "showLargeIcons")) {
+			return !!am.showLargeIcons();
+		}
+	} catch (e0) {}
+	try {
+		if (am.showLargeIcons !== undefined) {
+			return !!am.showLargeIcons;
+		}
+	} catch (e1) {}
+	return null;
+};
+
+AV0G.setShowLargeIcons = function (st, on) {
+	var am = AV0G.getAssetMgr();
+	if (!am || !AV0G.hasCallable(am, "setShowLargeIcons")) {
+		AV0G.appendLine(st, "setShowLargeIcons FAILED");
+		return false;
+	}
+	try {
+		am.setShowLargeIcons(!!on);
+		AV0G.appendLine(st, "AssetMgr.setShowLargeIcons(" + (!!on) + "): OK");
+		return true;
+	} catch (e) {
+		AV0G.appendLine(st, "setShowLargeIcons FAILED: " + AV0G.safeString(e));
+		return false;
+	}
+};
+
+AV0G.restoreShowLargeIcons = function (st) {
+	if (!st || st.savedShowLargeIcons === null || st.savedShowLargeIcons === undefined) {
+		return;
+	}
+	var am = AV0G.getAssetMgr();
+	if (!am || !AV0G.hasCallable(am, "setShowLargeIcons")) {
+		return;
+	}
+	try {
+		am.setShowLargeIcons(!!st.savedShowLargeIcons);
+		AV0G.log("Restored showLargeIcons = " + st.savedShowLargeIcons);
+	} catch (e) {}
+};
+
+AV0G.ensureAssetView = function (st) {
+	if (!st || !st.dlg) {
+		return false;
+	}
+	if (st.assetView) {
+		return true;
+	}
+	if (typeof DzAssetView === "undefined") {
+		AV0G.appendLine(st, "DzAssetView type missing");
+		return false;
+	}
+	try {
+		st.assetView = new DzAssetView(st.dlg);
+		AV0G.layoutAssetView(st);
+		AV0G.appendLine(st, "Created DzAssetView");
+		return true;
+	} catch (e) {
+		AV0G.appendLine(st, "DzAssetView construct FAILED: " + AV0G.safeString(e));
+		return false;
+	}
+};
+
+AV0G.layoutAssetView = function (st) {
+	if (!st || !st.assetView) {
+		return;
+	}
+	var m = AV0G.DLG_MARGIN;
+	var w = AV0G.DLG_W - (m * 2);
+	try {
+		st.assetView.setGeometry(m, AV0G.GALLERY_Y, w, AV0G.GALLERY_H);
+		st.assetView.visible = true;
+	} catch (e) {}
+};
+
+AV0G.timedSetContainer = function (st, view, label, container) {
+	if (!view || !container || !AV0G.hasCallable(view, "setContainer")) {
+		AV0G.appendLine(st, label + ": setContainer unavailable");
+		return false;
+	}
+	var t0 = AV0G.nowMs();
+	try {
+		view.setContainer(container);
+		var ms = AV0G.nowMs() - t0;
+		AV0G.appendLine(st, label + ".setContainer(): OK in " + ms + " ms");
+		AV0G.pumpEvents();
+		return true;
+	} catch (e) {
+		AV0G.appendLine(st, label + ".setContainer(): FAILED — " + AV0G.safeString(e));
+		return false;
+	}
+};
+
+AV0G.collectAssetsFromContainer = function (sourceNode, cap, dufOnly) {
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AV0G.SUBSET_CAP;
+	}
+	var out = [];
+	if (!sourceNode) {
+		return out;
+	}
+	var n = 0;
+	try {
+		n = sourceNode.getNumAssets();
+	} catch (e0) {}
+	var i;
+	for (i = 0; i < n && out.length < cap; i++) {
+		var asset = null;
+		try {
+			asset = sourceNode.getAsset(i);
+		} catch (e1) {}
+		if (!asset) {
+			continue;
+		}
+		var rel = "";
+		try {
+			rel = AV0G.safeString(asset.getRelativeFilePath());
+		} catch (e2) {}
+		if (dufOnly && (!rel || !/\.duf$/i.test(rel))) {
+			continue;
+		}
+		out.push({ asset: asset, rel: rel });
+	}
+	return out;
+};
+
+AV0G.buildManualSearchContainer = function (st, sourceNode, cap) {
+	if (typeof DzSearchContainer === "undefined") {
+		AV0G.appendLine(st, "DzSearchContainer type missing");
+		return null;
+	}
+	cap = Number(cap);
+	if (isNaN(cap) || cap <= 0) {
+		cap = AV0G.SUBSET_CAP;
+	}
+	var sc = null;
+	try {
+		sc = new DzSearchContainer("TurboMetaBotSigProbe");
+	} catch (e0) {
+		AV0G.appendLine(st, "DzSearchContainer FAILED: " + AV0G.safeString(e0));
+		return null;
+	}
+	if (!sourceNode) {
+		return sc;
+	}
+	if (!AV0G.hasCallable(sc, "insertAsset")) {
+		AV0G.appendLine(st, "DzSearchContainer.insertAsset missing");
+		return sc;
+	}
+
+	// Use category asset handles directly (0e validated). Do NOT round-trip via findAssetsForFile.
+	var assets = AV0G.collectAssetsFromContainer(sourceNode, cap, true);
+	if (assets.length === 0) {
+		AV0G.appendLine(st, "WARN: 0 DUF via relPath filter — retrying without extension filter");
+		assets = AV0G.collectAssetsFromContainer(sourceNode, cap, false);
+	}
+	AV0G.appendLine(st, "Collected " + assets.length + " assets for subset (cap " + cap + ")");
+	if (assets.length > 0) {
+		AV0G.appendLine(st, "Sample rel[0]: '" + AV0G.safeString(assets[0].rel) + "'");
+	}
+
+	var inserted = 0;
+	var i;
+	for (i = 0; i < assets.length; i++) {
+		try {
+			sc.insertAsset(assets[i].asset);
+			inserted++;
+		} catch (eIns) {
+			AV0G.appendLine(st, "insertAsset[" + i + "] FAILED: " + AV0G.safeString(eIns));
+			break;
+		}
+		if (inserted % 8 === 0) {
+			AV0G.pumpEvents();
+		}
+	}
+	try {
+		if (AV0G.hasCallable(sc, "update")) {
+			sc.update();
+		}
+	} catch (eUp) {}
+	try {
+		if (AV0G.hasCallable(sc, "getNumAssets")) {
+			AV0G.appendLine(st, "SearchContainer.getNumAssets() = " + sc.getNumAssets());
+		}
+	} catch (eNum) {}
+	AV0G.appendLine(st, "SearchContainer: insertAsset succeeded for " + inserted + " assets");
+	return sc;
+};
+
+AV0G.unwireAssetSignals = function (st) {
+	var i;
+	for (i = 0; i < AV0G.ASSET_CB_NAMES.length; i++) {
+		AV0G.deleteCallBack(AV0G.ASSET_CB_NAMES[i]);
+	}
+	if (st) {
+		st.wiredSignals = [];
+	}
+	AV0G.log("Asset view signals unwired.");
+};
+
+AV0G.tryRelPathFromArg = function (arg) {
+	if (!arg) {
+		return "";
+	}
+	try {
+		if (AV0G.hasCallable(arg, "getRelativeFilePath")) {
+			return AV0G.safeString(arg.getRelativeFilePath());
+		}
+	} catch (e0) {}
+	return "";
+};
+
+AV0G.logCallBackArgs = function (st, cbName, label) {
+	if (!st) {
+		return;
+	}
+	st.signalFireCount = (st.signalFireCount || 0) + 1;
+	var cbMgr = AV0G.getCallBackMgr();
+	var argCount = 0;
+	var parts = [];
+	var relHint = "";
+	try {
+		var cb = cbMgr ? cbMgr.getCallBack(cbName) : null;
+		if (cb && cb.getArgCount) {
+			argCount = cb.getArgCount();
+			var ai;
+			for (ai = 0; ai < argCount && ai < 4; ai++) {
+				var arg = cb.getArg(ai);
+				parts.push("arg" + ai + "=" + AV0G.safeStringVal(arg));
+				if (!relHint) {
+					relHint = AV0G.tryRelPathFromArg(arg);
+				}
+			}
+		} else {
+			parts.push("(no callback or getArgCount)");
+		}
+	} catch (e) {
+		parts.push("ERR=" + AV0G.safeString(e));
+	}
+	var line = label + " fire #" + st.signalFireCount +
+		" argCount=" + argCount + " " + parts.join(" ");
+	if (relHint) {
+		line += " relPath='" + relHint + "'";
+	}
+	AV0G.appendLine(st, line);
+	AV0G.renderResults(st);
+	AV0G.setStatus(st, line);
+};
+
+AV0G.onSignalActivated = function () {
+	AV0G.logCallBackArgs(AV0G.getState(), "TC_AV0G_Activated", "activated(int)");
+};
+
+AV0G.onSignalCurrentChanged = function () {
+	AV0G.logCallBackArgs(AV0G.getState(), "TC_AV0G_CurrentChanged", "currentChanged(int)");
+};
+
+AV0G.onSignalClicked = function () {
+	AV0G.logCallBackArgs(AV0G.getState(), "TC_AV0G_Clicked", "clicked()");
+};
+
+AV0G.onSignalDoubleClicked = function () {
+	AV0G.logCallBackArgs(AV0G.getState(), "TC_AV0G_DoubleClicked", "doubleClicked()");
+};
+
+AV0G.wireOneAssetSignal = function (st, cbName, signalSig, handlerExpr, label) {
+	if (!st || !st.assetView) {
+		AV0G.appendLine(st, "Wire FAILED: bind a container first");
+		AV0G.renderResults(st);
+		return;
+	}
+	AV0G.unwireAssetSignals(st);
+	AV0G.wireCallBack(cbName, st.assetView, signalSig, handlerExpr);
+	if (!st.wiredSignals) {
+		st.wiredSignals = [];
+	}
+	st.wiredSignals.push(label);
+	AV0G.appendLine(st, "Wired ONLY: " + label + " — click tiles to test");
+	AV0G.appendLine(st, "Logs getArg() only — no selection getters, no apply.");
+	AV0G.setStatus(st, "Wired: " + label + " — click tiles");
+	AV0G.renderResults(st);
+};
+
+AV0G.onBtnBindStanding = function () {
+	var st = AV0G.getState();
+	if (!st) {
+		return;
+	}
+	st.lines = [];
+	AV0G.appendLine(st, "=== Bind Standing ===");
+	if (!AV0G.ensureAssetView(st)) {
+		AV0G.renderResults(st);
+		return;
+	}
+	var sample = AV0G.resolveContainer(AV0G.TEST_CATEGORY);
+	if (!sample.ok) {
+		AV0G.appendLine(st, "Resolve FAILED: " + sample.err);
+		AV0G.renderResults(st);
+		return;
+	}
+	st.sample = sample;
+	AV0G.appendLine(st, "Category: " + sample.path + " assets=" + sample.numAssets);
+	AV0G.setShowLargeIcons(st, true);
+	AV0G.timedSetContainer(st, st.assetView, "Standing", sample.container);
+	AV0G.setStatus(st, "Standing bound — wire a signal, then click tiles.");
+	AV0G.renderResults(st);
+};
+
+AV0G.onBtnBindSubset = function () {
+	var st = AV0G.getState();
+	if (!st) {
+		return;
+	}
+	st.lines = [];
+	AV0G.appendLine(st, "=== Bind Subset (" + AV0G.SUBSET_CAP + ") ===");
+	if (!AV0G.ensureAssetView(st)) {
+		AV0G.renderResults(st);
+		return;
+	}
+	var sample = st.sample || AV0G.resolveContainer(AV0G.TEST_CATEGORY);
+	if (!sample.ok) {
+		AV0G.appendLine(st, "Resolve FAILED: " + sample.err);
+		AV0G.renderResults(st);
+		return;
+	}
+	st.sample = sample;
+	var sc = AV0G.buildManualSearchContainer(st, sample.container, AV0G.SUBSET_CAP);
+	if (!sc) {
+		AV0G.renderResults(st);
+		return;
+	}
+	AV0G.setShowLargeIcons(st, true);
+	AV0G.timedSetContainer(st, st.assetView, "Subset", sc);
+	AV0G.setStatus(st, "Subset bound — wire activated(int), click tiles.");
+	AV0G.renderResults(st);
+};
+
+AV0G.onBtnWireActivated = function () {
+	var st = AV0G.getState();
+	AV0G.wireOneAssetSignal(
+		st,
+		"TC_AV0G_Activated",
+		"activated(int)",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalActivated();',
+		"activated(int)"
+	);
+};
+
+AV0G.onBtnWireCurrentChanged = function () {
+	var st = AV0G.getState();
+	AV0G.wireOneAssetSignal(
+		st,
+		"TC_AV0G_CurrentChanged",
+		"currentChanged(int)",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalCurrentChanged();',
+		"currentChanged(int)"
+	);
+};
+
+AV0G.onBtnWireClicked = function () {
+	var st = AV0G.getState();
+	AV0G.wireOneAssetSignal(
+		st,
+		"TC_AV0G_Clicked",
+		"clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalClicked();',
+		"clicked()"
+	);
+};
+
+AV0G.onBtnWireDoubleClicked = function () {
+	var st = AV0G.getState();
+	AV0G.wireOneAssetSignal(
+		st,
+		"TC_AV0G_DoubleClicked",
+		"doubleClicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalDoubleClicked();',
+		"doubleClicked()"
+	);
+};
+
+AV0G.onBtnWirePhase1Set = function () {
+	var st = AV0G.getState();
+	if (!st || !st.assetView) {
+		AV0G.appendLine(st, "Wire Phase1 FAILED: bind first");
+		AV0G.renderResults(st);
+		return;
+	}
+	AV0G.unwireAssetSignals(st);
+	AV0G.appendLine(st, "=== Wire Phase1 set (all four — same as pose_browser) ===");
+	AV0G.wireCallBack(
+		"TC_AV0G_CurrentChanged",
+		st.assetView,
+		"currentChanged(int)",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalCurrentChanged();'
+	);
+	AV0G.wireCallBack(
+		"TC_AV0G_Activated",
+		st.assetView,
+		"activated(int)",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalActivated();'
+	);
+	AV0G.wireCallBack(
+		"TC_AV0G_DoubleClicked",
+		st.assetView,
+		"doubleClicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalDoubleClicked();'
+	);
+	AV0G.wireCallBack(
+		"TC_AV0G_Clicked",
+		st.assetView,
+		"clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.onSignalClicked();'
+	);
+	st.wiredSignals = [
+		"currentChanged(int)",
+		"activated(int)",
+		"doubleClicked()",
+		"clicked()"
+	];
+	AV0G.appendLine(st, "All four wired — click may crash (Phase1 repro).");
+	AV0G.setStatus(st, "Phase1 set wired — click at your own risk.");
+	AV0G.renderResults(st);
+};
+
+AV0G.onBtnUnwire = function () {
+	var st = AV0G.getState();
+	AV0G.unwireAssetSignals(st);
+	AV0G.appendLine(st, "=== Unwired all asset view signals ===");
+	AV0G.setStatus(st, "Signals unwired — native click still works (0f behavior).");
+	AV0G.renderResults(st);
+};
+
+AV0G.onClose = function () {
+	var st = AV0G.getState();
+	AV0G.unwireAssetSignals(st);
+	AV0G.restoreShowLargeIcons(st);
+	AV0G.deleteCallBackGroup();
+	try {
+		if (st && st.dlg) {
+			try {
+				st.dlg.hide();
+			} catch (e0) {}
+			try {
+				st.dlg.close();
+			} catch (e1) {}
+		}
+		App[AV0G.STATE_KEY] = null;
+		App[AV0G.APP_NS] = null;
+	} catch (e) {}
+};
+
+AV0G.buildUi = function (st) {
+	var dlg = st.dlg;
+	var m = AV0G.DLG_MARGIN;
+
+	st.lblTitle = new DzLabel(dlg);
+	try {
+		st.lblTitle.text = "Asset View Signal Probe (0g) — getArg() logging only";
+	} catch (eT) {}
+
+	st.lblWarn = new DzLabel(dlg);
+	try {
+		st.lblWarn.wordWrap = true;
+		st.lblWarn.text = "Wire ONE signal, click tiles. No selection getters. Phase1 Set = all four (crash repro).";
+	} catch (eW) {}
+
+	st.lblStatus = new DzLabel(dlg);
+	try {
+		st.lblStatus.wordWrap = true;
+		st.lblStatus.text = "Start: Bind Subset (24), then Wire activated(int).";
+	} catch (eS) {}
+
+	st.btnBindSubset = new DzPushButton(dlg);
+	try { st.btnBindSubset.text = "Bind Subset (24)"; } catch (eSub) {}
+
+	st.btnBind = new DzPushButton(dlg);
+	try { st.btnBind.text = "Bind Standing"; } catch (eB) {}
+
+	st.btnWireAct = new DzPushButton(dlg);
+	try { st.btnWireAct.text = "Wire activated(int)"; } catch (eAct) {}
+
+	st.btnWireCur = new DzPushButton(dlg);
+	try { st.btnWireCur.text = "Wire currentChanged"; } catch (eCur) {}
+
+	st.btnWireClick = new DzPushButton(dlg);
+	try { st.btnWireClick.text = "Wire clicked()"; } catch (eCl) {}
+
+	st.btnWireDbl = new DzPushButton(dlg);
+	try { st.btnWireDbl.text = "Wire doubleClicked"; } catch (eDbl) {}
+
+	st.btnWireP1 = new DzPushButton(dlg);
+	try { st.btnWireP1.text = "Wire Phase1 Set"; } catch (eP1) {}
+
+	st.btnUnwire = new DzPushButton(dlg);
+	try { st.btnUnwire.text = "Unwire"; } catch (eUn) {}
+
+	st.btnClose = new DzPushButton(dlg);
+	try { st.btnClose.text = "Close"; } catch (eC) {}
+
+	st.txtResults = null;
+	try {
+		st.txtResults = new DzTextEdit(dlg);
+	} catch (eTe) {}
+
+	try {
+		st.lblTitle.setGeometry(m, 8, 880, 20);
+		st.lblWarn.setGeometry(m, 28, 880, 28);
+		st.lblStatus.setGeometry(m, 56, 880, 24);
+		st.btnBindSubset.setGeometry(m, 84, 130, 26);
+		st.btnBind.setGeometry(m + 138, 84, 110, 26);
+		st.btnWireAct.setGeometry(m + 256, 84, 130, 26);
+		st.btnWireCur.setGeometry(m + 394, 84, 140, 26);
+		st.btnWireClick.setGeometry(m, 116, 110, 26);
+		st.btnWireDbl.setGeometry(m + 118, 116, 130, 26);
+		st.btnWireP1.setGeometry(m + 256, 116, 120, 26);
+		st.btnUnwire.setGeometry(m + 384, 116, 70, 26);
+		st.btnClose.setGeometry(m + 462, 116, 70, 26);
+		if (st.txtResults) {
+			st.txtResults.setGeometry(m, 148, 880, 44);
+		}
+	} catch (eLay) {}
+};
+
+AV0G.rewireUiButtons = function (st) {
+	if (!st) {
+		return;
+	}
+	AV0G.wireCallBack("TC_AV0G_BindSub", st.btnBindSubset, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnBindSubset");');
+	AV0G.wireCallBack("TC_AV0G_Bind", st.btnBind, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnBindStanding");');
+	AV0G.wireCallBack("TC_AV0G_WireAct", st.btnWireAct, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnWireActivated");');
+	AV0G.wireCallBack("TC_AV0G_WireCur", st.btnWireCur, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnWireCurrentChanged");');
+	AV0G.wireCallBack("TC_AV0G_WireClick", st.btnWireClick, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnWireClicked");');
+	AV0G.wireCallBack("TC_AV0G_WireDbl", st.btnWireDbl, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnWireDoubleClicked");');
+	AV0G.wireCallBack("TC_AV0G_WireP1", st.btnWireP1, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnWirePhase1Set");');
+	AV0G.wireCallBack("TC_AV0G_Unwire", st.btnUnwire, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onBtnUnwire");');
+	AV0G.wireCallBack("TC_AV0G_Close", st.btnClose, "clicked()",
+		'App.__TurboMetaBotAssetViewSigProbe.cbDispatch("onClose");');
+};
+
+AV0G.start = function () {
+	if (App[AV0G.STATE_KEY]) {
+		AV0G.onClose();
+	}
+	AV0G.deleteCallBackGroup();
+
+	var dlgParent = null;
+	try {
+		if (App.getDialogParent) {
+			dlgParent = App.getDialogParent();
+		}
+	} catch (eP) {}
+
+	var dlg = null;
+	try {
+		dlg = dlgParent ? new DzDialog(dlgParent) : new DzDialog();
+	} catch (eDlg) {
+		dlg = new DzDialog();
+	}
+	try {
+		dlg.windowTitle = "Asset View Signal Probe (0g)";
+		dlg.modal = false;
+	} catch (eW) {}
+	dlg.setGeometry(90, 50, AV0G.DLG_W, AV0G.DLG_H);
+
+	var st = {
+		dlg: dlg,
+		lines: [],
+		assetView: null,
+		sample: null,
+		wiredSignals: [],
+		signalFireCount: 0,
+		savedShowLargeIcons: AV0G.readShowLargeIcons()
+	};
+
+	AV0G.buildUi(st);
+	App[AV0G.STATE_KEY] = st;
+	AV0G.registerOnApp();
+	AV0G.rewireUiButtons(st);
+	AV0G.registerOnApp();
+
+	AV0G.log("==================================================");
+	AV0G.log("Asset View Signal Probe (0g) ready");
+	AV0G.log("Workflow: Bind Subset -> Wire activated(int) -> click tiles");
+	AV0G.log("==================================================");
+
+	AV0G.appendLine(st, "0g ready. Bind Subset (24), wire activated(int), click tiles.");
+	AV0G.appendLine(st, "Handler logs getArg() only — no view getters.");
+	AV0G.renderResults(st);
+
+	try {
+		dlg.show();
+	} catch (eShow) {}
+};
+
+AV0G.start();

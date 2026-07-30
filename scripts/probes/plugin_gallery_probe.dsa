@@ -1,0 +1,199 @@
+// TurboMetaBot — plugin gallery validation probe
+// Requires: dsp_turbometabot_metadata.dll loaded (see plugin/README.md)
+// Requires: DEV build (scripts/build-plugin.bat) — release builds omit Type Check toolbar.
+//
+// Opens ONLY TurboMetaBotBrowserDialog — no separate DzDialog control panel.
+// Developer toolbar: Type Check (API rev 7+; dev build only).
+//
+// Deploy: Documents/DAZ 3D/Studio/My Library/Scripts/Mine/turbometabot/probes/
+// Log tag: [PluginGalleryProbe]
+
+var PGP = PGP || {};
+
+PGP.TAG = "[PluginGalleryProbe] ";
+PGP.STATE_KEY = "__PluginGalleryProbeState";
+PGP.CB_GROUP = "TurboMetaBotPluginGalleryProbe";
+PGP.APP_NS = "__TurboMetaBotPluginGalleryProbe";
+
+PGP.log = function (msg) { print(PGP.TAG + msg); };
+PGP.safeString = function (x) {
+	try { return String(x); } catch (e) { return ""; }
+};
+
+PGP.getState = function () {
+	try { return App[PGP.STATE_KEY]; } catch (e) {}
+	return null;
+};
+
+PGP.getCallBackMgr = function () {
+	try {
+		if (App.getCallBackMgr) { return App.getCallBackMgr(); }
+	} catch (e) {}
+	return null;
+};
+
+PGP.deleteCallBackGroup = function () {
+	var cbMgr = PGP.getCallBackMgr();
+	if (!cbMgr) { return; }
+	try { cbMgr.deleteCallBackGroup(PGP.CB_GROUP); } catch (e) {}
+};
+
+PGP.wireCallBack = function (name, sender, signalSig, scriptCode) {
+	var cbMgr = PGP.getCallBackMgr();
+	if (!cbMgr || !sender) { return null; }
+	try { cbMgr.deleteCallBack(name); } catch (eDel) {}
+	var cb = null;
+	var ok = false;
+	try {
+		cb = cbMgr.createCallBack(name, scriptCode, true);
+		ok = cb.setConnection(sender, signalSig, true);
+		cb.addToGroup(PGP.CB_GROUP);
+		cb.setProcessAsEvent(false);
+		PGP.log("DzCallBack wired: " + name + " -> " + signalSig + " ok=" + ok);
+	} catch (e) {
+		PGP.log("ERROR wire " + name + ": " + PGP.safeString(e));
+	}
+	return cb;
+};
+
+PGP.registerOnApp = function () {
+	try { App[PGP.APP_NS] = PGP; } catch (e) {}
+};
+
+PGP.appendLine = function (st, line) {
+	if (!st) { return; }
+	if (!st.lines) { st.lines = []; }
+	st.lines.push(line);
+	PGP.log(line);
+	try {
+		if (st.browser && st.browser.appendLog) {
+			st.browser.appendLog(line);
+		}
+	} catch (e) {}
+};
+
+PGP.readAssetMgrSnapshot = function () {
+	var snap = { showLargeIcons: null, maxItemsPerPage: null };
+	var am = null;
+	try { am = App.getAssetMgr(); } catch (e) {}
+	if (!am) { return snap; }
+	try { if (am.showLargeIcons) { snap.showLargeIcons = !!am.showLargeIcons(); } } catch (e0) {}
+	try {
+		if (am.getNumMaxItemsPerPage) {
+			snap.maxItemsPerPage = Number(am.getNumMaxItemsPerPage());
+		}
+	} catch (e1) {}
+	return snap;
+};
+
+PGP.ensureBrowser = function (st) {
+	if (st && st.browser) { return st.browser; }
+	var browser = null;
+	try { browser = new TurboMetaBotBrowserDialog(); } catch (eNew) {}
+	if (st) { st.browser = browser; }
+	return browser;
+};
+
+PGP.cbDispatch = function (methodName) {
+	try {
+		var probe = App[PGP.APP_NS];
+		if (!probe || !probe[methodName]) {
+			return;
+		}
+		probe[methodName]();
+	} catch (e) {}
+};
+
+PGP.wireBrowserSignals = function (st) {
+	if (!st || !st.browser || st.browserWired) {
+		return;
+	}
+	PGP.wireCallBack("TC_PGP_ProbeType", st.browser, "probeTypeCheckRequested()",
+		'App.__TurboMetaBotPluginGalleryProbe.cbDispatch("onBtnTypeCheck");');
+	PGP.wireCallBack("TC_PGP_BrowserClose", st.browser, "browserClosing()",
+		'App.__TurboMetaBotPluginGalleryProbe.cbDispatch("onClose");');
+	st.browserWired = true;
+};
+
+PGP.onBtnTypeCheck = function () {
+	var st = PGP.getState();
+	if (!st) { return; }
+	st.lines = [];
+	try {
+		if (st.browser && st.browser.clearLog) { st.browser.clearLog(); }
+	} catch (eClr) {}
+	PGP.appendLine(st, "=== Plugin browser type check ===");
+
+	var hasDialog = false;
+	try {
+		hasDialog = (typeof TurboMetaBotBrowserDialog !== "undefined");
+	} catch (e) {}
+	PGP.appendLine(st, "TurboMetaBotBrowserDialog: " +
+		(hasDialog ? "AVAILABLE" : "MISSING — build/load plugin"));
+
+	if (hasDialog && st.browser) {
+		var rev = 0;
+		try { rev = Number(st.browser.getPluginApiRevision()); } catch (eRev) {}
+		PGP.appendLine(st, "plugin API revision: " + rev);
+	}
+
+	var snap = PGP.readAssetMgrSnapshot();
+	PGP.appendLine(st, "AssetMgr: showLargeIcons=" + snap.showLargeIcons +
+		" maxItemsPerPage=" + snap.maxItemsPerPage);
+	PGP.appendLine(st, "Single window: use Scan Category in this dialog for gallery bind");
+	try {
+		if (st.browser) {
+			st.browser.setStatusText("Type check complete");
+		}
+	} catch (eStat) {}
+};
+
+PGP.onClose = function () {
+	PGP.deleteCallBackGroup();
+	try {
+		var st = PGP.getState();
+		if (st && st.browser) {
+			try { st.browser.hideBrowser(); } catch (eB) {}
+		}
+		App[PGP.STATE_KEY] = null;
+		App[PGP.APP_NS] = null;
+	} catch (e) {}
+};
+
+PGP.start = function () {
+	if (App[PGP.STATE_KEY]) { PGP.onClose(); }
+	PGP.deleteCallBackGroup();
+
+	if (typeof TurboMetaBotBrowserDialog === "undefined") {
+		PGP.log("ERROR: TurboMetaBotBrowserDialog missing — deploy dsp_turbometabot_metadata.dll");
+		return;
+	}
+
+	var st = {
+		lines: [],
+		browser: null,
+		browserWired: false
+	};
+	App[PGP.STATE_KEY] = st;
+	PGP.registerOnApp();
+
+	var browser = PGP.ensureBrowser(st);
+	if (!browser) {
+		PGP.log("ERROR: could not create TurboMetaBotBrowserDialog");
+		return;
+	}
+
+	PGP.wireBrowserSignals(st);
+
+	try {
+		browser.setDeveloperMode(true);
+		browser.clearLog();
+		browser.appendLog("Single-window probe — Type Check");
+		browser.setStatusText("Developer toolbar: Type Check");
+		browser.showBrowser();
+	} catch (eShow) {}
+
+	PGP.log("Plugin gallery probe ready (single plugin window, API rev 7+)");
+};
+
+PGP.start();
