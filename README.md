@@ -25,7 +25,7 @@ It is built for large libraries (tens or hundreds of thousands of assets). Pick 
 
 Download the ready-to-install Windows x64 package (no build required):
 
-**[`releases/TurboMetaBot-Metadata-Browser-v1.0.5.1-win64.zip`](releases/TurboMetaBot-Metadata-Browser-v1.0.5.1-win64.zip)**
+**[TurboMetaBot-Metadata-Browser-v1.0.5.1-win64.zip](https://github.com/TurboMetaBot/turbometabot-metadata-browser/releases/download/v1.0.5.1/TurboMetaBot-Metadata-Browser-v1.0.5.1-win64.zip)**
 
 It includes:
 
@@ -38,7 +38,7 @@ It includes:
 | `figure_filter_list.json` | Optional figure list for “Filter to figure list” |
 | `README.md` | Install notes |
 
-You can also grab the same package from [GitHub Releases](https://github.com/TurboMetaBot/turbometabot-metadata-browser/releases/latest).
+Same package is also listed on the [Releases](https://github.com/TurboMetaBot/turbometabot-metadata-browser/releases/latest) page.
 
 ## Install
 
