@@ -21,6 +21,10 @@ It is built for large libraries (tens or hundreds of thousands of assets). Pick 
 - **Multiple windows** — **New Instance** for a second browser; name each instance; minimize to a compact floater that stays with Daz
 - **Easy relaunch** — run **`TurboMetaBot.dsa`** again to bring the main window forward instead of opening a duplicate
 
+## Demo
+
+Watch a short walkthrough: [TurboMetaBot Metadata Browser demo](https://www.youtube.com/watch?v=akKh8KvJqkc)
+
 ## Package contents
 
 | File | Purpose |
