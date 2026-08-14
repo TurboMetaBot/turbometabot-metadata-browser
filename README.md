@@ -1,3 +1,16 @@
+# TurboMetaBot
+
+This repository hosts **two separate products** under one Git history and one C++/Qt 6.10.3 toolchain:
+
+| Product | Location | What it is |
+|---------|----------|------------|
+| **Metadata Browser** | Root `plugin/`, `docs/`, `scripts/`, `releases/` | Daz Studio gallery for installed Smart Content (shipping) |
+| **Injector** | [`injector/`](injector/) | Creates Smart Content metadata + DIM packages for third-party zips (App Scene ID gate; live DIM install still last — see `injector/docs/HANDOFF.md`) |
+
+They share the Daz SDK under `reference/` and shared research docs under root `docs/` (CMS schema, DAZ Script notes). They do **not** share colliding paths: Injector files never go under root `plugin/`, root `docs/` product law, or `releases/`. Releases remain **separate** zip artifacts.
+
+---
+
 # TurboMetaBot Metadata Browser
 
 **First public beta** · **File version:** 1.0.5.1 · **Daz Studio:** 6.x (Windows x64) · **License:** [GNU GPL v3](LICENSE)
@@ -58,11 +71,21 @@ Same package is also listed on the [Releases](https://github.com/TurboMetaBot/tu
 
 ## Build (developers)
 
+**Metadata Browser plugin:**
+
 ```cmd
 scripts\build-plugin-release.bat
 ```
 
 Requires a local Daz Studio 6 SDK and Qt 6 (see [`plugin/README.md`](plugin/README.md)). The SDK is **not** redistributed with this project.
+
+**Injector** (separate product under [`injector/`](injector/)):
+
+```cmd
+scripts\build-injector.bat
+```
+
+Builds `TurboMetaBotInjector.exe`. The Injector review plugin builds when the Daz SDK is present under `reference/` (same requirement as the Browser).
 
 ## License
 

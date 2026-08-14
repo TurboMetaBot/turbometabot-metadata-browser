@@ -1,5 +1,7 @@
 # TurboMetaBot Metadata Browser — Agent Handoff
 
+> **Active-work routing (2026-08-12):** The Metadata Browser below remains the shipped read-path product and this document remains its historical handoff. Current development is **TurboMetaBot Injector** under `injector/`. A new agent continuing the active project must next read `injector/docs/HANDOFF.md`, then `injector/docs/MasterPrompt.md`, then `injector/docs/TMBI-project-tracker.yaml`. Do not use the Browser statement “No open coding task” as Injector status.
+
 **Last updated:** 2026-07-29 (first public beta **v1.0.5.1**, API rev **158**; launcher **`TurboMetaBot.dsa`**)  
 **Target runtime:** Daz Studio 6 (native plugin + minimal QtScript launcher)  
 **Status:** **Phase 2 complete + Metadata Browser shipped.** Product = native **`TurboMetaBotBrowserDialog`**. **`TurboMetaBot.dsa`** is a **plugin-only launcher** (~80 lines) — no script UI fallback. Requires **`dsp_turbometabot_metadata.dll`** (API rev ≥ 7).

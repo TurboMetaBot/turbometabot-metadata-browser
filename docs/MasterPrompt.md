@@ -1,5 +1,7 @@
 # Master prompt — TurboMetaBot Metadata Browser (Daz Studio 6)
 
+> **Active-work routing (2026-08-12):** This prompt governs the shipped Metadata Browser only. Current development is **TurboMetaBot Injector** under `injector/`. For the active handoff, read `injector/docs/HANDOFF.md`, `injector/docs/MasterPrompt.md`, and `injector/docs/TMBI-project-tracker.yaml` in that order. Keep the Browser as the read/acceptance reference; do not apply its “shipped/no open work” state to Injector.
+
 You are assisting with **TurboMetaBot Metadata Browser**: a native Daz Studio 6 plugin for CMS metadata browsing, sort, and filters. Architectural decisions are **settled**; treat `docs/HANDOFF.md` and `docs/DesignContract.md` **§0 / §0.1 / §8.5** as law (ignore DesignContract §§1–7 unless writing QtScript probes).
 
 **Current build:** **v1.0.5.1** (API rev **158**, July 2026) — first public beta; launcher **`TurboMetaBot.dsa`**.
