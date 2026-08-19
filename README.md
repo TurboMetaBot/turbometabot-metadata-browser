@@ -13,7 +13,7 @@ They share the Daz SDK under `reference/` and shared research docs under root `d
 
 # TurboMetaBot Metadata Browser
 
-**First public beta** · **File version:** 1.0.5.1 · **Daz Studio:** 6.x (Windows x64) · **License:** [GNU GPL v3](LICENSE)
+**First public beta** · **File version:** 1.0.5.2 · **Daz Studio:** 6.x (Windows x64) · **License:** [GNU GPL v3](LICENSE)
 
 ## What this is
 
@@ -42,7 +42,7 @@ Watch a short walkthrough: [TurboMetaBot Metadata Browser demo](https://www.yout
 
 Download the ready-to-install Windows x64 package (no build required):
 
-**[TurboMetaBot-Metadata-Browser-v1.0.5.1-win64.zip](https://github.com/TurboMetaBot/turbometabot-metadata-browser/releases/download/v1.0.5.1/TurboMetaBot-Metadata-Browser-v1.0.5.1-win64.zip)**
+**[TurboMetaBot-Metadata-Browser-v1.0.5.2-win64.zip](https://github.com/TurboMetaBot/turbometabot-metadata-browser/releases/download/v1.0.5.2/TurboMetaBot-Metadata-Browser-v1.0.5.2-win64.zip)**
 
 It includes:
 

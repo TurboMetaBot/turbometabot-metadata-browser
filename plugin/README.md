@@ -2,7 +2,7 @@
 
 C++ Daz Studio 6 SDK plugin: scrollable CMS thumbnail grid, category scan, sort, and filters without mutating global `AssetMgr` settings.
 
-**Product UI:** `TurboMetaBotBrowserDialog` (API rev **158**, file **v1.0.5.1**)
+**Product UI:** `TurboMetaBotBrowserDialog` (API rev **159**, file **v1.0.5.2**)
 
 **Shipped DLL:** `dsp_turbometabot_metadata.dll`
 
@@ -29,14 +29,14 @@ Release (product):
 scripts\build-plugin-release.bat
 ```
 
-Output: `releases/v1.0.5.1/dsp_turbometabot_metadata.dll`  
+Output: `releases/v1.0.5.2/dsp_turbometabot_metadata.dll`  
 CMake target: `turbometabot_metadata`
 
 Dev probe build: `scripts/build-plugin.bat`
 
 Source: `plugin/TurboMetaBotGallery/`
 
-## Behavior (v1.0.5.1)
+## Behavior (v1.0.5.2)
 
 - Category tree: **`Default`** and all descendant CMS paths; only **`Default`** expanded on open
 - Window title: **TurboMetaBot Metadata Browser**

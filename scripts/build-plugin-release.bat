@@ -24,7 +24,7 @@ set "CMAKE=C:\Qt\Tools\CMake_64\bin\cmake.exe"
 
 set "NINJA=C:\Qt\Tools\Ninja\ninja.exe"
 
-set "RELEASE_DIR=%ROOT%\releases\v1.0.5.1"
+set "RELEASE_DIR=%ROOT%\releases\v1.0.5.2"
 
 
 
@@ -210,7 +210,7 @@ if "%DEPLOY_SCRIPT_ERR%"=="1" (
 
 echo.
 
-echo TurboMetaBot Metadata Browser v1.0.5.1 - see getPluginApiRevision() after restart.
+echo TurboMetaBot Metadata Browser v1.0.5.2 - see getPluginApiRevision() after restart.
 
 echo Launch: My Library / Scripts / turbometabot / TurboMetaBot.dsa
 

@@ -2,7 +2,7 @@
 
 > **Active-work routing (2026-08-12):** The Metadata Browser below remains the shipped read-path product and this document remains its historical handoff. Current development is **TurboMetaBot Injector** under `injector/`. A new agent continuing the active project must next read `injector/docs/HANDOFF.md`, then `injector/docs/MasterPrompt.md`, then `injector/docs/TMBI-project-tracker.yaml`. Do not use the Browser statement “No open coding task” as Injector status.
 
-**Last updated:** 2026-08-19 (in-repo API rev **159** — optional remote CMS overlay in `TurboMetaBot.dsa`; shipped public beta remains **v1.0.5.1** / API **158** until the next package cut)  
+**Last updated:** 2026-08-19 (**v1.0.5.2** / API rev **159** — remote CMS overlay in `TurboMetaBot.dsa`)  
 **Target runtime:** Daz Studio 6 (native plugin + minimal QtScript launcher)  
 **Status:** **Phase 2 complete + Metadata Browser shipped.** Product = native **`TurboMetaBotBrowserDialog`**. **`TurboMetaBot.dsa`** is a **plugin-only launcher** (~80 lines) — no script UI fallback. Requires **`dsp_turbometabot_metadata.dll`** (API rev ≥ 7).
 
@@ -22,8 +22,8 @@
 
 | Item | State |
 |------|--------|
-| **Release** | **v1.0.5.1** — **first public beta** (GPL-3.0); staged `releases/v1.0.5.1/` |
-| **Versions** | File **1.0.5.1** · API rev **158** · launcher **`TurboMetaBot.dsa`** (renamed from `pose_browser.dsa`) |
+| **Release** | **v1.0.5.2** — remote CMS overlay (GPL-3.0); staged `releases/v1.0.5.2/` |
+| **Versions** | File **1.0.5.2** · API rev **159** · launcher **`TurboMetaBot.dsa`** |
 | **Docs** | DesignContract product law = §0 / §0.1 / §8.5; public release README is first-ship framing (not “carried from”) |
 | **Git** | Repo may show **no commits yet** / all files untracked — **do not `git init` or commit** unless the user asks |
 | **No open coding task** | Product is stable at scale (very large galleries). Optional polish only |
@@ -46,9 +46,9 @@
 
 | Item | Value |
 |------|--------|
-| File version | **1.0.5.1** (`plugin/TurboMetaBotGallery/version.h` — PLUGIN_REV 5, BUILD 1) |
+| File version | **1.0.5.2** (`plugin/TurboMetaBotGallery/version.h` — PLUGIN_REV 5, BUILD 2) |
 | API rev | **158** (`getPluginApiRevision()` / `productApiRevision()`) |
-| Staged package | `releases/v1.0.5.1/` (**first public beta**) |
+| Staged package | `releases/v1.0.5.2/` |
 | Launcher | **`TurboMetaBot.dsa`** |
 | Build | `scripts\build-plugin-release.bat` — **close Daz first** |
 | License | **GNU GPL v3** (`LICENSE`) |
@@ -213,7 +213,7 @@ Launcher copy under My Library is local deploy only.
 
 ## Plugin API revision history (`getPluginApiRevision()` on dialog)
 
-Reported by dev **Type Check**, scan log `pluginApiRev=`, or `browser.getPluginApiRevision()`. **Current in-repo build** = API rev **159** (`getPluginApiRevision()` in C++). Last public package remains **v1.0.5.1** / API **158**.
+Reported by dev **Type Check**, scan log `pluginApiRev=`, or `browser.getPluginApiRevision()`. **Current in-repo build** = API rev **159** (`getPluginApiRevision()` in C++). File version **1.0.5.2**.
 
 | Rev | Summary |
 |-----|---------|
@@ -260,7 +260,7 @@ Reported by dev **Type Check**, scan log `pluginApiRev=`, or `browser.getPluginA
 
 Dialog and widget return the same API rev (**159**). Script should use **`TurboMetaBotBrowserDialog.productApiRevision()`** or dialog **`getPluginApiRevision()`**.
 
-Plugin file version (`version.h`): **1.0.5.1** (PLUGIN_REV 5, BUILD 1). Release folder: **v1.0.5.1** (first public beta).
+Plugin file version (`version.h`): **1.0.5.2** (PLUGIN_REV 5, BUILD 2). Release folder: **v1.0.5.2**.
 
 For full rev 7–69 table, see git blame on this file or prior commit; table truncated here to reduce drift — **always trust `version.h` + `getPluginApiRevision()` in C++** when they disagree with prose.
 
@@ -434,11 +434,11 @@ Native C++ scan is quiet. Script probes that walk containers may log native `thi
 | `plugin/TurboMetaBotGallery/tcpbrowserinstanceregistry.cpp/h` | Multi-instance registry, focus primary, app shutdown |
 | `plugin/TurboMetaBotGallery/tcpconstants.h` | **`Default`** category root helpers |
 | `plugin/TurboMetaBotGallery/tcpcmsdatabasequery.cpp` | Tier B SQL (pose-biased when figure filter on) |
-| `plugin/TurboMetaBotGallery/version.h` | Semver **1.0.5.1** |
+| `plugin/TurboMetaBotGallery/version.h` | Semver **1.0.5.2** |
 | `plugin/TurboMetaBotGallery/CMakeLists.txt` | Target `turbometabot_metadata` |
 | `scripts/phase2/TurboMetaBot.dsa` | Launcher (was `pose_browser.dsa`) |
-| `scripts/build-plugin-release.bat` | Release build + stage `releases/v1.0.5.1/` |
-| `releases/v1.0.5.1/` | Staged DLL + README + launcher scripts (first public beta) |
+| `scripts/build-plugin-release.bat` | Release build + stage `releases/v1.0.5.2/` |
+| `releases/v1.0.5.2/` | Staged DLL + README + launcher scripts |
 
 ---
 
@@ -465,7 +465,8 @@ Native C++ scan is quiet. Script probes that walk containers may log native `thi
 
 | Version | API rev | Notes |
 |---------|---------|--------|
-| **v1.0.5.1** | **158** | **Current — first public beta** (GPL-3.0); launcher `TurboMetaBot.dsa` |
+| **v1.0.5.2** | **159** | **Current** — remote CMS host overlay; stock `17237`/`Content`/`dzcms` |
+| **v1.0.5.1** | **158** | First public beta (GPL-3.0); launcher `TurboMetaBot.dsa` |
 | v1.0.4.11 | 157 | Pre-public archive — refcount release; CMS temp-table resort |
 | **v1.0.4.10** | **127** | Multi-instance window mgmt; Content Library browse; narrow gallery |
 | **v1.0.4.9** | **115** | Exit crash fix; compact background (initial) |
