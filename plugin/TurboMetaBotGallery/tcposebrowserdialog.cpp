@@ -1690,12 +1690,12 @@ int TurboMetaBotBrowserDialog::getModelRowCount() const
 
 int TurboMetaBotBrowserDialog::getPluginApiRevision() const
 {
-	return 158;
+	return 159;
 }
 
 int TurboMetaBotBrowserDialog::productApiRevision()
 {
-	return 158;
+	return 159;
 }
 
 void TurboMetaBotBrowserDialog::setDiagnosticTraceEnabled( bool enabled )
@@ -1706,6 +1706,28 @@ void TurboMetaBotBrowserDialog::setDiagnosticTraceEnabled( bool enabled )
 bool TurboMetaBotBrowserDialog::diagnosticTraceEnabled()
 {
 	return tcpDiagTraceIsEnabled();
+}
+
+void TurboMetaBotBrowserDialog::setCmsDatabaseOverride(
+	const QString& host,
+	int port,
+	const QString& database,
+	const QString& user,
+	const QString& password,
+	const QString& connectOptions )
+{
+	tcpSetCmsDatabaseOverride( host, port, database, user, password, connectOptions );
+}
+
+void TurboMetaBotBrowserDialog::applyCmsDatabaseOverride(
+	const QString& host,
+	int port,
+	const QString& database,
+	const QString& user,
+	const QString& password,
+	const QString& connectOptions )
+{
+	setCmsDatabaseOverride( host, port, database, user, password, connectOptions );
 }
 
 bool TurboMetaBotBrowserDialog::focusPrimaryBrowserIfOpen()

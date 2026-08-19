@@ -2871,7 +2871,7 @@ QList<qint64> TurboMetaBotGalleryWidget::selectedFigureCompatIdsForScan() const
 
 int TurboMetaBotGalleryWidget::getPluginApiRevision() const
 {
-	return 158;
+	return 159;
 }
 
 void TurboMetaBotGalleryWidget::setGalleryListUpdatesEnabled( bool enabled )

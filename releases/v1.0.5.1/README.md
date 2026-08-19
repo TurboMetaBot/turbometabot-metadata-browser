@@ -44,7 +44,7 @@ Watch a short walkthrough: [TurboMetaBot Metadata Browser demo](https://www.yout
 4. Copy **`TurboMetaBot.dsa`**, **`TurboMetaBot.png`**, **`TurboMetaBot.tip.png`**, and **`figure_filter_list.json`** into My Library, e.g.:
    `Documents\DAZ 3D\Studio\My Library\Scripts\turbometabot\`
    (Keep the `.png` files beside the `.dsa` so Daz shows the correct icon and tip image.)
-5. Edit **`TurboMetaBot.dsa`**: set **`PB.FIGURE_LIST_JSON_PATH`** to your `figure_filter_list.json` path (forward slashes), or leave empty if unused.
+5. Edit **`TurboMetaBot.dsa`**: set **`PB.FIGURE_LIST_JSON_PATH`** to your `figure_filter_list.json` path (forward slashes), or leave empty if unused. For a remote CMS, set **`PB.CMS_HOST`** only — port `17237`, database `Content`, and user `dzcms` are already filled in. Daz must already be using that same Content database.
 6. Restart Daz Studio. Run **`TurboMetaBot.dsa`**.
 
 ## Build (developers)

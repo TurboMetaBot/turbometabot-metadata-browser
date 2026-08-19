@@ -13,6 +13,19 @@ PB.MIN_PLUGIN_API_REV = 7;
 // Example: "C:/Users/<you>/Documents/DAZ 3D/Studio/My Library/Scripts/turbometabot/figure_filter_list.json"
 PB.FIGURE_LIST_JSON_PATH = "";
 
+// Optional remote CMS PostgreSQL for gallery scan/sort (Tier B SQL).
+// Leave CMS_HOST empty to use Daz's own CMS connection (normal install).
+// If CMS is on another machine, set CMS_HOST to that hostname/IP. Port, database,
+// and user below are stock DAZ CMS values (ContentCluster listen port 17237).
+// Only change those if your server differs. Password is often empty locally.
+// Daz itself must already be using that same Content database.
+PB.CMS_HOST = "";
+PB.CMS_PORT = 17237;
+PB.CMS_DATABASE = "Content";
+PB.CMS_USER = "dzcms";
+PB.CMS_PASSWORD = "";
+PB.CMS_CONNECT_OPTIONS = "";
+
 // Verbose crash-investigation lines in the Daz log ([DiagTrace]). Off by default.
 PB.DIAG_TRACE_ENABLED = false;
 
@@ -56,6 +69,50 @@ PB.showPluginMissingError = function () {
 	PB.log("  C:/Program Files/DAZ 3D/DAZStudio6/plugins/");
 	PB.log("Close Daz Studio, copy the DLL, restart, then run this script again.");
 	PB.log("Build from source: scripts\\build-plugin-release.bat");
+};
+
+PB.applyCmsConnection = function () {
+	var host = PB.safeString(PB.CMS_HOST).replace(/\\/g, "/").trim();
+	var port = Number(PB.CMS_PORT);
+	if (!isFinite(port)) {
+		port = 0;
+	}
+	var database = PB.safeString(PB.CMS_DATABASE).trim();
+	var user = PB.safeString(PB.CMS_USER).trim();
+	var password = PB.safeString(PB.CMS_PASSWORD);
+	var options = PB.safeString(PB.CMS_CONNECT_OPTIONS).trim();
+
+	try {
+		if (TurboMetaBotBrowserDialog.setCmsDatabaseOverride) {
+			TurboMetaBotBrowserDialog.setCmsDatabaseOverride(
+				host, port, database, user, password, options);
+			if (host) {
+				PB.log("CMS override host=" + host + " port=" + port + " db=" + database);
+			}
+			return;
+		}
+	} catch (eStatic) {}
+
+	var probe = null;
+	try {
+		probe = new TurboMetaBotBrowserDialog();
+		if (probe.applyCmsDatabaseOverride) {
+			probe.applyCmsDatabaseOverride(host, port, database, user, password, options);
+			if (host) {
+				PB.log("CMS override host=" + host + " port=" + port + " db=" + database);
+			}
+		} else if (host) {
+			PB.log("WARN: this plugin build cannot apply PB.CMS_HOST (need API rev >= 159).");
+		}
+	} catch (eProbe) {
+		PB.log("WARN: could not apply CMS override: " + PB.safeString(eProbe));
+	} finally {
+		try {
+			if (probe && probe.hideBrowser) {
+				probe.hideBrowser();
+			}
+		} catch (eHide) {}
+	}
 };
 
 PB.applyDiagnosticTraceSetting = function () {
@@ -146,6 +203,7 @@ PB.start = function () {
 		PB.log("WARN: PB.FIGURE_LIST_JSON_PATH is empty — figure list filter will be unavailable.");
 	}
 
+	PB.applyCmsConnection();
 	PB.applyDiagnosticTraceSetting();
 
 	var ok = PB.openPrimaryBrowser(figureListPath);

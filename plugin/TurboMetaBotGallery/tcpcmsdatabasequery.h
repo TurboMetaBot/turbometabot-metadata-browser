@@ -12,6 +12,17 @@ class DzAssetMgr;
 
 using TcpCategoryScanProgressFn = std::function<void( int current, int maximum, const QString& status )>;
 
+/** Process-wide Tier B PostgreSQL overlay from TurboMetaBot.dsa. Empty host clears the overlay. */
+void tcpSetCmsDatabaseOverride(
+	const QString& host,
+	int port,
+	const QString& database,
+	const QString& user,
+	const QString& password,
+	const QString& connectOptions );
+void tcpClearCmsDatabaseOverride();
+bool tcpCmsDatabaseOverrideActive();
+
 /** Tier B category query scope (PostgreSQL CMS). Probes may use PoseDufOnly; product scans use CategoryContent. */
 enum class TcpCmsTierBContentScope {
 	PoseDufOnly,

@@ -74,6 +74,21 @@ public:
 	/** Process-wide [DiagTrace] logging; default off (API rev 148+). */
 	Q_INVOKABLE static void setDiagnosticTraceEnabled( bool enabled );
 	Q_INVOKABLE static bool diagnosticTraceEnabled();
+	/** Overlay Tier B PostgreSQL host. Empty host restores Daz DSN + local cluster behavior. */
+	Q_INVOKABLE static void setCmsDatabaseOverride(
+		const QString& host,
+		int port,
+		const QString& database,
+		const QString& user,
+		const QString& password,
+		const QString& connectOptions );
+	Q_INVOKABLE void applyCmsDatabaseOverride(
+		const QString& host,
+		int port,
+		const QString& database,
+		const QString& user,
+		const QString& password,
+		const QString& connectOptions );
 	Q_INVOKABLE static bool launchPrimaryBrowser( const QString& figureListConfigPath );
 	Q_INVOKABLE static bool focusPrimaryBrowserIfOpen();
 	/** Instance entry for QtScript when static methods are unavailable (API rev 110+). */

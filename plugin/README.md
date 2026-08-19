@@ -47,6 +47,7 @@ Source: `plugin/TurboMetaBotGallery/`
 - Gallery rebind uses container swap (no in-place clear on live bound containers)
 - Container teardown uses refcount-correct synchronous release (`setContainer(null)` + `deleteIfNotReferenced()` — see `docs/DAZ_SCRIPT_API_ERRATA.md` §13.7)
 - Launcher: **`TurboMetaBot.dsa`** calls **`launchPrimaryBrowser()`**; re-run focuses existing window
+- Optional remote CMS: stock `PB.CMS_PORT`/`PB.CMS_DATABASE`/`PB.CMS_USER` ship as `17237` / `Content` / `dzcms`. Leave **`PB.CMS_HOST` empty** for a normal local install; set only the host for a remote CMS (API rev **159**)
 - Application exit: registry closes all browser windows when Daz shuts down
 - Main-window minimize: registry hides/restores all instances with saved geometry
 - Compact floaters: always-on-top above Daz while our process owns OS foreground; all instances drop behind other apps when not

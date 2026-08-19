@@ -35,10 +35,10 @@
 | Tier | Backend | Notes |
 |------|---------|--------|
 | **A. SDK / AssetMgr** | `getCategoryData`, container walk, `getAsset(i)`, `DzSearchContainer`, `DzAssetView` | Category tree + AssetMgr bind in plugin; **probes** may use script container walk. Not the product scan path (Tier B since rev 74). |
-| **B. Local CMS database** | Direct PostgreSQL via `LIBPQ` (`dbname=Content user=dzcms`) | Valid for native plugin. Confirmed tables include `content`, `product`, `category_content`, `compatibility_base_content`. **Live schema:** run `scripts/probes/cms_db_schema_probe.dsa` and maintain `docs/CMS_DATABASE_SCHEMA.md` — do not assume column names from SDK strings alone. |
+| **B. Local CMS database** | Direct PostgreSQL via `LIBPQ` (`dbname=Content user=dzcms`) | Valid for native plugin. Confirmed tables include `content`, `product`, `category_content`, `compatibility_base_content`. **Live schema:** run `scripts/probes/cms_db_schema_probe.dsa` and maintain `docs/CMS_DATABASE_SCHEMA.md` — do not assume column names from SDK strings alone. Remote CMS: use Daz's DSN when host is not loopback; optional `PB.CMS_*` in `TurboMetaBot.dsa` (API rev 159). Category IDs still come from AssetMgr — Daz must be using the same CMS. |
 | **C. Hybrid** | DB or SDK for query/cache; SDK for apply (`ContentMgr.openFile`) and scene events | Likely long-term architecture for metadata-heavy plugins. |
 
-**Local only:** All backends must work against the **local** CMS/database while Daz is running. No cloud sync, login, or online metadata refresh required.
+**Local CMS by default:** Backends must work against the CMS Daz is already using. No cloud sync, login, or online metadata refresh required. A **remote PostgreSQL** that Daz itself uses is in scope (DSN or `PB.CMS_HOST`); a second unrelated database is not.
 
 **Display vs discovery:** Reading a **sidecar thumbnail** next to a known CMS `relPath` for gallery display is fine. Using disk walks to **discover** which assets exist is not.
 

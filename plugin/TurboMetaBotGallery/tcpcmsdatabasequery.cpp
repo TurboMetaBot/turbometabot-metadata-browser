@@ -24,6 +24,8 @@
 #include <QStringConverter>
 #include <QTextStream>
 #include <QThread>
+#include <QUrl>
+#include <QUrlQuery>
 #include <QVariant>
 
 #include <QtConcurrent/QtConcurrent>
@@ -38,6 +40,29 @@ constexpr const char* kTcpBrowserLogCategory = "TurboMetaBot";
 constexpr const char* kTcpCmsDbConnection = "TurboMetaBotBrowserCms";
 
 QMutex g_cmsDbMutex;
+QMutex g_cmsOverrideMutex;
+
+struct CmsConnectionOverride {
+	bool    enabled{ false };
+	QString host;
+	int     port{ 0 };
+	QString database;
+	QString user;
+	QString password;
+	QString connectOptions;
+};
+
+CmsConnectionOverride g_cmsOverride;
+
+bool isLoopbackHost( const QString& hostRaw )
+{
+	const QString host = hostRaw.trimmed().toLower();
+	return host.isEmpty()
+		|| host == QLatin1String( "127.0.0.1" )
+		|| host == QLatin1String( "localhost" )
+		|| host == QLatin1String( "::1" )
+		|| host == QLatin1String( "[::1]" );
+}
 
 void tcpBrowserLog( const QString& line )
 {
@@ -78,6 +103,7 @@ struct PgConnectionParams {
 	QString database;
 	QString user;
 	QString password;
+	QString connectOptions;
 };
 
 void applyDsnKeyValue( const QString& keyRaw, const QString& valueRaw, PgConnectionParams& out )
@@ -97,10 +123,64 @@ void applyDsnKeyValue( const QString& keyRaw, const QString& valueRaw, PgConnect
 	}
 }
 
+void parseDsnUrl( const QString& dsn, PgConnectionParams& out )
+{
+	QUrl url( dsn );
+	const QString scheme = url.scheme().toLower();
+	if( scheme != QLatin1String( "postgresql" ) && scheme != QLatin1String( "postgres" ) ){
+		return;
+	}
+
+	if( !url.host().isEmpty() ){
+		out.host = url.host();
+	}
+	if( url.port() > 0 ){
+		out.port = url.port();
+	}
+	const QString user = url.userName();
+	if( !user.isEmpty() ){
+		out.user = user;
+	}
+	if( !url.password().isEmpty() ){
+		out.password = url.password();
+	}
+	QString path = url.path().trimmed();
+	if( path.startsWith( QLatin1Char( '/' ) ) ){
+		path = path.mid( 1 );
+	}
+	if( !path.isEmpty() ){
+		out.database = path;
+	}
+
+	const QUrlQuery query( url );
+	const auto applyQuery = [&]( const QString& key, const QString& value ) {
+		if( key.compare( QLatin1String( "user" ), Qt::CaseInsensitive ) == 0 && out.user.isEmpty() ){
+			out.user = value;
+		} else if( key.compare( QLatin1String( "password" ), Qt::CaseInsensitive ) == 0
+			&& out.password.isEmpty() ){
+			out.password = value;
+		} else if( ( key.compare( QLatin1String( "dbname" ), Qt::CaseInsensitive ) == 0
+				|| key.compare( QLatin1String( "database" ), Qt::CaseInsensitive ) == 0 )
+			&& out.database.isEmpty() ){
+			out.database = value;
+		}
+	};
+	const auto items = query.queryItems();
+	for( const auto& item : items ){
+		applyQuery( item.first, item.second );
+	}
+}
+
 void parseDsnString( const QString& dsn, PgConnectionParams& out )
 {
 	const QString trimmed = dsn.trimmed();
 	if( trimmed.isEmpty() ){
+		return;
+	}
+
+	if( trimmed.startsWith( QLatin1String( "postgresql:" ), Qt::CaseInsensitive )
+		|| trimmed.startsWith( QLatin1String( "postgres:" ), Qt::CaseInsensitive ) ){
+		parseDsnUrl( trimmed, out );
 		return;
 	}
 
@@ -247,17 +327,62 @@ PgConnectionParams buildConnectionParams( DzAssetMgr* assetMgr )
 		}
 	}
 
+	CmsConnectionOverride override;
+	{
+		QMutexLocker locker( &g_cmsOverrideMutex );
+		override = g_cmsOverride;
+	}
+
 	const QString clusterDir = cmsClusterDirectory( assetMgr );
 	const int clusterPort = readClusterPort( clusterDir );
-	if( clusterPort > 0 ){
+	const bool useLauncherOverride = override.enabled && !override.host.trimmed().isEmpty();
+
+	if( useLauncherOverride ){
+		params.host = override.host.trimmed();
+		int overridePort = override.port;
+		const int knownLocalPort = dsnPort > 0 ? dsnPort : clusterPort;
+		if( overridePort == 5432 && isLoopbackHost( params.host )
+			&& knownLocalPort > 0 && knownLocalPort != 5432 ){
+			tcpBrowserLog(
+				QStringLiteral(
+					"[scan] ignoring PB.CMS_PORT=5432 on loopback; using DSN/cluster port %1" )
+					.arg( knownLocalPort ) );
+			overridePort = 0;
+		}
+		if( overridePort > 0 ){
+			params.port = overridePort;
+		}
+		if( !override.database.trimmed().isEmpty() ){
+			params.database = override.database.trimmed();
+		}
+		if( !override.user.trimmed().isEmpty() ){
+			params.user = override.user.trimmed();
+		}
+		if( !override.password.isEmpty() ){
+			params.password = override.password;
+		}
+		params.connectOptions = override.connectOptions.trimmed();
+	}
+
+	const bool remoteHost = !isLoopbackHost( params.host );
+
+	if( params.port <= 0 && !remoteHost && clusterPort > 0 ){
 		params.port = clusterPort;
 	} else if( params.port <= 0 ){
 		params.port = 5432;
 	}
 
+	if( params.connectOptions.isEmpty() ){
+		params.connectOptions = QStringLiteral( "connect_timeout=8" );
+		if( remoteHost ){
+			params.connectOptions += QStringLiteral( ";sslmode=prefer" );
+		}
+	}
+
 	tcpBrowserLog(
 		QStringLiteral(
-			"[scan] CMS DB connect: host=%1 port=%2 db=%3 user=%4 cluster=%5 dsnPort=%6 clusterPort=%7 dbFilePath=%8" )
+			"[scan] CMS DB connect: host=%1 port=%2 db=%3 user=%4 cluster=%5 dsnPort=%6 clusterPort=%7 "
+			"override=%8 remoteDsn=%9 dbFilePath=%10" )
 			.arg( params.host )
 			.arg( params.port )
 			.arg( params.database )
@@ -265,6 +390,8 @@ PgConnectionParams buildConnectionParams( DzAssetMgr* assetMgr )
 			.arg( clusterDir.isEmpty() ? QStringLiteral( "(unknown)" ) : clusterDir )
 			.arg( dsnPort > 0 ? QString::number( dsnPort ) : QStringLiteral( "-" ) )
 			.arg( clusterPort > 0 ? QString::number( clusterPort ) : QStringLiteral( "-" ) )
+			.arg( useLauncherOverride ? QStringLiteral( "yes" ) : QStringLiteral( "no" ) )
+			.arg( remoteHost ? QStringLiteral( "yes" ) : QStringLiteral( "no" ) )
 			.arg( assetMgr ? assetMgr->getDatabaseFilePath() : QString() ) );
 
 	if( !dsnForLog.isEmpty() ){
@@ -274,6 +401,9 @@ PgConnectionParams buildConnectionParams( DzAssetMgr* assetMgr )
 				QStringLiteral( "(password|pwd)=\\S+" ),
 				QRegularExpression::CaseInsensitiveOption ),
 			QStringLiteral( "\\1=***" ) );
+		sanitized.replace(
+			QRegularExpression( QStringLiteral( "://([^:/@]+):([^/@]+)@" ) ),
+			QStringLiteral( "://\\1:***@" ) );
 		tcpBrowserLog(
 			QStringLiteral( "[scan] CMS DB DSN (sanitized): %1" ).arg( sanitized ) );
 	}
@@ -367,6 +497,9 @@ bool openDatabaseWithParams(
 			db.setDatabaseName( params.database );
 			db.setUserName( params.user );
 			db.setPassword( params.password );
+			if( !params.connectOptions.isEmpty() ){
+				db.setConnectOptions( params.connectOptions );
+			}
 		}
 
 		if( !db.open() ){
@@ -1003,6 +1136,37 @@ TcpCmsPoseQueryWorkerResult executeCmsPoseQueryWorker( TcpCmsPoseQueryJob job )
 }
 
 } // namespace
+
+void tcpSetCmsDatabaseOverride(
+	const QString& host,
+	int port,
+	const QString& database,
+	const QString& user,
+	const QString& password,
+	const QString& connectOptions )
+{
+	QMutexLocker locker( &g_cmsOverrideMutex );
+	g_cmsOverride = {};
+	g_cmsOverride.host = host.trimmed();
+	g_cmsOverride.port = port;
+	g_cmsOverride.database = database.trimmed();
+	g_cmsOverride.user = user.trimmed();
+	g_cmsOverride.password = password;
+	g_cmsOverride.connectOptions = connectOptions.trimmed();
+	g_cmsOverride.enabled = !g_cmsOverride.host.isEmpty();
+}
+
+void tcpClearCmsDatabaseOverride()
+{
+	QMutexLocker locker( &g_cmsOverrideMutex );
+	g_cmsOverride = {};
+}
+
+bool tcpCmsDatabaseOverrideActive()
+{
+	QMutexLocker locker( &g_cmsOverrideMutex );
+	return g_cmsOverride.enabled && !g_cmsOverride.host.trimmed().isEmpty();
+}
 
 QString cmsPoseScanOrderBySqlClause()
 {

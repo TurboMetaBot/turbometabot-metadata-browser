@@ -2,7 +2,7 @@
 
 > **Active-work routing (2026-08-12):** The Metadata Browser below remains the shipped read-path product and this document remains its historical handoff. Current development is **TurboMetaBot Injector** under `injector/`. A new agent continuing the active project must next read `injector/docs/HANDOFF.md`, then `injector/docs/MasterPrompt.md`, then `injector/docs/TMBI-project-tracker.yaml`. Do not use the Browser statement “No open coding task” as Injector status.
 
-**Last updated:** 2026-07-29 (first public beta **v1.0.5.1**, API rev **158**; launcher **`TurboMetaBot.dsa`**)  
+**Last updated:** 2026-08-19 (in-repo API rev **159** — optional remote CMS overlay in `TurboMetaBot.dsa`; shipped public beta remains **v1.0.5.1** / API **158** until the next package cut)  
 **Target runtime:** Daz Studio 6 (native plugin + minimal QtScript launcher)  
 **Status:** **Phase 2 complete + Metadata Browser shipped.** Product = native **`TurboMetaBotBrowserDialog`**. **`TurboMetaBot.dsa`** is a **plugin-only launcher** (~80 lines) — no script UI fallback. Requires **`dsp_turbometabot_metadata.dll`** (API rev ≥ 7).
 
@@ -10,7 +10,7 @@
 
 **Design mandates:** Tiled CMS gallery only (no list view as product UX). Minimum **1000 tiles** in one scrollable view. Prefer **no global `AssetMgr` mutation** — see `docs/DesignContract.md` §8.5.
 
-**Data backend:** SDK/AssetMgr for category tree metadata and binding paths to `DzAsset` handles; **Tier B PostgreSQL** for **all** category scan queries (with optional figure compat in SQL), gallery sort `ORDER BY`, and post-scan reorder. **No** SDK container enumeration fallback on scan. **No** `searchForAssets` scan path in plugin (removed rev 70). Filesystem directory scanning remains forbidden.
+**Data backend:** SDK/AssetMgr for category tree metadata and binding paths to `DzAsset` handles; **Tier B PostgreSQL** for **all** category scan queries (with optional figure compat in SQL), gallery sort `ORDER BY`, and post-scan reorder. Connection defaults to AssetMgr DSN; **loopback only** still overlays local `ContentCluster` port. Non-loopback DSN hosts keep DSN port. Optional `PB.CMS_HOST` (etc.) in `TurboMetaBot.dsa` overlays host/user/password (API rev **159**). **No** SDK container enumeration fallback on scan. **No** `searchForAssets` scan path in plugin (removed rev 70). Filesystem directory scanning remains forbidden.
 
 ---
 
@@ -213,7 +213,7 @@ Launcher copy under My Library is local deploy only.
 
 ## Plugin API revision history (`getPluginApiRevision()` on dialog)
 
-Reported by dev **Type Check**, scan log `pluginApiRev=`, or `browser.getPluginApiRevision()`. **Current in-repo build** = API rev **158** (`getPluginApiRevision()` in C++).
+Reported by dev **Type Check**, scan log `pluginApiRev=`, or `browser.getPluginApiRevision()`. **Current in-repo build** = API rev **159** (`getPluginApiRevision()` in C++). Last public package remains **v1.0.5.1** / API **158**.
 
 | Rev | Summary |
 |-----|---------|
@@ -256,8 +256,9 @@ Reported by dev **Type Check**, scan log `pluginApiRev=`, or `browser.getPluginA
 | **156** | Live-gallery rollback `QPointer` + `commit()` before largeRescan model swap |
 | **157** | CMS path reorder: temp table when >30K paths (PostgreSQL bind limit) |
 | **158** | First public beta; file **1.0.5.1**; launcher renamed to **TurboMetaBot.dsa**; GPL-3.0 |
+| **159** | Optional `PB.CMS_HOST` overlay; do not apply local ContentCluster port to non-loopback DSN |
 
-Dialog and widget return the same API rev (**158**). Script should use **`TurboMetaBotBrowserDialog.productApiRevision()`** or dialog **`getPluginApiRevision()`**.
+Dialog and widget return the same API rev (**159**). Script should use **`TurboMetaBotBrowserDialog.productApiRevision()`** or dialog **`getPluginApiRevision()`**.
 
 Plugin file version (`version.h`): **1.0.5.1** (PLUGIN_REV 5, BUILD 1). Release folder: **v1.0.5.1** (first public beta).
 
