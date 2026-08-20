@@ -1,0 +1,30 @@
+# Scene ID / ObjectCompatibility automation policy
+# Seed: docs/INFERENCE_MATRIX.md §C6 · docs/METADATA_MODEL.md · Active Wear GT 2026-08-07
+# Product-level pass after asset inference + base minting.
+
+enabled: true
+include_globs:
+  - Content/data/**/*.dsf
+exclude_path_segments:
+  - Morphs
+  - UV Sets
+pairing:
+  mode: stem_path_correlation
+confidence:
+  one_mesh_one_base: high
+  many_to_many: medium
+# VALUE = / + library-relative path (%20 for spaces) + # + fragment (%20 for spaces)
+# REF = matching minted CompatibilityBase (byte-identical)
+# Safety: no_scene_id_without_mesh — emit nothing when no mesh survives filters
+
+# When any asset lists these Compatibilities, also emit the stock figure ObjectCompat
+# (store Support convention; Active Wear includes Genesis9).
+stock_object_compat:
+  - compatibility: /Genesis 9/Base
+    scene_id: /data/DAZ%203D/Genesis%209/Base/Genesis9.dsf#Genesis9
+  - compatibility: /Genesis 8/Female
+    scene_id: /data/DAZ%203D/Genesis%208/Female/Genesis8Female.dsf#Genesis8Female
+  - compatibility: /Genesis 8/Male
+    scene_id: /data/DAZ%203D/Genesis%208/Male/Genesis8Male.dsf#Genesis8Male
+  - compatibility: /Genesis 8.1/Female
+    scene_id: /data/DAZ%203D/Genesis%208/Female%208_1/Genesis8_1Female.dsf#Genesis8_1Female

@@ -1,0 +1,108 @@
+# Compatibility — stock figures, mint, sibling assign
+# Seed: docs/INFERENCE_MATRIX.md §C · Active Wear DSX ground truth 2026-08-06
+
+stock_figures:
+  # Materials/morphs with in-package bases get product Compatibilities only (matrix §C2).
+  # Stock figure Compatibility stays on wearables / poses / Genesis-targeting character mats.
+  - id: compat.stock.g9
+    when:
+      all:
+        - any:
+            - { source: path, tokens: [genesis 9, g9] }
+            - { source: filename, tokens: [genesis 9, g9] }
+        - not: { prior: content_type, prefix: Preset/Materials }
+        - not: { prior: content_type, prefix: Preset/Morph }
+        - not: { prior: content_type, prefix: Preset/Properties }
+        - not: { prior: content_type, prefix: Preset/Shape }
+        - not: { prior: content_type, eq: Preset/Simulation-Settings }
+        - not: { prior: content_type, eq: Preset/Render-Settings }
+    emit:
+      append:
+        compatibilities:
+          - { value: /Genesis 9/Base, confidence: high }
+
+  - id: compat.stock.g8f
+    when:
+      all:
+        - any:
+            - { source: path, tokens: [genesis 8 female, g8f] }
+            - { source: filename, tokens: [genesis 8 female, g8f] }
+        - not: { prior: content_type, prefix: Preset/Materials }
+        - not: { prior: content_type, prefix: Preset/Morph }
+        - not: { prior: content_type, prefix: Preset/Properties }
+        - not: { prior: content_type, prefix: Preset/Shape }
+        - not: { prior: content_type, eq: Preset/Simulation-Settings }
+        - not: { prior: content_type, eq: Preset/Render-Settings }
+    emit:
+      append:
+        compatibilities:
+          - { value: /Genesis 8/Female, confidence: high }
+
+  - id: compat.stock.g81f
+    when:
+      all:
+        - any:
+            - { source: path, tokens: [genesis 8.1, g8.1] }
+            - { source: filename, tokens: [genesis 8.1, g8.1] }
+        - not: { prior: content_type, prefix: Preset/Materials }
+        - not: { prior: content_type, prefix: Preset/Morph }
+        - not: { prior: content_type, prefix: Preset/Properties }
+        - not: { prior: content_type, prefix: Preset/Shape }
+        - not: { prior: content_type, eq: Preset/Simulation-Settings }
+        - not: { prior: content_type, eq: Preset/Render-Settings }
+    emit:
+      append:
+        compatibilities:
+          # Often paired with G8 Female — multi-compat is intentional
+          - { value: /Genesis 8.1/Female, confidence: high }
+          - { value: /Genesis 8/Female, confidence: medium }
+
+  - id: compat.stock.g8m
+    when:
+      all:
+        - any:
+            - { source: path, tokens: [genesis 8 male, g8m] }
+            - { source: filename, tokens: [genesis 8 male, g8m] }
+        - not: { prior: content_type, prefix: Preset/Materials }
+        - not: { prior: content_type, prefix: Preset/Morph }
+        - not: { prior: content_type, prefix: Preset/Properties }
+        - not: { prior: content_type, prefix: Preset/Shape }
+        - not: { prior: content_type, eq: Preset/Simulation-Settings }
+        - not: { prior: content_type, eq: Preset/Render-Settings }
+    emit:
+      append:
+        compatibilities:
+          - { value: /Genesis 8/Male, confidence: high }
+
+mint_rules:
+  # Mint only on loadable piece targets (Follower/*, Prop). Outfit collections
+  # (Preset/Wearables / LoadAll) do not mint a *new* base — after minting, the
+  # engine assigns CompatibilityBase to a primary piece (Active Wear: LoadAll → Leggings).
+  - id: compat.mint.wearable_or_prop
+    when:
+      any:
+        - { prior: content_type, prefix: Follower/ }
+        - { prior: content_type, eq: Prop }
+    emit:
+      set:
+        compatibility_base:
+          value: /{{product_name}}/{{file_stem}}
+          confidence: medium
+    # Engine clamps illegal high confidence from filename-alone (safety floor)
+
+sibling_assign:
+  enabled: true
+  when_prior_content_type_prefix:
+    - Preset/Materials
+    - Preset/Morph
+    - Preset/Properties
+    - Preset/Shape
+  correlate:
+    same_parent_folder: true
+    stem_token_overlap: true
+  emit_confidence: medium
+# After sibling_assign, engine also runs:
+#   compat.parent_folder_modifier_assign — child-folder DUFs inherit parent loaders' bases
+#   compat.cross_figure_fanout — same piece key across G8/G9 (etc.) minted bases
+# Wearables CompatBase assign is engine-side (compat.wearables_base_assign) after sibling_assign.
+# Installed-base lookup for addon packs = Daz plugin review, not this pack

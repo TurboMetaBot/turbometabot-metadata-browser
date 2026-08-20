@@ -1,0 +1,111 @@
+// TurboMetaBot Injector Review - plugin launcher (DS6)
+// Requires dsp_turbometabot_injector.dll in DAZStudio6/plugins/
+// Start TurboMetaBotInjector.exe before connecting from the dialog.
+//
+// The dialog is created and owned in C++ (InjectorInstanceRegistry). This script
+// must never hold the dialog on App.* - script-owned lifetime was the source of
+// GC and orphan-window bugs in the Metadata Browser. See docs/PLUGIN_LIFETIME.md.
+//
+// DS6 QtScript does not expose static Q_INVOKABLE on custom plugin classes.
+// Always prefer instance methods (openReviewDialog / getPluginApiRevision).
+
+var IR = IR || {};
+
+IR.TAG = "[TurboMetaBot Injector] ";
+IR.MIN_PLUGIN_API_REV = 3;
+
+// Development/acceptance law: verbose diagnostics stay enabled until the
+// product owner explicitly declares the build ready to ship.
+// Always-on channels still appear:
+//   [TMBI Lifetime]  create / shutdown / gallery swap
+//   [TMBI]           IPC connect / save / disconnect / errors
+IR.DIAG_TRACE_ENABLED = true;
+
+IR.log = function (msg) {
+	print(IR.TAG + msg);
+};
+
+IR.safeString = function (x) {
+	try {
+		return String(x);
+	} catch (e) {
+		return "";
+	}
+};
+
+IR.showPluginMissingError = function () {
+	IR.log("ERROR: TurboMetaBot Injector Review plugin is not available.");
+	IR.log("Install dsp_turbometabot_injector.dll to:");
+	IR.log("  C:/Program Files/DAZ 3D/DAZStudio6/plugins/");
+	IR.log("Close Daz Studio, copy the DLL, restart, then run this script again.");
+	IR.log("Build: scripts/build-injector.bat");
+};
+
+IR.applyDiagnosticTraceSetting = function (dlg) {
+	if (!IR.DIAG_TRACE_ENABLED || !dlg) {
+		return;
+	}
+	try {
+		if (dlg.setDiagnosticTraceEnabled) {
+			dlg.setDiagnosticTraceEnabled(true);
+		}
+	} catch (eTrace) {
+		IR.log("WARN: could not enable diagnostic trace: " + IR.safeString(eTrace));
+	}
+};
+
+IR.start = function () {
+	if (typeof InjectorReviewDialog === "undefined") {
+		IR.showPluginMissingError();
+		return;
+	}
+
+	// One construction: read API rev from the same instance used to open.
+	// Static Q_INVOKABLE is not available to DS6 QtScript.
+	var dlg = null;
+	try {
+		dlg = new InjectorReviewDialog();
+	} catch (eNew) {
+		IR.log("ERROR: could not create InjectorReviewDialog: " + IR.safeString(eNew));
+		return;
+	}
+
+	var rev = -1;
+	try {
+		rev = Number(dlg.getPluginApiRevision());
+	} catch (eRev) {
+		IR.log("WARN: could not read plugin API rev: " + IR.safeString(eRev));
+	}
+
+	if (rev >= 0 && rev < IR.MIN_PLUGIN_API_REV) {
+		IR.log(
+			"ERROR: Injector plugin API rev " + rev +
+			" is too old (need >= " + IR.MIN_PLUGIN_API_REV + "). Rebuild and redeploy the DLL."
+		);
+		try {
+			if (dlg.closeReview) {
+				dlg.closeReview();
+			}
+		} catch (eClose) {}
+		return;
+	}
+
+	IR.applyDiagnosticTraceSetting(dlg);
+
+	var ok = false;
+	try {
+		ok = !!dlg.openReviewDialog();
+	} catch (eOpen) {
+		IR.log("ERROR: openReviewDialog failed: " + IR.safeString(eOpen));
+		return;
+	}
+
+	if (!ok) {
+		IR.log("ERROR: Could not open the Injector Review dialog.");
+		return;
+	}
+
+	IR.log("Injector Review dialog ready (API rev " + rev + ").");
+};
+
+IR.start();

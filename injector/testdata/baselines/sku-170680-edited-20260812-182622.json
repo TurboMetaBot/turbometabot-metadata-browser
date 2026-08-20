@@ -1,0 +1,2599 @@
+{
+  "meta": {
+    "captured_at": "2026-08-12T18:26:22",
+    "source": "live_ipc_fetch_draft",
+    "session_id": "sess-0001",
+    "list_sessions_row": {
+      "asset_count": 75,
+      "display_name": "Classy Collar for Daz",
+      "review_submitted": false,
+      "revision": 5,
+      "session_id": "sess-0001",
+      "source_zip": "C:/Users/swallace/Desktop/Later/ClassyCollarDaz_341746.zip",
+      "status": "in_review",
+      "submitted_revision": 0
+    },
+    "pack_note": "operator-edited ground truth after review",
+    "label": "edited",
+    "product": "Classy Collar for Daz",
+    "sku": "170680",
+    "source_zip": "C:/Users/swallace/Desktop/Later/ClassyCollarDaz_341746.zip",
+    "asset_count": 75,
+    "object_compat_count": 4,
+    "revision": 5
+  },
+  "draft": {
+    "artists": [
+      "Kananav"
+    ],
+    "assets": [
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Classy Collar Extra G3F Wearable.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [
+          "/Genesis 3/Female"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Follower/Accessory/Neck",
+        "duf_type": "wearable",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "inference.accessory_region_correction",
+          "cat.base.accessory_neck",
+          "cat.accessory.region_leaves.necklace"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Classy Collar Extra G3F Wearable.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar B_8391",
+            "label": "Classy Collar Extra (2)",
+            "name": "Classy Collar B_8391",
+            "node_fragment": "Classy%20Collar%20B_8391",
+            "parent": "name://@selection/neckLower:",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Classy%20Collar%20B_8391"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20B_8391",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Opener"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Ring",
+            "label": "Ring",
+            "name": "Ring",
+            "node_fragment": "Ring",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Ring"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Lock"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Classy Collar Extra G3F Wearable.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Classy Collar Prime G3F Wearable.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [
+          "/Genesis 3/Female"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Follower/Accessory/Neck",
+        "duf_type": "wearable",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "inference.accessory_region_correction",
+          "cat.base.accessory_neck",
+          "cat.accessory.region_leaves.necklace"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Classy Collar Prime G3F Wearable.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar A_6893",
+            "label": "Classy Collar Prime",
+            "name": "Classy Collar A_6893",
+            "node_fragment": "Classy%20Collar%20A_6893",
+            "parent": "name://@selection/neckLower:",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Classy%20Collar%20A_6893"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20A_6893",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Lock"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Opener"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Classy Collar Prime G3F Wearable.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Presets/Reset Neck Fit Morphs G3F.duf",
+        "categories": [
+          "/Default/Shaping/Remove"
+        ],
+        "compatibilities": [
+          "/Genesis 3/Female"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [
+          "content_type: kept Preset/Morph/Apply (support.existing/support); rejected lower-trust Preset/Morph/Remove from ct.duf.preset_shape_remove"
+        ],
+        "content_type": "Preset/Morph/Apply",
+        "duf_type": "preset_shape",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "cat.base.morph_apply"
+        ],
+        "relative_path": "People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Presets/Reset Neck Fit Morphs G3F.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 3 Female/Accessories/Kananav/Classy Collar/Presets/Reset Neck Fit Morphs G3F.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Classy Collar Extra G8F Wearable.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [
+          "/Genesis 8/Female"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Follower/Accessory/Neck",
+        "duf_type": "wearable",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "compat.stock.g8f",
+          "inference.accessory_region_correction",
+          "cat.base.accessory_neck",
+          "cat.accessory.region_leaves.necklace"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Classy Collar Extra G8F Wearable.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar B_8391",
+            "label": "Classy Collar Extra (2)",
+            "name": "Classy Collar B_8391",
+            "node_fragment": "Classy%20Collar%20B_8391",
+            "parent": "name://@selection/neckLower:",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Classy%20Collar%20B_8391"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20B_8391",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Opener"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Ring",
+            "label": "Ring",
+            "name": "Ring",
+            "node_fragment": "Ring",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Ring"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Lock"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Classy Collar Extra G8F Wearable.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Classy Collar Prime G8F Wearable.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [
+          "/Genesis 8/Female"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Follower/Accessory/Neck",
+        "duf_type": "wearable",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "compat.stock.g8f",
+          "inference.accessory_region_correction",
+          "cat.base.accessory_neck",
+          "cat.accessory.region_leaves.necklace"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Classy Collar Prime G8F Wearable.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar A_6893",
+            "label": "Classy Collar Prime",
+            "name": "Classy Collar A_6893",
+            "node_fragment": "Classy%20Collar%20A_6893",
+            "parent": "name://@selection/neckLower:",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Classy%20Collar%20A_6893"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20A_6893",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Lock"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Opener"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Classy Collar Prime G8F Wearable.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Presets/Reset Neck Fit Morphs G8F.duf",
+        "categories": [
+          "/Default/Shaping/Remove"
+        ],
+        "compatibilities": [
+          "/Genesis 8/Female"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [
+          "content_type: kept Preset/Morph/Apply (support.existing/support); rejected lower-trust Preset/Morph/Remove from ct.duf.preset_shape_remove"
+        ],
+        "content_type": "Preset/Morph/Apply",
+        "duf_type": "preset_shape",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "cat.base.morph_apply"
+        ],
+        "relative_path": "People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Presets/Reset Neck Fit Morphs G8F.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 8 Female/Accessories/Kananav/Classy Collar/Presets/Reset Neck Fit Morphs G8F.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Classy Collar Extra G9F Wearable.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [
+          "/Genesis 9/Base"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Follower/Accessory/Neck",
+        "duf_type": "wearable",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "compat.stock.g9",
+          "inference.accessory_region_correction",
+          "cat.base.accessory_neck",
+          "cat.accessory.region_leaves.necklace"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Classy Collar Extra G9F Wearable.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar B_8391",
+            "label": "Classy Collar Extra (2)",
+            "name": "Classy Collar B_8391",
+            "node_fragment": "Classy%20Collar%20B_8391",
+            "parent": "name://@selection/neck1:",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Classy%20Collar%20B_8391"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20B_8391",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Opener"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Ring",
+            "label": "Ring",
+            "name": "Ring",
+            "node_fragment": "Ring",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Ring"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Lock"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Classy Collar Extra G9F Wearable.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Classy Collar Prime G9F Wearable.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [
+          "/Genesis 9/Base"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Follower/Accessory/Neck",
+        "duf_type": "wearable",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "compat.stock.g9",
+          "inference.accessory_region_correction",
+          "cat.base.accessory_neck",
+          "cat.accessory.region_leaves.necklace"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Classy Collar Prime G9F Wearable.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar A_6893",
+            "label": "Classy Collar Prime",
+            "name": "Classy Collar A_6893",
+            "node_fragment": "Classy%20Collar%20A_6893",
+            "parent": "name://@selection/neck1:",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Classy%20Collar%20A_6893"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20A_6893",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Lock"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Opener"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Classy Collar Prime G9F Wearable.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/!Default Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/!Default Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/!Default Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Bronze-Feldgrau Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/CoolGray-UltraViolet Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/DimGray-MossGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Ebony-CafeNoir Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/FrenchGray-MarianBlue Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Gunmetal-Khaki Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/HarvestGold-Rufous Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Jasper-MidnightGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Jet-GoldenBrown Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Munsell-Plum Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Munsell-Plum Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Munsell-Plum Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Platinum-RaisinBlack Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/RaspberryRose-Charcoal Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Violet-Olive Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_accessories"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Violet-Olive Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Materials/Violet-Olive Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Presets/Reset Neck Fit Morphs G9F.duf",
+        "categories": [
+          "/Default/Shaping/Remove"
+        ],
+        "compatibilities": [
+          "/Genesis 9/Base"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [
+          "content_type: kept Preset/Morph/Apply (support.existing/support); rejected lower-trust Preset/Morph/Remove from ct.duf.preset_shape_remove"
+        ],
+        "content_type": "Preset/Morph/Apply",
+        "duf_type": "preset_shape",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "cat.base.morph_apply"
+        ],
+        "relative_path": "People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Presets/Reset Neck Fit Morphs G9F.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/People/Genesis 9/Accessories/Kananav/Classy Collar/Base Feminine/Presets/Reset Neck Fit Morphs G9F.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Classy Collar Extra Prop.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [],
+        "compatibility_base": "/Classy Collar for Daz/Classy Collar Extra Prop",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Prop/Neck",
+        "duf_type": "scene_subset",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Classy Collar Extra Prop.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar B_8391",
+            "label": "Classy Collar Extra",
+            "name": "Classy Collar B_8391",
+            "node_fragment": "Classy%20Collar%20B_8391",
+            "parent": "",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Classy%20Collar%20B_8391"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20B_8391",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Opener"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Ring",
+            "label": "Ring",
+            "name": "Ring",
+            "node_fragment": "Ring",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Ring"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Lock"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Classy Collar Extra Prop.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Classy Collar Prime Prop.duf",
+        "categories": [
+          "/Default/Accessories/Neck"
+        ],
+        "compatibilities": [],
+        "compatibility_base": "/Classy Collar for Daz/Classy Collar Prime Prop",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Prop/Neck",
+        "duf_type": "scene_subset",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Classy Collar Prime Prop.duf",
+        "scene_nodes": [
+          {
+            "context_root_reason": "composite_main_root",
+            "context_root_state": "proposed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Classy Collar A_6893",
+            "label": "Classy Collar Prime",
+            "name": "Classy Collar A_6893",
+            "node_fragment": "Classy%20Collar%20A_6893",
+            "parent": "",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Classy%20Collar%20A_6893"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Base",
+            "label": "Base",
+            "name": "Base",
+            "node_fragment": "Base",
+            "parent": "#Classy%20Collar%20A_6893",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Base"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Lock",
+            "label": "Lock",
+            "name": "Lock",
+            "node_fragment": "Lock",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Lock"
+          },
+          {
+            "context_root_reason": "composite_child_geometry",
+            "context_root_state": "suppressed",
+            "dsf_path": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf",
+            "external_dsf": true,
+            "id": "Opener",
+            "label": "Opener",
+            "name": "Opener",
+            "node_fragment": "Opener",
+            "parent": "#Base",
+            "url": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Opener"
+          }
+        ],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Classy Collar Prime Prop.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/!Default Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Bronze-Feldgrau Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/CoolGray-UltraViolet Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/DimGray-MossGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Ebony-CafeNoir Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/FrenchGray-MarianBlue Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Gunmetal-Khaki Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/HarvestGold-Rufous Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Jasper-MidnightGreen Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Jet-GoldenBrown Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/MistyRose-AmaranthPurple Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Munsell-Plum Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Platinum-RaisinBlack Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/RaspberryRose-Charcoal Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/SpaceCadet-BrownSugar Classy Collar Material.duf.png"
+      },
+      {
+        "absolute_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf",
+        "categories": [
+          "/Default/Materials/Iray/Accessories"
+        ],
+        "compatibilities": [
+          "/Classy Collar for Daz/Classy Collar Extra Prop",
+          "/Classy Collar for Daz/Classy Collar Prime Prop"
+        ],
+        "compatibility_base": "",
+        "compatibility_explicit_none": false,
+        "compatibility_explicit_none_scene_ids": [],
+        "confidence": 3,
+        "confidence_label": "high",
+        "conflicts": [],
+        "content_type": "Preset/Materials/MDL",
+        "duf_type": "preset_material",
+        "exclude_from_assets": false,
+        "provenance": [
+          "support.existing",
+          "ct.duf.preset_material",
+          "ct.refine.uber_iray_mdl",
+          "cat.base.materials_iray_wardrobe"
+        ],
+        "relative_path": "Props/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf",
+        "scene_nodes": [],
+        "thumbnail_path": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content/Props/Kananav/Classy Collar/Materials/Violet-Olive Classy Collar Material.duf.png"
+      }
+    ],
+    "content_root": "C:/Users/swallace/AppData/Local/Temp/TurboMetaBotInjector/sess-0001/extract/Content",
+    "global_id": "986aed02-e630-49a7-ae50-95d0e43203f5",
+    "object_compatibilities": [
+      {
+        "confidence": 2,
+        "confidence_label": "medium",
+        "needs_review": false,
+        "provenance": "context_root.operator_confirm",
+        "ref": "/Classy Collar for Daz/Classy Collar Extra Prop",
+        "value": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Extra/Classy%20Collar%20B_8391.dsf#Classy%20Collar%20B_8391"
+      },
+      {
+        "confidence": 2,
+        "confidence_label": "medium",
+        "needs_review": false,
+        "provenance": "context_root.operator_confirm",
+        "ref": "/Classy Collar for Daz/Classy Collar Prime Prop",
+        "value": "/data/Kananav/Classy%20Collar/Classy%20Collar%20Prime/Classy%20Collar%20A_6893.dsf#Classy%20Collar%20A_6893"
+      },
+      {
+        "confidence": 3,
+        "confidence_label": "high",
+        "needs_review": false,
+        "provenance": "scene_id.stock_object_compat",
+        "ref": "/Genesis 9/Base",
+        "value": "/data/DAZ%203D/Genesis%209/Base/Genesis9.dsf#Genesis9"
+      },
+      {
+        "confidence": 3,
+        "confidence_label": "high",
+        "needs_review": false,
+        "provenance": "scene_id.stock_object_compat",
+        "ref": "/Genesis 8/Female",
+        "value": "/data/DAZ%203D/Genesis%208/Female/Genesis8Female.dsf#Genesis8Female"
+      }
+    ],
+    "product_name": "Classy Collar for Daz",
+    "product_token": "170680",
+    "revision": 5,
+    "schema": "tmbi.metadata_model",
+    "schema_version": 1,
+    "session_id": "sess-0001",
+    "source_zip": "C:/Users/swallace/Desktop/Later/ClassyCollarDaz_341746.zip",
+    "store_id": "Renderosity"
+  }
+}

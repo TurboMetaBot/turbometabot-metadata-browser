@@ -1,0 +1,47 @@
+# Asset exclusion rules — CDDS CanAdd baseline (skeleton)
+# See docs/INFERENCE_RULE_PACK.md §5 · docs/DesignContract.md §2
+
+rules:
+  - id: excl.support_meta
+    match:
+      extensions: [.dsx, .dsa]
+      path_contains: [/Runtime/Support/]
+    emit:
+      set:
+        exclude_from_assets: { value: true, confidence: high }
+    reason: Support ContentDBInstall and queueDBMetaFile importer
+
+  # match keys AND together; values within a key OR — so /data/ and loose .obj are separate rules
+  - id: excl.data_payloads
+    match:
+      path_contains: [/data/]
+    emit:
+      set:
+        exclude_from_assets: { value: true, confidence: high }
+    reason: Geometry / UV / morph payloads are not browseable Assets
+
+  - id: excl.geometry_obj
+    match:
+      extensions: [.obj, .mtl]
+    emit:
+      set:
+        exclude_from_assets: { value: true, confidence: high }
+    reason: Wavefront geometry shipped alongside presets
+
+  - id: excl.thumbs_db
+    match:
+      extensions: [.db]
+      filename_tokens: [Thumbs]
+    emit:
+      set:
+        exclude_from_assets: { value: true, confidence: high }
+    reason: Explorer thumbnails
+
+  - id: excl.poser_cruft
+    match:
+      extensions: [.png, .jpg, .jpeg]
+      path_contains: [/Runtime/Textures/]
+    emit:
+      set:
+        exclude_from_assets: { value: true, confidence: medium }
+    reason: Texture maps — not Smart Content Assets (refine with review)

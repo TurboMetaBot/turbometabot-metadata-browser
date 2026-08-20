@@ -1,0 +1,68 @@
+# Review attention criteria (TMBI-91 / DesignContract section 0)
+# Loaded beside pack.yaml (not a pipeline stage). schema_version must be 1.
+# Edit + redeploy config/inference/ beside the exe; reconnect the plugin (hello_ack).
+
+schema_version: 1
+
+# Blank asset fields that raise red when empty.
+required_blank:
+  - content_type
+  - categories
+  - compatibilities
+
+# TMBI-187: the plugin reviews drafts whose compatibility authorship already happened
+# at the app's Scene ID gate, so the plugin never re-judges base authorship. This flag
+# is shipped false. Non-plugin surfaces that keep base policy may flip it true.
+compatibility_base_attention_enabled: false
+
+# CompatibilityBase is required only when ContentType equals or is under one of these prefixes
+# (geometry loaders: wearable / accessory / hair / prop). Consulted only when
+# compatibility_base_attention_enabled is true.
+compatibility_base_required_when_content_type:
+  - Follower/Wardrobe
+  - Follower/Accessory
+  - Follower/Hair
+  - Prop
+
+# These assets may carry compatibility metadata, but missing compatibility never raises
+# red/yellow attention. DUF values are raw asset_info.type; ContentTypes match by path root.
+compatibility_exempt_duf_types:
+  - scene
+  - scene_subset
+  - prop
+compatibility_exempt_content_type_prefixes:
+  - Prop
+  - Set
+  - Scene
+
+# Category roots (exact or under, case-insensitive) that never require a CompatibilityBase.
+# Whole-outfit presets rarely define one; consulted only when
+# compatibility_base_attention_enabled is true.
+compatibility_exempt_category_prefixes:
+  - /Default/Wardrobe/Outfits
+
+conflicts_are_red: true
+object_compat_needs_review_is_red: true
+
+# Category roots that need a proper child leaf (not root-only).
+category_leaf_roots:
+  - /Default/Wardrobe
+  - /Default/Accessories
+  - /Default/Environments
+  - /Default/Transportation
+
+pose:
+  content_type_prefixes:
+    - Preset/Pose
+  require_region: /Default/Poses/By Region
+  require_function: /Default/Poses/By Function
+  # By Function is required only when one of these region leaves is present (Full Body).
+  # Partial Body poses need a By Region leaf only — not By Function.
+  function_required_when_categories:
+    - /Default/Poses/By Region/Full Body
+  # Escape branches: Region+Function not required when present.
+  escapes:
+    - /Default/Poses/Expressions
+    - /Default/Poses/Other
+  # Non-pose assets that touch /Default/Poses without a child leaf → yellow.
+  incomplete_poses_root: /Default/Poses

@@ -1,0 +1,32 @@
+# TurboMetaBot default inference rule pack (skeleton)
+# Schema: docs/INFERENCE_RULE_PACK.md (schema_version 1)
+# Seed evidence: docs/INFERENCE_MATRIX.md
+# This pack is intentionally incomplete — expand from the matrix over time.
+
+schema_version: 1
+pack_id: turbometabot-default
+pack_version: 0.1.21
+trust_order: [support, duf, filename, path, manifest, supplement]
+pipeline:
+  # layout runs before inference (LayoutNormalizer).
+  # Two-phase evaluation (TMBI-49 App Scene ID gate):
+  #   Phase 1: exclusions → content_type → compatibility (+ sibling post-passes)
+  #            → propose product Scene ID pairs
+  #   [App SceneIdEditorDialog when interactive]
+  #   Phase 2: categories → hierarchical mat fan-out → stock ObjectCompats
+  - layout
+  - exclusions
+  - content_type
+  - compatibility
+  - categories
+  - scene_id
+safety:
+  no_invent_pose_by_function_without_token: true
+  no_scene_id_without_mesh: true
+  no_high_confidence_product_base_from_filename_alone: true
+  wearable_weak_default_category: /Default/Wardrobe/Outfits
+defaults:
+  prefer_category_root: /Default
+  token_match:
+    case_insensitive: true
+    word_boundaries: true

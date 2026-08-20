@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-08-09T18:14:51",
+  "source": "live_ipc_fetch_draft",
+  "session_id": "sess-0001",
+  "list_sessions_row": {
+    "asset_count": 7,
+    "display_name": "dForce Comfort Wear Panty G9",
+    "review_submitted": false,
+    "revision": 2,
+    "session_id": "sess-0001",
+    "source_zip": "C:/Users/swallace/Desktop/dForce_ComfortWearPanty_G9_344782.zip",
+    "status": "extracted",
+    "submitted_revision": 0
+  },
+  "pack_note": "inference baseline before operator ground-truth edits",
+  "label": "comfort-wear-debug",
+  "product": "dForce Comfort Wear Panty G9",
+  "sku": "172121",
+  "source_zip": "C:/Users/swallace/Desktop/dForce_ComfortWearPanty_G9_344782.zip",
+  "asset_count": 7,
+  "object_compat_count": 2,
+  "revision": 2
+}

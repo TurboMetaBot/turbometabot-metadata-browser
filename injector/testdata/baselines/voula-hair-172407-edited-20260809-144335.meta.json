@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-08-09T14:43:35",
+  "source": "live_ipc_fetch_draft",
+  "session_id": "sess-0001",
+  "list_sessions_row": {
+    "asset_count": 310,
+    "display_name": "ALO Voula Hair for Genesis 9, 8 and 8.1 Females",
+    "review_submitted": false,
+    "revision": 17,
+    "session_id": "sess-0001",
+    "source_zip": "C:/Users/swallace/Desktop/VoulaHair220726_345534.zip",
+    "status": "in_review",
+    "submitted_revision": 0
+  },
+  "pack_note": "operator-edited ground truth after review",
+  "label": "edited",
+  "product": "ALO Voula Hair for Genesis 9, 8 and 8.1 Females",
+  "sku": "172407",
+  "source_zip": "C:/Users/swallace/Desktop/VoulaHair220726_345534.zip",
+  "asset_count": 310,
+  "object_compat_count": 8,
+  "revision": 17
+}

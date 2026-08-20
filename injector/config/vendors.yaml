@@ -1,0 +1,22 @@
+# CDDS-compatible vendor prefixes for DIM zip naming and Support StoreID.
+# Format: <CODE><8-digit SKU>-<2-digit index>_<Product Name>.zip
+# Example: IM00117187-01_BW_Active_Wear_Outfit_For_Genesis_9_Feminine.zip
+# Codes must be ALL CAPS. Max length 7 (CDDS default).
+# Do not edit a live CDDS copy in Documents — this is the Injector-owned list.
+
+max_prefix_length: 7
+
+vendors:
+  - { code: IM, store_id: "DAZ 3D" }
+  - { code: RA, store_id: Renderotica }
+  - { code: RO, store_id: Renderosity }
+  - { code: RH, store_id: RenderHub }
+  - { code: H3D, store_id: "HiveWire 3D" }
+  - { code: DNA, store_id: "Runtime DNA" }
+  - { code: SCG, store_id: ShareCG }
+  - { code: DIG, store_id: "Digital Creations" }
+  - { code: FREE, store_id: Free }
+  - { code: FOREN, store_id: FoRender }
+  - { code: XURGE3D, store_id: "Xurge 3D" }
+  - { code: MEC4D, store_id: Mec4D }
+  - { code: CORNI, store_id: Cornucopia3D }

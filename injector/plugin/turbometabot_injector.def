@@ -1,0 +1,6 @@
+LIBRARY dsp_turbometabot_injector
+EXPORTS
+	getSDKVersion			@1
+	getPluginDefinition		@2
+SECTIONS
+	.data READ WRITE

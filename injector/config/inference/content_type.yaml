@@ -1,0 +1,499 @@
+# ContentType inference — wearable fan-out + DUF types
+# Seed: docs/INFERENCE_MATRIX.md §A · Active Wear DSX ground truth 2026-08-06
+
+rules:
+  # --- DUF asset_info.type family (primary) ---
+  - id: ct.duf.preset_pose
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_pose }
+    emit:
+      set:
+        content_type: { value: Preset/Pose, confidence: high }
+
+  - id: ct.duf.preset_hierarchical_pose
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_hierarchical_pose }
+    emit:
+      set:
+        content_type: { value: Preset/Pose/Hierarchical, confidence: high }
+
+  - id: ct.duf.preset_material
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_material }
+    emit:
+      set:
+        content_type: { value: Preset/Materials, confidence: high }
+
+  - id: ct.duf.preset_hierarchical_material
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_hierarchical_material }
+    emit:
+      set:
+        content_type: { value: Preset/Materials/Hierarchical, confidence: high }
+
+  - id: ct.duf.preset_shader
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_shader }
+    emit:
+      set:
+        content_type: { value: Preset/Shader/MDL, confidence: high }
+
+  # preset_shape → Morph Apply/Remove (filename tokens are word-boundary safe:
+  # "Preset" does not match "reset").
+  - id: ct.duf.preset_shape_remove
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_shape }
+        - { source: filename, tokens: [reset, remove, zero] }
+    emit:
+      set:
+        content_type: { value: Preset/Morph/Remove, confidence: high }
+
+  - id: ct.duf.preset_shape_apply
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_shape }
+        - not: { prior: content_type, prefix: Preset/Morph }
+    emit:
+      set:
+        content_type: { value: Preset/Morph/Apply, confidence: high }
+
+  - id: ct.duf.preset_simulation_settings
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_simulation_settings }
+    emit:
+      set:
+        content_type: { value: Preset/Simulation-Settings, confidence: high }
+
+  - id: ct.duf.preset_render_settings
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_render_settings }
+    emit:
+      set:
+        content_type: { value: Preset/Render-Settings, confidence: high }
+
+  # --- Many→one refine: uber_iray → /MDL (matrix §A1b) ---
+  - id: ct.refine.uber_iray_mdl
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_material }
+        - { source: duf, field: extras.type, contains: studio/material/uber_iray }
+    emit:
+      refine:
+        content_type: { value: Preset/Materials/MDL, confidence: high }
+
+  - id: ct.refine.hierarchical_uber_iray_mdl
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: preset_hierarchical_material }
+        - { source: duf, field: extras.type, contains: studio/material/uber_iray }
+    emit:
+      refine:
+        content_type: { value: Preset/Materials/Hierarchical/MDL, confidence: medium }
+
+  # --- Wearable fan-out (most specific first) ---
+  - id: ct.wearable.hair
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: path, path_segment: { eq: Hair } }
+    emit:
+      set:
+        content_type: { value: Follower/Hair, confidence: high }
+
+  - id: ct.wearable.outfit_preset
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: filename, tokens: [full, all, loadall, load all] }
+            - { source: filename, tokens: [wearable preset] }
+            - { source: filename, tokens: [outfit] }
+        - not:
+            any:
+              - { source: filename, tokens: [collar, collars, necklace, necklaces, choker,
+                  chokers, pendant, pendants, scarf, scarves, necktie, earring, earrings,
+                  bracelet, bracelets, ring, rings, belt, belts] }
+              - { source: path, path_segment: { eq: Accessories } }
+    emit:
+      set:
+        content_type: { value: Preset/Wearables, confidence: medium }
+
+  - id: ct.wearable.underwear_top
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: filename, tokens: [bra, bras, bralette, bralettes, bikini top,
+                bustier, bustiers, lingerie top, sports bra, brassiere] }
+            - { source: path, tokens: [underwear] }
+            - { source: filename, tokens: [underwear] }
+        - not: { source: filename, tokens: [panty, panties, brief, briefs, thong, thongs,
+            bikini bottom, boyshort, boyshorts, hipster, knickers, g-string, gstring] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Underwear/Top, confidence: high }
+
+  - id: ct.wearable.underwear_bottom
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: filename, tokens: [panty, panties, brief, briefs, thong, thongs,
+                bikini bottom, boyshort, boyshorts, hipster, hipsters, knickers,
+                g-string, gstring, lingerie bottom, underwear bottom] }
+            - { source: path, tokens: [panty, panties] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Underwear/Bottom, confidence: high }
+
+  - id: ct.wearable.headwear
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        # Skip hood alone (often a jacket piece); tiara/crown often Accessory — leave those out.
+        - { source: filename, tokens: [cap, caps, hat, hats, beanie, beanies, helmet, helmets,
+            headwear, beret, berets, fedora, fedoras, visor, visors, turban, turbans,
+            bandana, bandanas, bandanna, headband, headbands, bonnet, bonnets,
+            balaclava, toque, bowler, sunhat, cowboy hat] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Headwear, confidence: high }
+
+  - id: ct.wearable.outerwear_top
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        # vest/waistcoat here (not Shirt). Skip robe alone (dressing gown vs coat ambiguity).
+        - { source: filename, tokens: [hoodie, hoodies, jacket, jackets, coat, coats,
+            blazer, blazers, cardigan, cardigans, outerwear, parka, parkas, trench,
+            overcoat, raincoat, windbreaker, anorak, bomber, peacoat, duster, cape,
+            capes, cloak, cloaks, poncho, ponchos, vest, vests, waistcoat, waistcoats,
+            shrug, shrugs, bolero, boleros] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Outerwear/Top, confidence: high }
+
+  - id: ct.wearable.outerwear_bottom
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: filename, tokens: [overpants, snow pants, rain pants, ski pants, chaps] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Outerwear/Bottom, confidence: high }
+
+  - id: ct.wearable.pant
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: filename, tokens: [leggings, pants, jeans, trousers, pant, shorts,
+            joggers, sweatpants, slacks, chinos, cargo, cargos, culottes, capri, capris,
+            jeggings, breeches, khakis, bermuda, yoga pants] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Pant, confidence: high }
+
+  - id: ct.wearable.footwear
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: filename, tokens: [shoes, shoe, boots, boot, sandals, sandal,
+            sneakers, sneaker, footwear, heels, heel, pumps, pump, loafers, loafer,
+            wedges, wedge, mules, mule, slippers, slipper, oxfords, oxford,
+            booties, bootie, clogs, clog, flipflops, flipflop, flip flops, flats,
+            stilettos, stiletto, platforms, platform, moccasins, moccasin,
+            trainers, trainer] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Footwear, confidence: high }
+
+  - id: ct.wearable.socks
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        # Skip tights alone when we later add pant-like collisions; keep hosiery with socks.
+        - { source: filename, tokens: [socks, sock, stockings, stocking, hosiery,
+            warmer, warmers, kneeband, tights, pantyhose, fishnets, fishnet,
+            thighhighs, thighhigh, thigh high, kneehighs, kneehigh, knee high,
+            legwarmers, leg warmer] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Socks, confidence: high }
+
+  - id: ct.wearable.shirt_top
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        # Outerwear/underwear rules above claim hoodie/jacket/vest/bra/bikini top.
+        # Skip chemise/bandeau/bodice — lingerie or dress-piece collisions.
+        - { source: filename, tokens: [shirt, shirts, sweater, blouse, tee, tank, crop, top,
+            halter, camisole, cami, tunic, polo, henley, pullover, jersey, turtleneck,
+            peplum, jumper, flannel] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe/ }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Shirt, confidence: medium }
+
+  - id: ct.wearable.dress
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        # Skip robe (gown vs outerwear). Full-body one-pieces handled below.
+        - { source: filename, tokens: [dress, dresses, gown, gowns, sundress, sundresses,
+            frock, frocks, minidress, maxidress] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Dress, confidence: high }
+
+  - id: ct.wearable.skirt
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: filename, tokens: [skirt, skirts, kilt, kilts, tutu, tutus, sarong,
+            sarongs, miniskirt, maxiskirt, skort, skorts] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Skirt, confidence: high }
+
+  - id: ct.wearable.full_body
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        # jumper stays Shirt (UK sweater). Do not use swimsuit→Outfit here.
+        - { source: filename, tokens: [jumpsuit, jumpsuits, romper, rompers, catsuit,
+            catsuits, bodysuit, bodysuits, onesie, onesies, overalls, coveralls,
+            unitard, unitards, leotard, leotards, playsuit, playsuits,
+            swimsuit, swimsuits, monokini, one piece] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe/ }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Full-Body, confidence: high }
+
+  - id: ct.wearable.gloves
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: filename, tokens: [gloves, glove, mittens, mitten, gauntlets, gauntlet,
+            handwear] }
+    emit:
+      set:
+        content_type: { value: Follower/Wardrobe/Gloves, confidence: high }
+
+  # --- Accessory region leaves (token first; Accessories/ or Clothing/) ---
+  # Seed: docs/ACCESSORY_SAMPLE_TAXONOMY.md (samples 1–3 Support GT).
+  # Most specific first. Skip L/R leaf mint — emit bilateral region CTs.
+
+  - id: ct.wearable.accessory_ears
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [earring, earrings, earbud, earbuds, ear cuff, earcuff] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Head/Ears, confidence: high }
+
+  - id: ct.wearable.accessory_hands_ring
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [ring, rings] }
+        - not: { source: filename, tokens: [earring, earrings, nose ring, keyring] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Arms/Hands, confidence: high }
+
+  - id: ct.wearable.accessory_wrist
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [bracelet, bracelets, bangle, bangles, wristband,
+            wristbands, wrist, cuff, cuffs, armband, watch, watches] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Arms/Wrist, confidence: high }
+
+  - id: ct.wearable.accessory_ankles
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [anklet, anklets, ankle band] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Legs/Ankles, confidence: high }
+
+  - id: ct.wearable.accessory_neck
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: filename, tokens: [necklace, necklaces, pendant, pendants, choker,
+            chokers, collar, collars, scarf, scarves, necktie, neck lace, chain,
+            chains, cuban, jewelry, jewellery] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Neck, confidence: high }
+
+  - id: ct.wearable.accessory_waist
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [belt, belts, waist chain, loincloth, sash, girdle] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Waist, confidence: high }
+
+  - id: ct.wearable.accessory_legs_upper
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [garter, garters, thigh strap, thigh, leg strap,
+            medicated patch, leg number] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Legs/Upper, confidence: medium }
+
+  - id: ct.wearable.accessory_legs_lower
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [knee guard, shin, shin guard, straps leg] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Legs/Lower, confidence: medium }
+
+  - id: ct.wearable.accessory_arms_lower
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [forearm, forearm guard, gauntlet, gauntlets, vambrace] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Arms/Lower, confidence: medium }
+
+  - id: ct.wearable.accessory_arms_upper
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [shoulder guard, shoulder, pauldron, upper arm] }
+        - not: { prior: content_type, prefix: Follower/Wardrobe }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Arms/Upper, confidence: medium }
+
+  - id: ct.wearable.accessory_torso
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [harness, backpack, shawl, bib, chest, torso,
+            race bib, strap] }
+        - not: { prior: content_type, prefix: Follower/ }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Torso, confidence: medium }
+
+  - id: ct.wearable.accessory_head
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - any:
+            - { source: path, path_segment: { eq: Accessories } }
+            - { source: path, path_segment: { contains: Clothing } }
+        - { source: filename, tokens: [veil, mask, glasses, sunglasses, eyewear,
+            monocle, ponytail, hair tie, hairclip, hair clip, tiara, crown, circlet,
+            headband, headpiece] }
+        - not: { prior: content_type, prefix: Follower/ }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Head, confidence: medium }
+
+  # Accessories-folder wearable with no region token → Head (hair ornaments, slides, gears).
+  - id: ct.wearable.accessory_head_folder
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: path, path_segment: { eq: Accessories } }
+        - not: { prior: content_type, prefix: Follower/ }
+        - not: { prior: content_type, eq: Preset/Wearables }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory/Head, confidence: high }
+
+  # Clothing-folder wearable that did not land a wardrobe/accessory leaf → bare Accessory.
+  - id: ct.wearable.clothing_accessory_fallback
+    when:
+      all:
+        - { source: duf, field: asset_info.type, eq: wearable }
+        - { source: path, path_segment: { contains: Clothing } }
+        - not: { prior: content_type, prefix: Follower/ }
+        - not: { prior: content_type, eq: Preset/Wearables }
+        - not: { prior: content_type, eq: Follower/Hair }
+    emit:
+      set:
+        content_type: { value: Follower/Accessory, confidence: medium }
+
+  # --- Scripts (.dsa / .dse) ---
+  - id: ct.ext.script
+    when:
+      all:
+        - { source: path, extension: { in: [.dsa, .dse] } }
+    emit:
+      set:
+        content_type: { value: Script, confidence: high }

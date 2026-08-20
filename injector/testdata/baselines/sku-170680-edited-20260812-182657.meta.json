@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-08-12T18:26:57",
+  "source": "live_ipc_fetch_draft",
+  "session_id": "sess-0001",
+  "list_sessions_row": {
+    "asset_count": 75,
+    "display_name": "Classy Collar for Daz",
+    "review_submitted": false,
+    "revision": 5,
+    "session_id": "sess-0001",
+    "source_zip": "C:/Users/swallace/Desktop/Later/ClassyCollarDaz_341746.zip",
+    "status": "in_review",
+    "submitted_revision": 0
+  },
+  "pack_note": "operator-edited ground truth after review",
+  "label": "edited",
+  "product": "Classy Collar for Daz",
+  "sku": "170680",
+  "source_zip": "C:/Users/swallace/Desktop/Later/ClassyCollarDaz_341746.zip",
+  "asset_count": 75,
+  "object_compat_count": 4,
+  "revision": 5
+}

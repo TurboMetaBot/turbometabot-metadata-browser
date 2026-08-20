@@ -1,0 +1,100 @@
+# TurboMetaBot Injector — common Smart Content categories (editable).
+# Seed: docs/INFERENCE_MATRIX.md (random DIM Support samples + pose By Function hit rates)
+#       + Active Wear Desktop Support GT + Midnight Heat / Urban Pop path cues.
+# Format: one Support-form path per line (/Default/...). Blank lines and # comments ignored.
+# Not a copy of CDDS Categorys.txt — curated from Injector discovery only.
+# Operators may extend this file; free-text Add still accepts any path.
+
+/Default
+/Default/Accessories
+/Default/Accessories/Arms
+/Default/Accessories/Arms/Lower
+/Default/Accessories/Arms/Upper
+/Default/Accessories/Hair
+/Default/Accessories/Hands
+/Default/Accessories/Head
+/Default/Accessories/Head/Ears
+/Default/Accessories/Head/Face
+/Default/Accessories/Head/Top
+/Default/Accessories/Legs
+/Default/Accessories/Legs/Lower
+/Default/Accessories/Legs/Upper
+/Default/Accessories/Neck
+/Default/Accessories/Torso
+/Default/Accessories/Waist
+/Default/Anatomy
+/Default/Anatomy/External
+/Default/Hair
+/Default/Hair/Face
+/Default/Hair/Long
+/Default/Hair/Short
+/Default/Hair/Updo
+/Default/Materials
+/Default/Materials/Iray
+/Default/Materials/Iray/Accessories
+/Default/Materials/Iray/Hair
+/Default/Materials/Iray/Wardrobe
+/Default/Render-Settings
+/Default/Shaping
+/Default/Shaping/Apply
+/Default/Shaping/Remove
+/Default/Simulation-Settings
+/Default/Poses
+/Default/Poses/By Function
+/Default/Poses/By Function/Action
+/Default/Poses/By Function/Combat
+/Default/Poses/By Function/Crouching
+/Default/Poses/By Function/Dancing
+/Default/Poses/By Function/Falling
+/Default/Poses/By Function/Fits
+/Default/Poses/By Function/Flying
+/Default/Poses/By Function/Grasp
+/Default/Poses/By Function/Interacting Figures
+/Default/Poses/By Function/Jumping
+/Default/Poses/By Function/Kneeling
+/Default/Poses/By Function/Laying
+/Default/Poses/By Function/Leaning
+/Default/Poses/By Function/Reclining
+/Default/Poses/By Function/Riding
+/Default/Poses/By Function/Running
+/Default/Poses/By Function/Scene Position
+/Default/Poses/By Function/Sitting
+/Default/Poses/By Function/Standing
+/Default/Poses/By Function/Walking
+/Default/Poses/By Region
+/Default/Poses/By Region/Full Body
+/Default/Poses/By Region/Partial Body
+/Default/Poses/By Region/Partial Body/Arms
+/Default/Poses/By Region/Partial Body/Feet
+/Default/Poses/By Region/Partial Body/Hands
+/Default/Poses/By Region/Partial Body/Head
+/Default/Poses/By Region/Partial Body/Legs
+/Default/Poses/By Region/Partial Body/Lower
+/Default/Poses/By Region/Partial Body/Upper
+/Default/Poses/Expressions
+/Default/Poses/Expressions/Full Face
+/Default/Poses/Other
+/Default/Poses/Other/Reset
+/Default/Poses/Props and Accessories
+/Default/Props
+/Default/Scripts
+/Default/Wardrobe
+/Default/Wardrobe/Armor
+/Default/Wardrobe/Armor/Arms
+/Default/Wardrobe/Armor/Legs
+/Default/Wardrobe/Dresses
+/Default/Wardrobe/Footwear
+/Default/Wardrobe/Gloves
+/Default/Wardrobe/Headwear
+/Default/Wardrobe/Outerwear
+/Default/Wardrobe/Outerwear/Tops
+/Default/Wardrobe/Outfits
+/Default/Wardrobe/Pants
+/Default/Wardrobe/Shirts
+/Default/Wardrobe/Skirts
+/Default/Wardrobe/Socks
+/Default/Wardrobe/Swimwear
+/Default/Wardrobe/Swimwear/Full Body
+/Default/Wardrobe/Underwear
+/Default/Wardrobe/Underwear/Bottoms
+/Default/Wardrobe/Underwear/Tops

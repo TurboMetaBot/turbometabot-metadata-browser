@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Stock CompatibilityBase hierarchy for Injector path picker (TMBI-119).
+  Support-form paths are /Label/... (leading slash). CMS live tree is preferred when available;
+  this file is the offline / degrade fallback. Extend as needed — do not treat as complete.
+-->
+<Compatibilities>
+  <comp label="AnySurface"/>
+  <comp label="Genesis">
+    <comp label="Female"/>
+    <comp label="Male"/>
+  </comp>
+  <comp label="Genesis 2">
+    <comp label="Female"/>
+    <comp label="Male"/>
+  </comp>
+  <comp label="Genesis 3">
+    <comp label="Female"/>
+    <comp label="Male"/>
+  </comp>
+  <comp label="Genesis 8">
+    <comp label="Female"/>
+    <comp label="Male"/>
+    <comp label="Female Genitalia"/>
+    <comp label="Male Genitalia"/>
+    <comp label="Female Eyelashes"/>
+    <comp label="Male Eyelashes"/>
+  </comp>
+  <comp label="Genesis 8.1">
+    <comp label="Female"/>
+    <comp label="Male"/>
+  </comp>
+  <comp label="Genesis 9">
+    <comp label="Base"/>
+    <comp label="Female"/>
+    <comp label="Male"/>
+    <comp label="Feminine"/>
+    <comp label="Masculine"/>
+  </comp>
+</Compatibilities>

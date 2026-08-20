@@ -1,0 +1,1484 @@
+{
+  "packages_scanned": 140,
+  "packages_missing": [],
+  "accessory_asset_count": 113,
+  "kind_counts": [
+    [
+      "chain / Cuban link necklace",
+      29
+    ],
+    [
+      "neck accessory (unspecified)",
+      21
+    ],
+    [
+      "armor / guard piece",
+      17
+    ],
+    [
+      "torso accessory (unspecified)",
+      7
+    ],
+    [
+      "harness (torso/waist)",
+      5
+    ],
+    [
+      "bracelet / wrist band",
+      5
+    ],
+    [
+      "earring / ear jewelry",
+      4
+    ],
+    [
+      "patch / badge (torso/leg)",
+      4
+    ],
+    [
+      "arm upper accessory (sleeve/guard)",
+      4
+    ],
+    [
+      "scarf / neck wrap",
+      2
+    ],
+    [
+      "garter / leg strap",
+      2
+    ],
+    [
+      "earbud / in-ear audio",
+      2
+    ],
+    [
+      "necklace / neck jewelry",
+      2
+    ],
+    [
+      "ring / finger jewelry",
+      2
+    ],
+    [
+      "hat / headwear (accessory folder)",
+      1
+    ],
+    [
+      "jewelry set / generic jewelry",
+      1
+    ],
+    [
+      "head accessory (unspecified)",
+      1
+    ],
+    [
+      "collar (neck accessory)",
+      1
+    ],
+    [
+      "backpack / bag",
+      1
+    ],
+    [
+      "veil / face cover",
+      1
+    ],
+    [
+      "ponytail holder / hair tie",
+      1
+    ]
+  ],
+  "content_type_counts": [
+    [
+      "Follower/Accessory/Neck",
+      54
+    ],
+    [
+      "Follower/Accessory/Torso",
+      15
+    ],
+    [
+      "Follower/Accessory/Waist",
+      6
+    ],
+    [
+      "Follower/Accessory/Legs/Upper",
+      4
+    ],
+    [
+      "Follower/Accessory/Head",
+      4
+    ],
+    [
+      "Follower/Accessory/Leg/Right/Upper",
+      3
+    ],
+    [
+      "Follower/Accessory/Arms/Lower",
+      2
+    ],
+    [
+      "Follower/Accessory/Legs/Lower",
+      2
+    ],
+    [
+      "Follower/Accessory/Arms/Upper",
+      2
+    ],
+    [
+      "Follower/Accessory/Head/Ears",
+      2
+    ],
+    [
+      "Follower/Accessory/Arm/Left/Upper",
+      2
+    ],
+    [
+      "Follower/Accessory/Leg/Left/Lower",
+      2
+    ],
+    [
+      "Follower/Accessory/Arm/Right/Upper",
+      2
+    ],
+    [
+      "Follower/Accessory/Leg/Right/Lower",
+      2
+    ],
+    [
+      "Follower/Accessory/Arms/Wrist",
+      2
+    ],
+    [
+      "Follower/Accessory/Head/Ear/Left",
+      2
+    ],
+    [
+      "Follower/Accessory/Head/Ear/Right",
+      2
+    ],
+    [
+      "Follower/Accessory/Legs/Ankles",
+      1
+    ],
+    [
+      "Follower/Accessory/Arm/Left/Wrist",
+      1
+    ],
+    [
+      "Follower/Accessory/Arm/Right/Wrist",
+      1
+    ],
+    [
+      "Follower/Accessory/Arm/Left/Hand",
+      1
+    ],
+    [
+      "Follower/Accessory/Arm/Right/Hand",
+      1
+    ]
+  ],
+  "category_counts": [
+    [
+      "/Default/Accessories/Neck",
+      54
+    ],
+    [
+      "/Default/Accessories/Torso",
+      15
+    ],
+    [
+      "/Default/Accessories/Legs/Upper",
+      8
+    ],
+    [
+      "/Default/Accessories/Waist",
+      6
+    ],
+    [
+      "/Default/Accessories/Head/Ears",
+      6
+    ],
+    [
+      "/Default/Accessories/Arms/Upper",
+      5
+    ],
+    [
+      "/Default/Accessories/Legs/Lower",
+      4
+    ],
+    [
+      "/Default/Accessories/Arms/Lower",
+      4
+    ],
+    [
+      "/Default/Wardrobe/Armor/Arms",
+      3
+    ],
+    [
+      "/Default/Wardrobe/Armor/Legs",
+      2
+    ],
+    [
+      "/Default/Accessories/Head/Top",
+      2
+    ],
+    [
+      "/Default/Accessories/Hands",
+      2
+    ],
+    [
+      "/Default/Accessories/Head/Face",
+      1
+    ],
+    [
+      "/Default/Accessories/Hair",
+      1
+    ]
+  ],
+  "rows": [
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Mech Suit/MB 03 Mech Suit Top G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00115392",
+      "sample": "s1",
+      "zip": "IM00115392-01_dForceMBMechSuitforGenesis9Feminine.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Mech Suit/MB 04 Mech Suit Top G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00115392",
+      "sample": "s1",
+      "zip": "IM00115392-01_dForceMBMechSuitforGenesis9Feminine.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Mech Suit/MB 06 Mech Suit Belt G9.duf",
+      "content_type": "Follower/Accessory/Waist",
+      "categories": [
+        "/Default/Accessories/Waist"
+      ],
+      "package": "IM00115392",
+      "sample": "s1",
+      "zip": "IM00115392-01_dForceMBMechSuitforGenesis9Feminine.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Belt.duf",
+      "content_type": "Follower/Accessory/Waist",
+      "categories": [
+        "/Default/Accessories/Waist"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Chest Halster.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "harness (torso/waist)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Forearm Guard.duf",
+      "content_type": "Follower/Accessory/Arms/Lower",
+      "categories": [
+        "/Default/Wardrobe/Armor/Arms"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Knee Guard.duf",
+      "content_type": "Follower/Accessory/Legs/Lower",
+      "categories": [
+        "/Default/Wardrobe/Armor/Legs"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Loincloth.duf",
+      "content_type": "Follower/Accessory/Waist",
+      "categories": [
+        "/Default/Accessories/Waist"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Shoulder Guard.duf",
+      "content_type": "Follower/Accessory/Arms/Upper",
+      "categories": [
+        "/Default/Wardrobe/Armor/Arms"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Straps Leg.duf",
+      "content_type": "Follower/Accessory/Legs/Lower",
+      "categories": [
+        "/Default/Accessories/Legs/Lower"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Thigh Guard.duf",
+      "content_type": "Follower/Accessory/Legs/Upper",
+      "categories": [
+        "/Default/Wardrobe/Armor/Legs"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/Roar Armor Outfit for Genesis 9 Male/RAO Upper Arm Bracelet.duf",
+      "content_type": "Follower/Accessory/Arms/Upper",
+      "categories": [
+        "/Default/Accessories/Arms/Upper"
+      ],
+      "package": "IM00091048",
+      "sample": "s1",
+      "zip": "IM00091048-01_dForceRoarArmorOutfitforGenesis9.zip",
+      "inferred_kind": "bracelet / wrist band"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/VAL3DART/DeathKnight Fantasy Armor/Death Knight Fantasy Armor G8 EarRings.duf",
+      "content_type": "Follower/Accessory/Head/Ears",
+      "categories": [
+        "/Default/Accessories/Head/Ears"
+      ],
+      "package": "IM00112156",
+      "sample": "s2",
+      "zip": "IM00112156-01_dForceDeathKnightFantasyArmorforGenesis881and9Females.zip",
+      "inferred_kind": "earring / ear jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/VAL3DART/DeathKnight Fantasy Armor/Death Knight Fantasy Armor G9 EarRings.duf",
+      "content_type": "Follower/Accessory/Head/Ears",
+      "categories": [
+        "/Default/Accessories/Head/Ears"
+      ],
+      "package": "IM00112156",
+      "sample": "s2",
+      "zip": "IM00112156-01_dForceDeathKnightFantasyArmorforGenesis881and9Females.zip",
+      "inferred_kind": "earring / ear jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Christmas Elf Suit/MB Christmas Elf Scarf G9.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00113595",
+      "sample": "s2",
+      "zip": "IM00113595-01_dForceMBChristmasElfSuitforGenesis9Feminine.zip",
+      "inferred_kind": "scarf / neck wrap"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Christmas Elf Suit/MB Christmas Elf Shawl G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113595",
+      "sample": "s2",
+      "zip": "IM00113595-01_dForceMBChristmasElfSuitforGenesis9Feminine.zip",
+      "inferred_kind": "scarf / neck wrap"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/XI Morin Outfit/XI Morin Gauntlet.duf",
+      "content_type": "Follower/Accessory/Arms/Lower",
+      "categories": [
+        "/Default/Wardrobe/Armor/Arms"
+      ],
+      "package": "IM00089232",
+      "sample": "s3",
+      "zip": "IM00089232-01_XIMorinOutfitforGenesis9.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Lala-Rabbit/LALA Racing Kit/LALA Leg Number.duf",
+      "content_type": "Follower/Accessory/Legs/Upper",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00112879",
+      "sample": "s3",
+      "zip": "IM00112879-01_dForceLalaRacingKitforGenesis9.zip",
+      "inferred_kind": "patch / badge (torso/leg)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Lala-Rabbit/LALA Racing Kit/LALA Medicated Patch Left.duf",
+      "content_type": "Follower/Accessory/Legs/Upper",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00112879",
+      "sample": "s3",
+      "zip": "IM00112879-01_dForceLalaRacingKitforGenesis9.zip",
+      "inferred_kind": "patch / badge (torso/leg)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Lala-Rabbit/LALA Racing Kit/LALA Medicated Patch Right.duf",
+      "content_type": "Follower/Accessory/Legs/Upper",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00112879",
+      "sample": "s3",
+      "zip": "IM00112879-01_dForceLalaRacingKitforGenesis9.zip",
+      "inferred_kind": "patch / badge (torso/leg)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Lala-Rabbit/LALA Racing Kit/LALA Race Bib.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00112879",
+      "sample": "s3",
+      "zip": "IM00112879-01_dForceLalaRacingKitforGenesis9.zip",
+      "inferred_kind": "patch / badge (torso/leg)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/xtrart-3d/X-Fashion Armor Kiss Set/XF-Armor Kiss Harness Bottom G8.duf",
+      "content_type": "Follower/Accessory/Waist",
+      "categories": [
+        "/Default/Accessories/Waist"
+      ],
+      "package": "IM00113089",
+      "sample": "s3",
+      "zip": "IM00113089-01_XFashionArmorKissLingerieforGenesis981and8Female.zip",
+      "inferred_kind": "harness (torso/waist)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/xtrart-3d/X-Fashion Armor Kiss Set/XF-Armor Kiss Harness Bottom G9.duf",
+      "content_type": "Follower/Accessory/Waist",
+      "categories": [
+        "/Default/Accessories/Waist"
+      ],
+      "package": "IM00113089",
+      "sample": "s3",
+      "zip": "IM00113089-01_XFashionArmorKissLingerieforGenesis981and8Female.zip",
+      "inferred_kind": "harness (torso/waist)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/xtrart-3d/X-Fashion Armor Kiss Set/XF-Armor Kiss Harness Top G8.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113089",
+      "sample": "s3",
+      "zip": "IM00113089-01_XFashionArmorKissLingerieforGenesis981and8Female.zip",
+      "inferred_kind": "harness (torso/waist)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/xtrart-3d/X-Fashion Armor Kiss Set/XF-Armor Kiss Harness Top G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113089",
+      "sample": "s3",
+      "zip": "IM00113089-01_XFashionArmorKissLingerieforGenesis981and8Female.zip",
+      "inferred_kind": "harness (torso/waist)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Fugazi1968/FG Bar Outfit/FG Bar Outfit Hat.duf",
+      "content_type": "Follower/Accessory/Head",
+      "categories": [
+        "/Default/Accessories/Head/Top"
+      ],
+      "package": "IM00105666",
+      "sample": "s3",
+      "zip": "IM00105666-01_FGBarOutfit.zip",
+      "inferred_kind": "hat / headwear (accessory folder)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Left Arm.duf",
+      "content_type": "Follower/Accessory/Arm/Left/Upper",
+      "categories": [
+        "/Default/Accessories/Arms/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "arm upper accessory (sleeve/guard)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Left Arm.duf",
+      "content_type": "Follower/Accessory/Arm/Left/Upper",
+      "categories": [
+        "/Default/Accessories/Arms/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "arm upper accessory (sleeve/guard)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Left Shin.duf",
+      "content_type": "Follower/Accessory/Leg/Left/Lower",
+      "categories": [
+        "/Default/Accessories/Legs/Lower"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Left Shin.duf",
+      "content_type": "Follower/Accessory/Leg/Left/Lower",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Right Arm.duf",
+      "content_type": "Follower/Accessory/Arm/Right/Upper",
+      "categories": [
+        "/Default/Accessories/Arms/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "arm upper accessory (sleeve/guard)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Right Arm.duf",
+      "content_type": "Follower/Accessory/Arm/Right/Upper",
+      "categories": [
+        "/Default/Accessories/Arms/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "arm upper accessory (sleeve/guard)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Right Shin.duf",
+      "content_type": "Follower/Accessory/Leg/Right/Lower",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Right Shin.duf",
+      "content_type": "Follower/Accessory/Leg/Right/Lower",
+      "categories": [
+        "/Default/Accessories/Legs/Lower"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Right Thigh.duf",
+      "content_type": "Follower/Accessory/Leg/Right/Upper",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MantaMade/Kabuki Rogue/Kabuki Rogue Right Thigh.duf",
+      "content_type": "Follower/Accessory/Leg/Right/Upper",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00114120",
+      "sample": "s3",
+      "zip": "IM00114120-01_KabukiRogueClothingforGenesis9and8Female.zip",
+      "inferred_kind": "armor / guard piece"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/Vintage Punk Style/MB 02 Vintage Punk Style Jewelry G9.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00114130",
+      "sample": "s3",
+      "zip": "IM00114130-01_dForceMBVintagePunkStyleforGenesis9Feminine.zip",
+      "inferred_kind": "jewelry set / generic jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/Vintage Punk Style/MB 04 Vintage Punk Style Bracelet G9.duf",
+      "content_type": "Follower/Accessory/Arms/Wrist",
+      "categories": [
+        "/Default/Accessories/Arms/Lower"
+      ],
+      "package": "IM00114130",
+      "sample": "s3",
+      "zip": "IM00114130-01_dForceMBVintagePunkStyleforGenesis9Feminine.zip",
+      "inferred_kind": "bracelet / wrist band"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01a-CubanStyle Medium Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01a-CubanStyle Medium Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01a-CubanStyle Medium Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01a-ThickVar XtraLong.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01a-ThickVar XtraLong.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01a-ThickVar XtraLong.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01b-CubanStyle Short Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01b-CubanStyle Short Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01b-CubanStyle Short Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01b-ThickVar Medium.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01b-ThickVar Medium.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01b-ThickVar Medium.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01c-CubanStyle XShort Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01c-CubanStyle XShort Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-01c-CubanStyle XShort Thick.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01c-ThickVar Short.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01c-ThickVar Short.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-01c-ThickVar Short.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02a-CubanStyle Medium Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02a-CubanStyle Medium Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02a-CubanStyle Medium Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02a-MediumVar XtraLong.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02a-MediumVar XtraLong.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02a-MediumVar XtraLong.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02b-CubanStyle Short Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02b-CubanStyle Short Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02b-CubanStyle Short Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02b-MediumVar Long.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02b-MediumVar Long.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02b-MediumVar Long.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02c-CubanStyle XShort Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02c-CubanStyle XShort Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-02c-CubanStyle XShort Base.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02c-MediumVar Medium.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02c-MediumVar Medium.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02c-MediumVar Medium.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02d-MediumVar Short.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02d-MediumVar Short.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/4-PaperClip Thick+Medium/FKC-02d-MediumVar Short.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "neck accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03a-CubanStyle Medium Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03a-CubanStyle Medium Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03a-CubanStyle Medium Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03b-CubanStyle Short Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03b-CubanStyle Short Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03b-CubanStyle Short Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03c-CubanStyle XShort Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Male/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03c-CubanStyle XShort Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Accessories/Fabiana/dForce Luxe Chains/5-Cuban Thick+Med+Thin/FKC-03c-CubanStyle XShort Thin.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00101563",
+      "sample": "s3",
+      "zip": "IM00101563-01_FKdForceLuxeChainsforGenesis881and9Volume2.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Work Uniform/MB 02 Work Uniform Ear G9.duf",
+      "content_type": "Follower/Accessory/Head",
+      "categories": [
+        "/Default/Accessories/Head/Top"
+      ],
+      "package": "IM00114288",
+      "sample": "s3",
+      "zip": "IM00114288-01_dForceMBWorkUniformSetGenesis9Feminine.zip",
+      "inferred_kind": "head accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Work Uniform/MB 03 Work Uniform Collar G9.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00114288",
+      "sample": "s3",
+      "zip": "IM00114288-01_dForceMBWorkUniformSetGenesis9Feminine.zip",
+      "inferred_kind": "collar (neck accessory)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Work Uniform/MB 09 Work Uniform Strap G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00114288",
+      "sample": "s3",
+      "zip": "IM00114288-01_dForceMBWorkUniformSetGenesis9Feminine.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/MagicBrush/dForce MB Work Uniform/MB 10 Work Uniform Garter G9.duf",
+      "content_type": "Follower/Accessory/Leg/Right/Upper",
+      "categories": [
+        "/Default/Accessories/Legs/Upper"
+      ],
+      "package": "IM00114288",
+      "sample": "s3",
+      "zip": "IM00114288-01_dForceMBWorkUniformSetGenesis9Feminine.zip",
+      "inferred_kind": "garter / leg strap"
+    },
+    {
+      "path": "People/Genesis 8/Accessories/Laia/LA Starlight Poses G8/LA SP Star 4 Points G8.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113138",
+      "sample": "s3",
+      "zip": "IM00113138-01_LAStarlightPosesandPropsforGenesis8and9.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Laia/LA Starlight Poses G9/LA SP Star 4 Points G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113138",
+      "sample": "s3",
+      "zip": "IM00113138-01_LAStarlightPosesandPropsforGenesis8and9.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8/Accessories/Laia/LA Starlight Poses G8/LA SP Star 5 Points G8.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113138",
+      "sample": "s3",
+      "zip": "IM00113138-01_LAStarlightPosesandPropsforGenesis8and9.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Laia/LA Starlight Poses G9/LA SP Star 5 Points G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113138",
+      "sample": "s3",
+      "zip": "IM00113138-01_LAStarlightPosesandPropsforGenesis8and9.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8/Accessories/Laia/LA Starlight Poses G8/LA SP Star 6 Points G8.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113138",
+      "sample": "s3",
+      "zip": "IM00113138-01_LAStarlightPosesandPropsforGenesis8and9.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Laia/LA Starlight Poses G9/LA SP Star 6 Points G9.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00113138",
+      "sample": "s3",
+      "zip": "IM00113138-01_LAStarlightPosesandPropsforGenesis8and9.zip",
+      "inferred_kind": "torso accessory (unspecified)"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/CynderBlue/CB Dakota Set/CBDAKO Neck Lace.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00081339",
+      "sample": "s3",
+      "zip": "IM00081339-01_dForceCBDakotaClothingSetforGenesis8Females.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 8 Female/Clothing/CynderBlue/CB Dakota Set/CBDAKO Waist Chain.duf",
+      "content_type": "Follower/Accessory/Waist",
+      "categories": [
+        "/Default/Accessories/Waist"
+      ],
+      "package": "IM00081339",
+      "sample": "s3",
+      "zip": "IM00081339-01_dForceCBDakotaClothingSetforGenesis8Females.zip",
+      "inferred_kind": "chain / Cuban link necklace"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Daz Originals/Teen Accessory Pack/TAC Backpack.duf",
+      "content_type": "Follower/Accessory/Torso",
+      "categories": [
+        "/Default/Accessories/Torso"
+      ],
+      "package": "IM00092504",
+      "sample": "s3",
+      "zip": "IM00092504-01_BETTYTeenAccessoryPackforGenesis9.zip",
+      "inferred_kind": "backpack / bag"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Daz Originals/Teen Accessory Pack/TAC Earbud Left.duf",
+      "content_type": "Follower/Accessory/Head/Ear/Left",
+      "categories": [
+        "/Default/Accessories/Head/Ears"
+      ],
+      "package": "IM00092504",
+      "sample": "s3",
+      "zip": "IM00092504-01_BETTYTeenAccessoryPackforGenesis9.zip",
+      "inferred_kind": "earbud / in-ear audio"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Daz Originals/Teen Accessory Pack/TAC Earbud Right.duf",
+      "content_type": "Follower/Accessory/Head/Ear/Right",
+      "categories": [
+        "/Default/Accessories/Head/Ears"
+      ],
+      "package": "IM00092504",
+      "sample": "s3",
+      "zip": "IM00092504-01_BETTYTeenAccessoryPackforGenesis9.zip",
+      "inferred_kind": "earbud / in-ear audio"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/BW Dance of the Oasis/BW DOTO Anklets.duf",
+      "content_type": "Follower/Accessory/Legs/Ankles",
+      "categories": [
+        "/Default/Accessories/Legs/Lower"
+      ],
+      "package": "IM00112640",
+      "sample": "s3",
+      "zip": "IM00112640-01_BWDanceoftheOasisOutfitforGenesis9.zip",
+      "inferred_kind": "garter / leg strap"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/BW Dance of the Oasis/BW DOTO Bangles.duf",
+      "content_type": "Follower/Accessory/Arms/Wrist",
+      "categories": [
+        "/Default/Accessories/Arms/Lower"
+      ],
+      "package": "IM00112640",
+      "sample": "s3",
+      "zip": "IM00112640-01_BWDanceoftheOasisOutfitforGenesis9.zip",
+      "inferred_kind": "bracelet / wrist band"
+    },
+    {
+      "path": "People/Genesis 9/Clothing/Daz Originals/BW Dance of the Oasis/BW DOTO Face Veil.duf",
+      "content_type": "Follower/Accessory/Head",
+      "categories": [
+        "/Default/Accessories/Head/Face"
+      ],
+      "package": "IM00112640",
+      "sample": "s3",
+      "zip": "IM00112640-01_BWDanceoftheOasisOutfitforGenesis9.zip",
+      "inferred_kind": "veil / face cover"
+    },
+    {
+      "path": "People/Genesis 9/Hair/XYZ/XYZ Classic Twin Tails Hair/XYZ Pony tail holder.duf",
+      "content_type": "Follower/Accessory/Head",
+      "categories": [
+        "/Default/Accessories/Hair"
+      ],
+      "package": "IM00111601",
+      "sample": "s3",
+      "zip": "IM00111601-01_XYZClassicTwinTailsHairForGenesis9.zip",
+      "inferred_kind": "ponytail holder / hair tie"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Bracelet L G9F.duf",
+      "content_type": "Follower/Accessory/Arm/Left/Wrist",
+      "categories": [
+        "/Default/Accessories/Arms/Lower"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "bracelet / wrist band"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Bracelet R G9F.duf",
+      "content_type": "Follower/Accessory/Arm/Right/Wrist",
+      "categories": [
+        "/Default/Accessories/Arms/Lower"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "bracelet / wrist band"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Earring L G9F.duf",
+      "content_type": "Follower/Accessory/Head/Ear/Left",
+      "categories": [
+        "/Default/Accessories/Head/Ears"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "earring / ear jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Earring R G9F.duf",
+      "content_type": "Follower/Accessory/Head/Ear/Right",
+      "categories": [
+        "/Default/Accessories/Head/Ears"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "earring / ear jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Necklace 1.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "necklace / neck jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Necklace 2.duf",
+      "content_type": "Follower/Accessory/Neck",
+      "categories": [
+        "/Default/Accessories/Neck"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "necklace / neck jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Ring L G9F.duf",
+      "content_type": "Follower/Accessory/Arm/Left/Hand",
+      "categories": [
+        "/Default/Accessories/Hands"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "ring / finger jewelry"
+    },
+    {
+      "path": "People/Genesis 9/Accessories/Fjaa3d/Mystic Charm Jewelry Set for Genesis 9 Female/MCJS Ring R G9F.duf",
+      "content_type": "Follower/Accessory/Arm/Right/Hand",
+      "categories": [
+        "/Default/Accessories/Hands"
+      ],
+      "package": "IM00112832",
+      "sample": "s3",
+      "zip": "IM00112832-01_MysticCharmJewelrySetforGenesis9Feminine.zip",
+      "inferred_kind": "ring / finger jewelry"
+    }
+  ]
+}

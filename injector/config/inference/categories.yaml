@@ -1,0 +1,595 @@
+# Category inference — base rules + token append tables
+# Seed: docs/INFERENCE_MATRIX.md §B · Active Wear DSX ground truth 2026-08-06
+
+base_rules:
+  # Full Body only when no partial / expression cues (path folder or filename tokens).
+  - id: cat.base.pose_full_body
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - { not: { source: path, tokens: [expressions, expression] } }
+        - { not: { source: filename, tokens: [expressions, expression] } }
+        - not:
+            any:
+              - { source: path, path_segment: { contains: Partial } }
+              - { source: path, tokens: [partial, partials] }
+              - { source: filename, tokens: [partial, partials] }
+              - { source: path, path_segment: { contains: Upper } }
+              - { source: path, path_segment: { contains: Lower } }
+              - { source: path, tokens: [upper, lower, hands, hand, feet, foot, arms, arm, legs, leg] }
+              - { source: filename, tokens: [up, low, upper, lower, hands, hand, feet, foot, arms, arm, legs, leg] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Full Body, confidence: high }
+
+  - id: cat.base.pose_partial_upper
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, path_segment: { contains: Upper } }
+            - { source: path, tokens: [upper] }
+            - { source: filename, tokens: [up, upper] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Partial Body/Upper, confidence: high }
+
+  - id: cat.base.pose_partial_lower
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, path_segment: { contains: Lower } }
+            - { source: path, tokens: [lower] }
+            - { source: filename, tokens: [low, lower] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Partial Body/Lower, confidence: high }
+
+  - id: cat.base.pose_partial_hands
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, tokens: [hands, hand] }
+            - { source: filename, tokens: [hands, hand] }
+            - { source: path, path_segment: { contains: Hand } }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Partial Body/Hands, confidence: medium }
+
+  - id: cat.base.pose_partial_feet
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, tokens: [feet, foot] }
+            - { source: filename, tokens: [feet, foot] }
+            - { source: path, path_segment: { contains: Foot } }
+            - { source: path, path_segment: { contains: Feet } }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Partial Body/Feet, confidence: medium }
+
+  - id: cat.base.pose_partial_arms
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, tokens: [arms, arm] }
+            - { source: filename, tokens: [arms, arm] }
+            - { source: path, path_segment: { contains: Arm } }
+        - not:
+            any:
+              - { source: path, path_segment: { contains: Upper } }
+              - { source: filename, tokens: [up, upper] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Partial Body/Arms, confidence: medium }
+
+  - id: cat.base.pose_partial_legs
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, tokens: [legs, leg] }
+            - { source: filename, tokens: [legs, leg] }
+            - { source: path, path_segment: { contains: Leg } }
+        - not:
+            any:
+              - { source: path, path_segment: { contains: Lower } }
+              - { source: filename, tokens: [low, lower] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/By Region/Partial Body/Legs, confidence: medium }
+
+  - id: cat.base.pose_expressions
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+        - any:
+            - { source: path, tokens: [expressions, expression] }
+            - { source: filename, tokens: [expressions, expression] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Poses/Expressions/Full Face, confidence: high }
+          - { value: /Default/Poses/By Region/Partial Body/Head, confidence: high }
+
+  # Outfit preset only — leaf garment CTs get specific cats below / via token tables.
+  - id: cat.base.wearable_outfits_default
+    when:
+      any:
+        - { prior: content_type, eq: Preset/Wearables }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Outfits, confidence: medium }
+
+  - id: cat.base.shirts
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Shirt }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Shirts, confidence: high }
+
+  - id: cat.base.dresses
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Dress }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Dresses, confidence: high }
+
+  - id: cat.base.skirts
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Skirt }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Skirts, confidence: high }
+
+  - id: cat.base.underwear_tops
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Underwear/Top }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Underwear/Tops, confidence: high }
+
+  - id: cat.base.underwear_bottoms
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Underwear/Bottom }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Underwear/Bottoms, confidence: high }
+
+  - id: cat.base.headwear
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Headwear }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Headwear, confidence: high }
+
+  - id: cat.base.outerwear_tops
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Outerwear/Top }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Outerwear/Tops, confidence: high }
+
+  - id: cat.base.outerwear_bottoms
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Outerwear/Bottom }
+    emit:
+      append:
+        categories:
+          # Stock Categories.txt has Outerwear + Tops only — parent until Bottoms leaf exists.
+          - { value: /Default/Wardrobe/Outerwear, confidence: medium }
+
+  - id: cat.base.full_body
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Full-Body }
+        - not: { source: filename, tokens: [swimsuit, swimsuits, monokini, one piece, bikini] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Outfits, confidence: medium }
+
+  - id: cat.base.full_body_swimwear
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Full-Body }
+        - { source: filename, tokens: [swimsuit, swimsuits, monokini, one piece] }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Swimwear/Full Body, confidence: high }
+
+  - id: cat.base.pants
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Pant }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Pants, confidence: high }
+
+  - id: cat.base.footwear
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Footwear }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Footwear, confidence: high }
+
+  - id: cat.base.socks
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Socks }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Socks, confidence: high }
+
+  - id: cat.base.gloves
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Wardrobe/Gloves }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Wardrobe/Gloves, confidence: high }
+
+  - id: cat.base.accessory_legs
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Legs/Upper }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Legs/Upper, confidence: high }
+
+  - id: cat.base.accessory_legs_lower
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Legs/Lower }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Legs/Lower, confidence: high }
+
+  - id: cat.base.accessory_ankles
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Legs/Ankles }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Legs/Lower, confidence: medium }
+
+  - id: cat.base.accessory_arms_lower
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Arms/Lower }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Arms/Lower, confidence: high }
+
+  - id: cat.base.accessory_arms_upper
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Arms/Upper }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Arms/Upper, confidence: high }
+
+  - id: cat.base.accessory_wrist
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Arms/Wrist }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Arms/Lower, confidence: high }
+
+  - id: cat.base.accessory_hands
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Arms/Hands }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Hands, confidence: high }
+
+  - id: cat.base.accessory_neck
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Neck }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Neck, confidence: high }
+
+  - id: cat.base.accessory_waist
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Waist }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Waist, confidence: high }
+
+  - id: cat.base.accessory_torso
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Torso }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Torso, confidence: high }
+
+  - id: cat.base.accessory_ears
+    when:
+      all:
+        - any:
+            - { prior: content_type, eq: Follower/Accessory/Head/Ears }
+            - { prior: content_type, prefix: Follower/Accessory/Head/Ear/ }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Head/Ears, confidence: high }
+
+  - id: cat.base.accessory_head
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory/Head }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories/Head, confidence: high }
+
+  - id: cat.base.accessory_default
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Accessory }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Accessories, confidence: medium }
+
+  # Iray materials: fan out by library folder (Hair / Accessories / else Wardrobe).
+  - id: cat.base.materials_iray_hair
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Materials }
+        - { source: path, path_segment: { eq: Hair } }
+        - any:
+            - { source: path, path_segment: { eq: Iray } }
+            - { source: path, tokens: [iray] }
+            - { prior: content_type, prefix: Preset/Materials/Hierarchical/MDL }
+            - { prior: content_type, prefix: Preset/Materials/MDL }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Materials/Iray/Hair, confidence: high }
+
+  - id: cat.base.materials_iray_accessories
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Materials }
+        - { source: path, path_segment: { eq: Accessories } }
+        - any:
+            - { source: path, path_segment: { eq: Iray } }
+            - { source: path, tokens: [iray] }
+            - { prior: content_type, prefix: Preset/Materials/Hierarchical/MDL }
+            - { prior: content_type, prefix: Preset/Materials/MDL }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Materials/Iray/Accessories, confidence: high }
+
+  - id: cat.base.materials_iray_wardrobe
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Materials }
+        - not: { source: path, path_segment: { eq: Hair } }
+        - not: { source: path, path_segment: { eq: Accessories } }
+        - any:
+            - { source: path, path_segment: { eq: Iray } }
+            - { source: path, tokens: [iray] }
+            # Hierarchical/MDL (and piece MDL) are Iray even when the folder is bare Materials/
+            - { prior: content_type, prefix: Preset/Materials/Hierarchical/MDL }
+            - { prior: content_type, prefix: Preset/Materials/MDL }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Materials/Iray/Wardrobe, confidence: high }
+
+  # Hierarchical mats that also target accessory pieces get Accessories via engine
+  # post-pass (runHierarchicalMaterialCategoryFanout) — see InferenceEngine.
+
+  - id: cat.base.materials_fallback
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Materials }
+        - not:
+            any:
+              - { source: path, path_segment: { eq: Iray } }
+              - { source: path, tokens: [iray] }
+              - { prior: content_type, prefix: Preset/Materials/Hierarchical/MDL }
+              - { prior: content_type, prefix: Preset/Materials/MDL }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Materials, confidence: medium }
+
+  - id: cat.base.morph_apply
+    when:
+      all:
+        - { prior: content_type, eq: Preset/Morph/Apply }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Shaping/Apply, confidence: high }
+
+  - id: cat.base.morph_remove
+    when:
+      all:
+        - { prior: content_type, eq: Preset/Morph/Remove }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Shaping/Remove, confidence: high }
+
+  - id: cat.base.simulation_settings
+    when:
+      all:
+        - { prior: content_type, eq: Preset/Simulation-Settings }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Simulation-Settings, confidence: high }
+
+  - id: cat.base.render_settings
+    when:
+      all:
+        - { prior: content_type, eq: Preset/Render-Settings }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Render-Settings, confidence: high }
+
+  - id: cat.base.hair
+    when:
+      all:
+        - { prior: content_type, eq: Follower/Hair }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Hair, confidence: medium }
+
+  - id: cat.base.script
+    when:
+      all:
+        - { prior: content_type, eq: Script }
+    emit:
+      append:
+        categories:
+          - { value: /Default/Scripts, confidence: high }
+
+token_tables:
+  - id: cat.pose.by_function
+    when:
+      all:
+        - { prior: content_type, prefix: Preset/Pose }
+    match:
+      sources: [filename, path]
+      case_insensitive: true
+      word_boundaries: true
+    entries:
+      - { tokens: [standing, stand], append: /Default/Poses/By Function/Standing, confidence: medium }
+      - { tokens: [sitting, sit, seated], append: /Default/Poses/By Function/Sitting, confidence: medium }
+      - { tokens: [kneeling, kneel], append: /Default/Poses/By Function/Kneeling, confidence: medium }
+      - { tokens: [lying, laying, reclining, recline], append: /Default/Poses/By Function/Laying, confidence: medium }
+      - { tokens: [floating, flying, fly, levitat], append: /Default/Poses/By Function/Flying, confidence: medium }
+      - { tokens: [grasp, grip], append: /Default/Poses/By Function/Grasp, confidence: medium }
+      - { tokens: [reset, zero], append: /Default/Poses/Other/Reset, confidence: medium }
+
+  - id: cat.wardrobe.garment_leaves
+    when:
+      any:
+        - { prior: content_type, prefix: Follower/Wardrobe }
+        - { prior: content_type, eq: Preset/Wearables }
+    match:
+      sources: [filename, path]
+    entries:
+      - { tokens: [footwear, boots, boot, shoes, shoe, sandals, sandal, sneakers, sneaker,
+            heels, heel, pumps, loafers, wedges, slippers, oxfords, booties, clogs,
+            flipflops, flats, stilettos, platforms, moccasins, trainers],
+          append: /Default/Wardrobe/Footwear, confidence: high }
+      - { tokens: [dress, dresses, gown, gowns, sundress, frock, minidress, maxidress],
+          append: /Default/Wardrobe/Dresses, confidence: high }
+      - { tokens: [skirt, skirts, kilt, tutu, sarong, miniskirt, maxiskirt, skort],
+          append: /Default/Wardrobe/Skirts, confidence: high }
+      - { tokens: [pants, jeans, leggings, trousers, shorts, joggers, sweatpants, slacks,
+            chinos, cargo, culottes, capri, capris, jeggings, breeches, khakis, bermuda,
+            yoga pants], append: /Default/Wardrobe/Pants, confidence: high }
+      - { tokens: [shirt, shirts, sweater, blouse, tee, tank, crop, top,
+            halter, camisole, cami, tunic, polo, henley, pullover, jersey, turtleneck,
+            peplum, jumper, flannel], append: /Default/Wardrobe/Shirts, confidence: medium }
+      - { tokens: [socks, sock, stockings, stocking, hosiery, warmer, warmers, tights,
+            pantyhose, fishnets, thighhighs, kneehighs, legwarmers],
+          append: /Default/Wardrobe/Socks, confidence: high }
+      - { tokens: [gloves, glove, mittens, mitten, gauntlets, gauntlet, handwear],
+          append: /Default/Wardrobe/Gloves, confidence: high }
+      - { tokens: [hoodie, jacket, coat, blazer, cardigan, outerwear, parka, trench,
+            overcoat, raincoat, windbreaker, anorak, bomber, peacoat, cape, cloak,
+            poncho, vest, waistcoat, shrug, bolero],
+          append: /Default/Wardrobe/Outerwear/Tops, confidence: medium }
+      - { tokens: [cap, hat, beanie, helmet, headwear, beret, fedora, visor, turban,
+            bandana, headband, bonnet, balaclava, sunhat, cowboy hat],
+          append: /Default/Wardrobe/Headwear, confidence: high }
+      - { tokens: [bra, bralette, bikini top, bustier, lingerie top, sports bra],
+          append: /Default/Wardrobe/Underwear/Tops, confidence: high }
+      - { tokens: [panty, panties, brief, briefs, thong, bikini bottom, boyshort,
+            hipster, knickers, g-string, lingerie bottom],
+          append: /Default/Wardrobe/Underwear/Bottoms, confidence: high }
+      - { tokens: [jumpsuit, romper, catsuit, bodysuit, onesie, overalls, coveralls,
+            unitard, leotard, playsuit], append: /Default/Wardrobe/Outfits, confidence: medium }
+      - { tokens: [swimsuit, swimsuits, monokini, one piece],
+          append: /Default/Wardrobe/Swimwear/Full Body, confidence: high }
+
+  - id: cat.accessory.region_leaves
+    when:
+      any:
+        - { prior: content_type, eq: Follower/Accessory }
+        - { prior: content_type, prefix: Follower/Accessory }
+    match:
+      sources: [filename, path]
+    entries:
+      - { tokens: [earring, earrings, earbud, earbuds, ear cuff],
+          append: /Default/Accessories/Head/Ears, confidence: high }
+      - { tokens: [veil], append: /Default/Accessories/Head/Face, confidence: medium }
+      - { tokens: [hat, cap, beanie], append: /Default/Accessories/Head/Top, confidence: medium }
+      - { tokens: [ponytail, hair tie, hairclip, hair clip, slide],
+          append: /Default/Accessories/Hair, confidence: medium }
+      - { tokens: [glasses, sunglasses, eyewear, monocle, mask, tiara, crown, circlet,
+            headband, headpiece], append: /Default/Accessories/Head, confidence: medium }
+      - { tokens: [necklace, necklaces, pendant, choker, collar, scarf, necktie, neck lace,
+            chain, chains, cuban, jewelry, jewellery],
+          append: /Default/Accessories/Neck, confidence: high }
+      - { tokens: [bracelet, bracelets, bangle, bangles, wristband, wrist, cuff, armband,
+            watch], append: /Default/Accessories/Arms/Lower, confidence: high }
+      - { tokens: [ring, rings], append: /Default/Accessories/Hands, confidence: high }
+      - { tokens: [forearm, gauntlet, vambrace], append: /Default/Wardrobe/Armor/Arms, confidence: medium }
+      - { tokens: [shoulder guard, pauldron], append: /Default/Wardrobe/Armor/Arms, confidence: medium }
+      - { tokens: [garter, thigh strap, thigh, leg strap, anklet, anklets],
+          append: /Default/Accessories/Legs/Upper, confidence: medium }
+      - { tokens: [knee guard, shin, shin guard], append: /Default/Wardrobe/Armor/Legs, confidence: medium }
+      - { tokens: [belt, waist chain, loincloth, sash], append: /Default/Accessories/Waist, confidence: high }
+      - { tokens: [harness, backpack, shawl, bib, chest, torso],
+          append: /Default/Accessories/Torso, confidence: medium }

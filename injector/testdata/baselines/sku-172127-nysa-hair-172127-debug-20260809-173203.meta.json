@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-08-09T17:32:04",
+  "source": "live_ipc_fetch_draft",
+  "session_id": "sess-0001",
+  "list_sessions_row": {
+    "asset_count": 359,
+    "display_name": "ALO Nysa Hair for Genesis 9, 8 and 8.1 Females",
+    "review_submitted": true,
+    "revision": 6,
+    "session_id": "sess-0001",
+    "source_zip": "C:/Users/swallace/Desktop/ALO_NysaHair_200626_344795.zip",
+    "status": "reviewed",
+    "submitted_revision": 6
+  },
+  "pack_note": "inference baseline before operator ground-truth edits",
+  "label": "nysa-hair-172127-debug",
+  "product": "ALO Nysa Hair for Genesis 9, 8 and 8.1 Females",
+  "sku": "172127",
+  "source_zip": "C:/Users/swallace/Desktop/ALO_NysaHair_200626_344795.zip",
+  "asset_count": 359,
+  "object_compat_count": 6,
+  "revision": 6
+}

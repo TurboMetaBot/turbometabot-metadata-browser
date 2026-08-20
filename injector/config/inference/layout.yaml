@@ -1,0 +1,36 @@
+# Package layout normalization (InferenceEngine package-level stage)
+# Schema: docs/INFERENCE_RULE_PACK.md — stage id `layout`
+# Loaded at runtime by RulePackLoader (TMBI-83); LayoutNormalizer consumes LayoutRules.
+
+canonical_content_dir: Content
+
+# Top-level folder names that mean "this is the Content root" (case-insensitive).
+content_aliases:
+  - Content
+  - My Library
+  - MyLibrary
+  - DAZ Library
+  - Daz Library
+  - Library
+
+# Top-level children that belong under Content/ for a DIM-shaped tree.
+library_children:
+  - People
+  - Runtime
+  - data
+  - Data
+  - Props
+  - Environments
+  - Shader Presets
+  - Cameras
+  - Lights
+  - Scenes
+  - Scripts
+  - Presets
+
+# Non-library top-level names left beside Content/ (warnings only; not moved into Content/).
+# Anything not listed as content_alias or library_child is treated as sidecar junk by default.
+
+unwrap_single_wrapper: true
+merge_bare_library_into_content: true
+on_name_conflict: leave_and_warn
